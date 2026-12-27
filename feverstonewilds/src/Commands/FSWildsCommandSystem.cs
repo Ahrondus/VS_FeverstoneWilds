@@ -13,6 +13,7 @@ public class FSWildsCommandSystem : ModSystem
     public override void Start(ICoreAPI api)
     {
         api.RegisterEntityBehaviorClass("fswildsbehavior", typeof(FSWildsBehavior));
+        api.RegisterEntityBehaviorClass("fswildsinteractions", typeof(FeverstoneWilds.FSWildsInteractions));
         api.RegisterEntityBehaviorClass("fswcommandgrow", typeof(FswCommandGrow));
         if (api is ICoreServerAPI server)
         {
@@ -35,8 +36,8 @@ public class FSWildsCommandSystem : ModSystem
     }
     static bool ProtectTargets(Entity __instance, DamageSource damageSource, float damage, ref bool __result)
     {
-        if (damage <= 0 || damageSource?.Type == EnumDamageType.Heal) return true;
         Entity attacker = damageSource?.GetCauseEntity() ?? damageSource?.SourceEntity;
+        if (damage <= 0 || damageSource?.Type == EnumDamageType.Heal) return true;
         if (attacker?.GetBehavior<FSWildsBehavior>() == null || string.IsNullOrEmpty(attacker.WatchedAttributes.GetString("fswCompanionOwnerUid"))) return true;
         if (FSWildsBehavior.CanAttack(attacker, __instance)) return true;
         __result = false;

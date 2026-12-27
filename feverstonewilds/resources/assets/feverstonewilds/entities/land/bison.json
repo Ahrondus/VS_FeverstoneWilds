@@ -31,6 +31,7 @@
 	"drops": [],
 	"fallDamage": false,
     "attributes": {
+        "minGenerationToAllowHealingByType": { "*-tamed-*": 0, "*": -1 },
         "tamedByType": {
             "*-tamed-*": true,
             "*": false
@@ -428,6 +429,7 @@
 									{ "base": "entity/land/bison/bisonskin6" } ] }
 		},
 		"behaviors": [
+            { "code": "mortallywoundable", "enabledByType": { "*-tamed-*": true, "*": false } },
             { "code": "fswildsbehavior", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } },
             { "code": "nametag", "showtagonlywhentargeted": true, "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } },
 			{ "code": "gait",
@@ -468,6 +470,13 @@
 			}
 		],
 		"animations": [
+            { "code": "wounded-idle", "animation": "wounded-idle", "weight": 10, "blendMode": "Average", "easeInSpeed": 3 },
+            { "code": "wounded-resthead", "animation": "wounded-idle", "weight": 10, "blendMode": "Average", "easeInSpeed": 3 },
+            { "code": "wounded-look", "animation": "wounded-idle", "weight": 10, "blendMode": "Average", "easeInSpeed": 3 },
+            { "code": "wounded-spasm", "animation": "wounded-idle", "weight": 10, "blendMode": "Average", "easeInSpeed": 3 },
+            { "code": "wounded-trystand", "animation": "wounded-idle", "weight": 10, "blendMode": "Average", "easeInSpeed": 3 },
+            { "code": "wounded-stand", "animation": "wounded-stand", "weight": 10, "blendMode": "Average", "easeInSpeed": 3 },
+            { "code": "horn-lock", "animation": "horn-lock", "animationSpeed": 1, "weight": 50, "blendMode": "Average", "supressDefaultAnimation": true },
             { "code": "attack", "animation": "attack", "animationSpeed": 2, "weight": 50, "blendMode": "Average", "supressDefaultAnimation": true },
 			{
 				"code": "hurt",
@@ -538,6 +547,8 @@
 			}
 		},
 		"behaviors": [
+            { "code": "fswildsinteractions", "enabledByType": { "*-male": true, "*": false }, "animation": "horn-lock", "searchRange": 8, "minDist": 2.8, "minVerDist": 1, "minduration": 3000, "priorityForCancel": 1.5 },
+            { "code": "mortallywoundable", "enabledByType": { "*-tamed-*": true, "*": false } },
             { "code": "fswildsbehavior", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } },
             { "code": "nametag", "showtagonlywhentargeted": true, "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } },
 			{ "code": "gait",
@@ -618,6 +629,7 @@
 				"code": "taskai",
 				"aiCreatureType": "LandCreature",
 				"aitasks": [
+                    
             { "code": "fswfollowowner", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 6, "slot": 0, "animation": "walk" },
             { "code": "fswcompanionassist", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 5, "slot": 0, "animation": "walk", "damage": 7.5 },
 					{
@@ -669,7 +681,7 @@
 						"code": "seekentity",
 						"entityCodes": ["hyena-female", "hyena-male", "wolf-*", "bear-*",
 										"feverstonewilds:direwolf-*"],
-						"priority": 1.5,
+						"priority": 1.6,
 						"mincooldown": 1000, 
 						"maxcooldown": 1500, 
 						"seekingRange": 6,
