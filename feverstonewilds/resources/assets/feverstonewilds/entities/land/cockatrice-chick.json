@@ -103,6 +103,139 @@
 			}
 		]
 	},
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{
+					"code": "fleeentity",
+					"entityCodes": ["player", "wolf-*", "fox-*", "raccoon-*", "hyena-*", "bear-*"],
+					"priority": 6,
+					"movespeed": 0.03,
+					"animationSpeed": 1.4,
+					"seekingRange": 9,
+					"animation": "Run"
+				},
+				{
+					"code": "getoutofwater",
+					"priority": 1.4,
+					"movespeed": 0.015,
+					"animation": "Run"
+				},
+				{
+					"code": "stayclosetoentity",
+					"priority": 1.3,
+					"entityCode": "feverstonewilds:cockatrice-*",
+					"movespeed": 0.01,
+					"maxDistance": 3,
+					"searchRange": 12,
+					"animation": "Run"
+				},
+				{
+					"code": "idle",
+					"priority": 1.2,
+					"minduration": 2500,
+					"maxduration": 2500,
+					"mincooldown": 1000,
+					"maxcooldown": 10000,
+					"priorityForCancel": 1.28,
+					"animation": "Eat"
+				},
+				{
+					"code": "idle",
+					"priority": 1.1,
+					"minduration": 1000,
+					"maxduration": 3000,
+					"mincooldown": 2000,
+					"maxcooldown": 30000,
+					"animation": "Idle"
+				},
+				{
+					"code": "useinventory",
+					"animation": "eat",
+					"animationSpeed": 0.7,
+					"priority": 2.1,
+					"priorityForCancel": 2.2,
+					"eatItemCategories": [ "Grain" ],
+					"eatItemCodes": [ "redmeat-raw", "bushmeat-raw", "poultry-raw",
+						"fish-raw", "bone", "petai:petcookie-meat-perfect" ],
+					"useTime": 1.5,
+					"mincooldownHours": 1,
+					"maxcooldownHours": 1.5
+				},
+				{
+					"code": "seekfoodandeat",
+					"movespeed": 0.004,
+					"priority": 1.35,
+					"eatSound": "game:creature/animal-eat-small",
+					"soundRange": 3,
+					"soundStartMs": 800,
+					"eatTime": 1.5,
+					"animationSpeed": 1.4,
+					"animation": "walk",
+					"eatAnimation": "eat",
+					"mincooldownHours": 1,
+					"maxcooldownHours": 4
+				},
+				{
+					"code": "wander",
+					"priority": 1.0,
+					"movespeed": 0.003,
+					"animationSpeed": 1.2,
+					"animation": "Walk",
+					"wanderChance": 0.02,
+					"preferredLightLevel": 19
+				},
+				{
+					"code": "meleeattack",
+					"entityCodes": ["player", "drifter-*", "toad-*", "spider-*", "hare-*", "raccoon-*", "fox-*"],
+					"priority": 1,
+					"slot": 1,
+					"damage": 1,
+					"damageTier": 1,
+					"mincooldown": 1500,
+					"maxcooldown": 2500,
+					"attackDurationMs": 1250,
+					"damagePlayerAtMs": 800,
+					"animation": "Attack",
+					"animationSpeed": 2,
+					"whenInEmotionState": "aggressiveondamage"
+				},
+				{
+					"code": "idle",
+					"priority": 1.35,
+					"priorityForCancel": 1.35,
+					"minduration": 200000,
+					"maxduration": 800000,
+					"mincooldown": 10000,
+					"maxcooldown": 30000,
+					"animation": "Sleep",
+					"whenNotInEmotionState": "aggressiveondamage",
+					"duringDayTimeFrames": [
+						{ "fromHour": 19, "toHour": 24 },
+						{ "fromHour": 0, "toHour": 7 }
+					],
+					"stopOnNearbyEntityCodes": [ "wolf-*", "hyena-*", "bear-*", "fox-*", "direwolf-*", "hellboar-*",
+						"drifter-*", "shiver-*", "bowtorn-*"],
+					"stopRange": 8,
+					"stopOnHurt": true
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 6000,
+					"maxduration": 40000,
+					"mincooldown": 2000,
+					"maxcooldown": 120000,
+					"priorityForCancel": 1.1,
+					"animation": "sleep"
+				},
+				{
+					"code": "lookaround",
+					"priority": 0.5
+				}
+			]
+		}
+	},
 	"server": {
 		"behaviors": [
             { "code": "mouthinventory",
@@ -145,136 +278,7 @@
 				]
 			},
 			{ "code": "taskai",
-			"aiCreatureType": "LandCreature",
-				"aitasks": [
-					{
-						"code": "fleeentity",
-						"entityCodes": ["player", "wolf-*", "fox-*", "raccoon-*", "hyena-*", "bear-*"],
-						"priority": 6,
-						"movespeed": 0.03,
-						"animationSpeed": 1.4,
-						"seekingRange": 9,
-						"animation": "Run"
-					},
-					{
-						"code": "getoutofwater",
-						"priority": 1.4,
-						"movespeed": 0.015,
-						"animation": "Run"
-					},
-					{
-						"code": "stayclosetoentity",
-						"priority": 1.3,
-						"entityCode": "feverstonewilds:cockatrice-*",
-						"movespeed": 0.01,
-						"maxDistance": 3,
-						"searchRange": 12,
-						"animation": "Run"
-					},
-					{
-						"code": "idle",
-						"priority": 1.2,
-						"minduration": 2500,
-						"maxduration": 2500,
-						"mincooldown": 1000,
-						"maxcooldown": 10000,
-						"priorityForCancel": 1.28,
-						"animation": "Eat"
-					},
-					{
-						"code": "idle",
-						"priority": 1.1,
-						"minduration": 1000,
-						"maxduration": 3000,
-						"mincooldown": 2000,
-						"maxcooldown": 30000,
-						"animation": "Idle"
-					},
-					{
-						"code": "useinventory",
-						"animation": "eat",
-						"animationSpeed": 0.7,
-						"priority": 2.1,
-						"priorityForCancel": 2.2,
-						"eatItemCategories": [ "Grain" ],
-						"eatItemCodes": [ "redmeat-raw", "bushmeat-raw", "poultry-raw", 
-								"fish-raw", "bone", "petai:petcookie-meat-perfect" ],
-						"useTime": 1.5,
-						"mincooldownHours": 1,
-						"maxcooldownHours": 1.5
-					},
-					{
-						"code": "seekfoodandeat",
-						"movespeed": 0.004,
-						"priority": 1.35,
-						"eatSound": "game:creature/animal-eat-small",
-						"soundRange": 3,
-						"soundStartMs": 800,
-						"eatTime": 1.5,
-						"animationSpeed": 1.4,
-						"animation": "walk",
-						"eatAnimation": "eat",
-						"mincooldownHours": 1,
-						"maxcooldownHours": 4
-					},
-					{
-						"code": "wander", 
-						"priority": 1.0, 
-						"movespeed": 0.003,
-						"animationSpeed": 1.2,
-						"animation": "Walk",
-						"wanderChance": 0.02,
-						"preferredLightLevel": 19
-					},
-					{
-						"code": "meleeattack",
-						"entityCodes": ["player", "drifter-*", "toad-*", "spider-*", "hare-*", "raccoon-*", "fox-*"],
-						"priority": 1,
-						"slot": 1,
-						"damage": 1,
-						"damageTier": 1,
-						"mincooldown": 1500, 
-						"maxcooldown": 2500, 
-						"attackDurationMs": 1250,
-						"damagePlayerAtMs": 800,
-						"animation": "Attack",
-						"animationSpeed": 2,
-						"whenInEmotionState": "aggressiveondamage"
-					},
-                    {
-                        "code": "idle",
-                        "priority": 1.35,
-                        "priorityForCancel": 1.35,
-                        "minduration": 200000,
-                        "maxduration": 800000,
-                        "mincooldown": 10000,
-                        "maxcooldown": 30000,
-                        "animation": "Sleep",
-                        "whenNotInEmotionState": "aggressiveondamage",
-                        "duringDayTimeFrames": [
-                            { "fromHour": 19, "toHour": 24 },
-                            { "fromHour": 0, "toHour": 7 }
-                        ],
-                        "stopOnNearbyEntityCodes": [ "wolf-*", "hyena-*", "bear-*", "fox-*", "direwolf-*", "hellboar-*",
-                                                     "drifter-*", "shiver-*", "bowtorn-*"],
-                        "stopRange": 8,
-                        "stopOnHurt": true
-                    },
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 6000,
-						"maxduration": 40000,
-						"mincooldown": 2000,
-						"maxcooldown": 120000,
-						"priorityForCancel": 1.1,
-						"animation": "sleep"
-					},
-					{ 
-						"code": "lookaround", 
-						"priority": 0.5
-					}
-				]
+			"aiCreatureType": "LandCreature"
 			},
 			{ "code": "pettable", "minGeneration": 0 },
 			{ "code": "ropetieable", "minGeneration": 0 },

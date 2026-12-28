@@ -17,6 +17,7 @@ namespace FeverstoneWilds.Config
         public bool FSWWildDirewolfPupEnabled = true;
         public bool FSWTameDirewolfPupEnabled = true;
         public bool FSWFaunlingEnabled = true;
+        public bool FSWUseLegacyFemaleFaunlingModel = false;
         public bool FSWFoalEnabled = true;
         public bool FSWGeodeCrabEnabled = true;
         public bool FSWGiraffeEnabled = true;
@@ -53,8 +54,11 @@ namespace FeverstoneWilds.Config
         public float FSWGriffonLandingAnimationStartHeight = 6f;
         public int FSWGriffonLandingScanDepth = 120;
         public float FSWGriffonFailedLandingDescent = 8f;
-        public float FSWGriffonPlayerFlightSpeed = 0.04f;
-        public float FSWGriffonPlayerFlightSprintSpeed = 0.12f;
+        public int GriffonFlightTuningVersion;
+        public const float DefaultMountedCruise = 0.025f;
+        public const float DefaultMountedSprint = 0.04f;
+        public float FSWGriffonPlayerFlightSpeed = DefaultMountedCruise;
+        public float FSWGriffonPlayerFlightSprintSpeed = DefaultMountedSprint;
         public float FSWGriffonPlayerFlightVerticalSpeed = 0.06f;
         public float FSWGriffonPlayerFlightTakeoffSpeed = 0.06f;
         public float FSWGriffonPlayerFlightSteering = 1f;
@@ -187,6 +191,7 @@ namespace FeverstoneWilds.Config
             FSWCockatriceEnabled = previousConfig.FSWCockatriceEnabled;
             FSWTameCockatriceEnabled = previousConfig.FSWCockatriceEnabled;
             FSWFaunlingEnabled = previousConfig.FSWFaunlingEnabled;
+            FSWUseLegacyFemaleFaunlingModel = previousConfig.FSWUseLegacyFemaleFaunlingModel;
             FSWWildDirewolfEnabled = previousConfig.FSWWildDirewolfEnabled;
             FSWTameDirewolfEnabled = previousConfig.FSWTameDirewolfEnabled;
             FSWWildDirewolfPupEnabled = previousConfig.FSWWildDirewolfPupEnabled;
@@ -244,6 +249,7 @@ namespace FeverstoneWilds.Config
             FSWGriffonLandingAnimationStartHeight = previousConfig.FSWGriffonLandingAnimationStartHeight;
             FSWGriffonLandingScanDepth = previousConfig.FSWGriffonLandingScanDepth;
             FSWGriffonFailedLandingDescent = previousConfig.FSWGriffonFailedLandingDescent;
+            GriffonFlightTuningVersion = previousConfig.GriffonFlightTuningVersion;
             FSWGriffonPlayerFlightSpeed = previousConfig.FSWGriffonPlayerFlightSpeed;
             FSWGriffonPlayerFlightSprintSpeed = previousConfig.FSWGriffonPlayerFlightSprintSpeed;
             FSWGriffonPlayerFlightVerticalSpeed = previousConfig.FSWGriffonPlayerFlightVerticalSpeed;

@@ -1,0 +1,101 @@
+[
+  {
+    "op": "replace",
+    "file": "feverstonewilds:entities/land/faunling.json",
+    "path": "/client/shapeByType/*-female/base",
+    "value": "entity/land/humanoid/faunlingfemale-legacy",
+    "condition": {
+      "when": "FSWUseLegacyFemaleFaunlingModel",
+      "isValue": "true"
+    }
+  },
+  {
+    "op": "replace",
+    "file": "feverstonewilds:entities/land/faunling.json",
+    "path": "/client/texturesByType/faunling-female",
+    "value": {
+      "faunling1": {
+        "base": "entity/land/faunling/faunling1",
+        "alternates": [
+          {
+            "base": "entity/land/faunling/faunling2"
+          },
+          {
+            "base": "entity/land/faunling/faunling3"
+          },
+          {
+            "base": "entity/land/faunling/faunling4"
+          },
+          {
+            "base": "entity/land/faunling/faunling5"
+          },
+          {
+            "base": "entity/land/faunling/faunling6"
+          },
+          {
+            "base": "entity/land/faunling/faunling7"
+          },
+          {
+            "base": "entity/land/faunling/faunling8"
+          },
+          {
+            "base": "entity/land/faunling/faunling9"
+          },
+          {
+            "base": "entity/land/faunling/faunling10"
+          },
+          {
+            "base": "entity/land/faunling/faunling11"
+          },
+          {
+            "base": "entity/land/faunling/faunling12"
+          },
+          {
+            "base": "entity/land/faunling/faunling13"
+          },
+          {
+            "base": "entity/land/faunling/faunling14"
+          },
+          {
+            "base": "entity/land/faunling/faunling15"
+          },
+          {
+            "base": "entity/land/faunling/faunling16"
+          },
+          {
+            "base": "entity/land/faunling/faunling17"
+          },
+          {
+            "base": "entity/land/faunling/faunling18"
+          }
+        ]
+      }
+    },
+    "condition": {
+      "when": "FSWUseLegacyFemaleFaunlingModel",
+      "isValue": "true"
+    }
+  },
+  {
+    "op": "remove",
+    "file": "feverstonewilds:entities/land/faunling.json",
+    "path": "/client/animations/2/animation",
+    "condition": {
+      "when": "FSWUseLegacyFemaleFaunlingModel",
+      "isValue": "true"
+    }
+  },
+  {
+    "op": "add",
+    "file": "feverstonewilds:entities/land/faunling.json",
+    "path": "/client/animations/2/animationByType",
+    "value": {
+      "*-female": "dead",
+      "*": "die"
+    },
+    "condition": {
+      "when": "FSWUseLegacyFemaleFaunlingModel",
+      "isValue": "true"
+    }
+  }
+]

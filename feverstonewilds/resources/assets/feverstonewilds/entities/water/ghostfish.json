@@ -58,6 +58,62 @@
 			}
 		]
 	},
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{
+					"code": "fishoutofwater",
+					"priority": 2.5,
+					"priorityForCancel": 2.6,
+					"movespeed": 0.005,
+					"animation": "flop",
+					"animationSpeed": 2
+				},
+				{
+					"code": "fleeentity",
+					"entityCodes": ["player", "wolf-male", "wolf-female", "fox-*", "hyena-male", "hyena-female"],
+					"priority": 2,
+					"movespeed": 0.06,
+					"seekingRange": 14,
+					"animation": "swim",
+					"animationSpeed": 2
+				},
+				{
+					"code": "wander",
+					"priority": 1.2,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.01,
+					"animation": "swim"
+				},
+				{
+					"code": "fishmovefast",
+					"priority": 1.0,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.045,
+					"animation": "swimfast",
+					"animationSpeed": 2.3
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 500,
+					"maxduration": 2000,
+					"mincooldown": 2000,
+					"maxcooldown": 30000,
+					"animation": "eat"
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 500,
+					"maxduration": 1000,
+					"mincooldown": 2000,
+					"maxcooldown": 30000,
+					"animation": "idle"
+				}
+			]
+		}
+	},
 	"server": {
 		"behaviors": [
             { "code": "fswentitylight", "lightHsv": [0, 0, 3] },
@@ -73,59 +129,7 @@
 				]
 			},
 			{ 
-				"code": "taskai",
-				"aitasks": [
-					{
-						"code": "fishoutofwater", 
-						"priority": 2.5, 
-						"priorityForCancel": 2.6,
-						"movespeed": 0.005,
-						"animation": "flop",
-						"animationSpeed": 2
-					},
-					{
-						"code": "fleeentity",
-						"entityCodes": ["player", "wolf-male", "wolf-female", "fox-*", "hyena-male", "hyena-female"],
-						"priority": 2,
-						"movespeed": 0.06,
-						"seekingRange": 14,
-						"animation": "swim",
-						"animationSpeed": 2
-					},
-					{
-						"code": "wander", 
-						"priority": 1.2, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.01,
-						"animation": "swim"
-					},
-					{
-						"code": "fishmovefast", 
-						"priority": 1.0, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.045,
-						"animation": "swimfast",
-						"animationSpeed": 2.3
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 500,
-						"maxduration": 2000,
-						"mincooldown": 2000,
-						"maxcooldown": 30000,
-						"animation": "eat"
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 500,
-						"maxduration": 1000,
-						"mincooldown": 2000,
-						"maxcooldown": 30000,
-						"animation": "idle"
-					}
-				]
+				"code": "taskai"
 			},
 			{ "code": "entitystatetags" }
 		],

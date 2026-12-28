@@ -19,7 +19,7 @@ namespace FeverstoneWilds.Nesting
             if (sitAnimMeta != null)
             {
                 sitAnimMeta.Weight = 10;
-                sitAnimMeta.SupressDefaultAnimation = true;
+                sitAnimMeta.SuppressDefaultAnimation = true;
             }
         }
 
@@ -68,11 +68,13 @@ namespace FeverstoneWilds.Nesting
             if (targetPoi is GriffonClutchNest)
             {
                 var surface = targetPoi.Position;
-                bool nearCenter = surface.HorizontalSquareDistanceTo(entity.Pos.X, entity.Pos.Z) <= MinDistanceToTarget();
+                float minDistance = MinDistanceToTarget();
+                bool hasArrived = timeSinceTargetReached > 0;
+                bool nearCenter = surface.HorizontalSquareDistanceTo(entity.Pos.X, entity.Pos.Z) <= minDistance * minDistance;
                 // Vanilla only checks X/Z. Do not brood from beside/under a nest or
                 // keep its occupier while being pushed away from the clutch.
-                if (sitAnimStarted && (!entity.OnGround || !GriffonBrooding.OnNest(entity.Pos.XYZ, surface))) return false;
-                if (nearCenter && !sitAnimStarted && !GriffonBrooding.TrySettle(entity, surface)) return false;
+                if (hasArrived && (!entity.OnGround || !GriffonBrooding.OnNest(entity.Pos.XYZ, surface))) return false;
+                if (nearCenter && !hasArrived && !GriffonBrooding.TrySettle(entity, surface)) return false;
                 if (nearCenter)
                 {
                     entity.ServerControls.StopAllMovement();

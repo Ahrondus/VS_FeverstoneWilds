@@ -36,17 +36,17 @@ public class CompanionTitleBarSystem : ModSystem
     static IEnumerable<CodeInstruction> UsePanelBackground(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
     {
         var code = instructions.ToList();
-        // VS 1.22.7: bounds initialization precedes the title background; text/icons follow it.
+        // Keep the bounds and scaled stroke-width setup for the native title and icons.
         int bounds = code.FindIndex(i => i.operand is MethodInfo m &&
             m.DeclaringType == typeof(ElementBounds) && m.Name == "CalcWorldBounds");
         int font = code.FindIndex(i => i.operand is MethodInfo m &&
             m.DeclaringType == typeof(CairoFont) && m.Name == "SetupContext");
         int textStart = font - 3; // ldarg.0, ldfld Font, ldarg.1, callvirt SetupContext
-        int backgroundStart = bounds + 3; // preserve ldc.r8 5 / stloc.0 used by vanilla composition
-        if (bounds < 0 || font < 0 || textStart <= backgroundStart ||
-            code[textStart].opcode != OpCodes.Ldarg_0 || code[textStart + 1].opcode != OpCodes.Ldfld ||
-            code[backgroundStart - 1].opcode != OpCodes.Stloc_0)
-            throw new InvalidOperationException("Unsupported companion title bar composition layout.");
+        int strokeWidthStore = code.FindIndex(bounds + 1, i => i.opcode == OpCodes.Stloc_0);
+        int backgroundStart = strokeWidthStore + 1;
+        if (bounds < 0 || strokeWidthStore < 0 || font < 0 || textStart <= backgroundStart ||
+            code[textStart].opcode != OpCodes.Ldarg_0 || code[textStart + 1].opcode != OpCodes.Ldfld)
+            return code; // Use the native title bar if the layout changes again.
 
         Label textLabel = generator.DefineLabel();
         code[textStart].labels.Add(textLabel);

@@ -63,6 +63,93 @@
 			}
 		]
 	},
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{
+					"code": "meleeattack",
+					"entityCodes": ["player", "chicken-baby",
+						"discus", "hare-baby" ],
+					"priority": 2,
+					"damage": 4,
+					"damageTier": 2,
+					"executionChance": 0.05,
+					"animation": "attack",
+					"animationSpeed": 1.5,
+					"whenSwimming": true
+				},
+				{
+					"code": "seekentity",
+					"id": "seekbobber",
+					"entityCodes": ["bobber-*"],
+					"searchType": "Inanimate",
+					"targetOnlyInteractableEntities": false,
+					"priority": 1.8,
+					"whenSwimming": true,
+					"seekingRange": 25,
+					"movespeed": 0.01,
+					"animation": "swim",
+					"animationSpeed": 2
+				},
+				{
+					"code": "fleeentity",
+					"id": "fleebobber",
+					"entityCodes": ["bobber-*"],
+					"priority": -1,
+					"priorityForCancel": 2,
+					"whenSwimming": true,
+					"fleeDurationMs": 10000,
+					"fleeingDistance": 30,
+					"movespeed": 0.06,
+					"seekingRange": 14,
+					"animation": "swimfast",
+					"animationSpeed": 2.3
+				},
+				{
+					"code": "fleeentity",
+					"entityCodes": ["player"],
+					"priority": 1.6,
+					"movespeed": 0.052,
+					"seekingRange": 20,
+					"animation": "swim",
+					"animationSpeed": 3,
+					"whenInEmotionState": "fleeondamage"
+				},
+				{
+					"code": "fishoutofwater",
+					"priority": 2.5,
+					"priorityForCancel": 2.6,
+					"movespeed": 0.005,
+					"animation": "flop",
+					"animationSpeed": 2
+				},
+				{
+					"code": "wander",
+					"priority": 1.2,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.01,
+					"animation": "swim"
+				},
+				{
+					"code": "fishmovefast",
+					"priority": 1.0,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.045,
+					"animation": "swimfast",
+					"animationSpeed": 2.3
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 500,
+					"maxduration": 1000,
+					"mincooldown": 2000,
+					"maxcooldown": 30000,
+					"animation": "idle"
+				}
+			]
+		}
+	},
 	"server": {
 		"behaviors": [
 			{ "code": "repulseagents" }, 
@@ -82,90 +169,7 @@
 				]
 			},
 			{ 
-				"code": "taskai",
-				"aitasks": [
-				{
-						"code": "meleeattack",
-						"entityCodes": ["player", "chicken-baby",
-										"discus", "hare-baby" ],
-						"priority": 2,
-						"damage": 4,
-						"damageTier": 2,
-						"executionChance": 0.05,
-						"animation": "attack",
-						"animationSpeed": 1.5,
-						"whenSwimming": true
-					},
-					{
-						"code": "seekentity",
-						"id": "seekbobber",
-						"entityCodes": ["bobber-*"],
-						"searchType": "Inanimate",
-						"targetOnlyInteractableEntities": false,
-						"priority": 1.8,
-						"whenSwimming": true,
-						"seekingRange": 25,
-						"movespeed": 0.01,
-						"animation": "swim",
-						"animationSpeed": 2
-					},
-					{
-						"code": "fleeentity",
-						"id": "fleebobber",
-						"entityCodes": ["bobber-*"],
-						"priority": -1,
-						"priorityForCancel": 2,
-						"whenSwimming": true,
-						"fleeDurationMs": 10000,
-						"fleeingDistance": 30,
-						"movespeed": 0.06,
-						"seekingRange": 14,
-						"animation": "swimfast",
-						"animationSpeed": 2.3
-					},
-					{
-						"code": "fleeentity",
-						"entityCodes": ["player"],
-						"priority": 1.6,
-						"movespeed": 0.052,
-						"seekingRange": 20,
-						"animation": "swim",
-						"animationSpeed": 3,
-						"whenInEmotionState": "fleeondamage"
-					},
-					{
-						"code": "fishoutofwater", 
-						"priority": 2.5, 
-						"priorityForCancel": 2.6,
-						"movespeed": 0.005,
-						"animation": "flop",
-						"animationSpeed": 2
-					},
-					{
-						"code": "wander", 
-						"priority": 1.2, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.01,
-						"animation": "swim"
-					},
-					{
-						"code": "fishmovefast", 
-						"priority": 1.0, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.045,
-						"animation": "swimfast",
-						"animationSpeed": 2.3
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 500,
-						"maxduration": 1000,
-						"mincooldown": 2000,
-						"maxcooldown": 30000,
-						"animation": "idle"
-					}
-				]
+				"code": "taskai"
 			},
 			{ "code": "entitystatetags" }
 		],

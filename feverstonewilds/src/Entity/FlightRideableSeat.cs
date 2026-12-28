@@ -13,8 +13,12 @@ public class FlightRideableSeat : EntityRideableSeat
     private readonly AnimationMetaData carryAnimation = new AnimationMetaData
     {
         Code = "fsw-griffon-carried", Animation = "lie", Weight = 10,
-        BlendMode = EnumAnimationBlendMode.Add, SupressDefaultAnimation = true
+        BlendMode = EnumAnimationBlendMode.Add, SuppressDefaultAnimation = true
     }.Init();
+
+    public override EnumMountAngleMode AngleMode =>
+        Config.Controllable && Entity.GetBehavior<Behavior.BehaviorFlight>()?.IsFlying == true
+            ? EnumMountAngleMode.Unaffected : base.AngleMode;
 
     public override AnimationMetaData SuggestedAnimation => !Config.Controllable && Config.APName == "FaceAP"
         ? carryAnimation : base.SuggestedAnimation;
@@ -27,6 +31,30 @@ public class FlightRideableSeat : EntityRideableSeat
         // FaceAP is involuntary ability pickup, not public riding access.
         if (Config.APName != "FaceAP" && !Commands.FSWildsBehavior.CanRideCompanion(Entity, rider)) return false;
         return base.CanMount(rider);
+    }
+
+    private float? airborneCameraYaw;
+
+    public override EntityPos SeatPosition
+    {
+        get
+        {
+            var position = base.SeatPosition;
+            // Pre.5 applies the seat yaw delta to first-person mouse yaw even in
+            // Unaffected angle mode. Keep the seat translation, but give the pilot
+            // a fixed yaw reference for this flight.
+            if (Entity.Api is ICoreClientAPI client && Passenger == client.World.Player?.Entity
+                && Passenger != null && AngleMode == EnumMountAngleMode.Unaffected && Config.Controllable)
+            {
+                airborneCameraYaw ??= position.Yaw;
+                position.Yaw = airborneCameraYaw.Value;
+            }
+            else
+            {
+                airborneCameraYaw = null;
+            }
+            return position;
+        }
     }
 
     public override Matrixf RenderTransform

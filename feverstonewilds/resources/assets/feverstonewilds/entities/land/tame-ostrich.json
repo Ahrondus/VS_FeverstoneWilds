@@ -23,6 +23,158 @@
 		"tamed": true
     },
 	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{ "code": "fswfollowowner", "priority": 6, "slot": 0, "animation": "walk" },
+				{ "code": "fswcompanionassist", "priority": 5, "slot": 0, "animation": "walk", "damage": 8 },
+				{
+					"code": "useinventory",
+					"animation": "eat",
+					"animationSpeed": 1,
+					"priority": 1.5,
+					"priorityForCancel": 1.7,
+					"eatItemCategories": [ "Vegetable", "Grain", "Fruit" ],
+					"eatItemCodes": [ "feverstonewilds:carrotbundle" ],
+					"eatSound": "game:creature/animal-eat-small",
+					"soundRange": 3,
+					"soundStartMs": 950,
+					"useTime": 3.2,
+					"mincooldownHours": 1,
+					"maxcooldownHours": 1.5
+				},
+				{
+					"code": "meleeattack",
+					"entityCodes": ["player", "fox-*", "wolf-*", "hyena-*"],
+					"priority": 2,
+					"damage": 8,
+					"damageTier": 2,
+					"damageType": "SlashingAttack",
+					"slot": 1,
+					"mincooldown": 1500,
+					"maxcooldown": 1500,
+					"attackDurationMs": 900,
+					"damagePlayerAtMs": 300,
+					"animation": "Attack",
+					"animationSpeed": 2,
+					"whenInEmotionState": "aggressiveondamage",
+					"sound": "creature/ostrich/attack"
+				},
+				{
+					"code": "fleeentity",
+					"entityCodes": ["wolf-*", "hyena-*", "bear-*"],
+					"priority": 1.8,
+					"movespeed": 0.057,
+					"seekingRange": 12,
+					"animation": "Run",
+					"animationSpeed": 3,
+					"sound": "creature/ostrich/hurt",
+					"whenInEmotionState": "fleeondamage"
+				},
+				{
+					"code": "seekentity",
+					"entityCodes": ["player"],
+					"priority": 1.7,
+					"mincooldown": 1000,
+					"maxcooldown": 1500,
+					"seekingRange": 20,
+					"movespeed": 0.050,
+					"animation": "Run",
+					"animationSpeed": 3,
+					"whenInEmotionState": "aggressiveondamage"
+				},
+				{
+					"code": "getoutofwater",
+					"priority": 1.65,
+					"movespeed": 0.015,
+					"animation": "Walk",
+					"animationSpeed": 2
+				},
+				{
+					"code": "seekblockandlay",
+					"enabledByType": { "*-female": true, "*-male": false },
+					"priority": 1.6,
+					"layTime": 4,
+					"chickCodes": [ "tame-ostrich-chick" ],
+					"nestTypes": [ "ground-large" ],
+					"sitDays": 0.9,
+					"incubationDays": 6,
+					"movespeed": 0.012,
+					"animation": "Walk",
+					"mincooldownHours": 1,
+					"maxcooldownHours": 2,
+					"sitAnimation": "Sit",
+					"requiresNearbyEntityCode": "feverstonewilds:tame-ostrich-male",
+					"requiresNearbyEntityRange": 12,
+					"growthCapEntityCodes": ["feverstonewilds:tame-ostrich-chick", "tame-ostrich-female", "tame-ostrich-male"],
+					"failBlockCode": "feverstonewilds:egg-ostrich-1",
+					"sound": "feverstonewilds:ostrich/ostrichlay",
+					"priorityForCancel": 1.65
+				},
+				{
+					"code": "seekfoodandeat",
+					"movespeed": 0.004,
+					"priority": 1.5,
+					"animationSpeed": 1,
+					"animation": "Walk",
+					"eatAnimation": "Eat",
+					"eatSound": "game:creature/animal-eat-small",
+					"eatTime": 1.5,
+					"mincooldownHours": 1,
+					"maxcooldownHours": 4,
+					"priorityForCancel": 1.6
+				},
+				{
+					"code": "wander",
+					"priority": 1.3,
+					"movespeed": 0.004,
+					"animationSpeed": 0.75,
+					"animation": "Walk",
+					"preferredLightLevel": 20,
+					"priorityForCancel": 1.35
+				},
+				{
+					"code": "idle",
+					"priority": 1.2,
+					"minduration": 3200,
+					"maxduration": 3200,
+					"mincooldown": 6000,
+					"maxcooldown": 20000,
+					"animation": "honk",
+					"animationSpeed": 0.95,
+					"whenNotInEmotionState": "aggressiveondamage"
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 5000,
+					"maxduration": 30000,
+					"mincooldown": 2000,
+					"maxcooldown": 120000,
+					"priorityForCancel": 1.25,
+					"animation": "Sit",
+					"whenNotInEmotionState": "aggressiveondamage"
+				},
+				{
+					"code": "idle",
+					"priority": 0.8,
+					"minduration": 5000000,
+					"maxduration": 5000000,
+					"mincooldown": 10000,
+					"maxcooldown": 30000,
+					"priorityForCancel": 1.45,
+					"animation": "Sleep",
+					"whenNotInEmotionState": "aggressiveondamage",
+					"duringDayTimeFrames": [ { "fromHour": 21, "toHour": 24 }, { "fromHour": 0, "toHour": 6 } ],
+					"stopOnNearbyEntityCodes": ["wolf-*", "bear-*", "direwolf-*"],
+					"stopRange": 8,
+					"stopOnHurt": true
+				},
+				{
+					"code": "lookaround",
+					"priority": 0.5
+				}
+			]
+		},
         "controlledphysics": { 
             "stepHeight": 1.1251,
             "stepUpSpeed": 0.1
@@ -529,157 +681,7 @@
             },
 			{ 
 				"code": "taskai",
-				"aiCreatureType": "LandCreature",
-				"aitasks": [
-            { "code": "fswfollowowner", "priority": 6, "slot": 0, "animation": "walk" },
-            { "code": "fswcompanionassist", "priority": 5, "slot": 0, "animation": "walk", "damage": 8 },
-                    {
-                        "code": "useinventory",
-                        "animation": "eat",
-                        "animationSpeed": 1,
-                        "priority": 1.5,
-                        "priorityForCancel": 1.7,
-                        "eatItemCategories": [ "Vegetable", "Grain", "Fruit" ],
-                        "eatItemCodes": [ "feverstonewilds:carrotbundle" ],
-                        "eatSound": "game:creature/animal-eat-small",
-                        "soundRange": 3,
-                        "soundStartMs": 950,
-                        "useTime": 3.2,
-                        "mincooldownHours": 1,
-                        "maxcooldownHours": 1.5
-                    },
-					{
-						"code": "meleeattack",
-						"entityCodes": ["player", "fox-*", "wolf-*", "hyena-*"],
-						"priority": 2,
-						"damage": 8,
-						"damageTier": 2,
-						"damageType": "SlashingAttack",
-						"slot": 1,
-						"mincooldown": 1500, 
-						"maxcooldown": 1500, 
-						"attackDurationMs": 900,
-						"damagePlayerAtMs": 300,
-						"animation": "Attack",
-						"animationSpeed": 2,
-						"whenInEmotionState": "aggressiveondamage",
-						"sound": "creature/ostrich/attack"
-					},
-					{
-						"code": "fleeentity",
-						"entityCodes": ["wolf-*", "hyena-*", "bear-*"],
-						"priority": 1.8,
-						"movespeed": 0.057,
-						"seekingRange": 12,
-						"animation": "Run",
-						"animationSpeed": 3,
-						"sound": "creature/ostrich/hurt",
-						"whenInEmotionState": "fleeondamage"
-					},
-					{
-						"code": "seekentity",
-						"entityCodes": ["player"],
-						"priority": 1.7,
-						"mincooldown": 1000, 
-						"maxcooldown": 1500, 
-						"seekingRange": 20,
-						"movespeed": 0.050,
-						"animation": "Run",
-						"animationSpeed": 3,
-						"whenInEmotionState": "aggressiveondamage"
-					},
-					{
-						"code": "getoutofwater",
-						"priority": 1.65,
-						"movespeed": 0.015,
-						"animation": "Walk",
-						"animationSpeed": 2
-					},
-					{
-						"code": "seekblockandlay",
-						"enabledByType": { "*-female": true, "*-male": false },
-						"priority": 1.6,
-						"layTime": 4,
-						"chickCodes": [ "tame-ostrich-chick" ],
-						"nestTypes": [ "ground-large" ],
-						"sitDays": 0.9,
-						"incubationDays": 6,
-						"movespeed": 0.012,
-						"animation": "Walk",
-						"mincooldownHours": 1,
-						"maxcooldownHours": 2,
-						"sitAnimation": "Sit",
-						"requiresNearbyEntityCode": "feverstonewilds:tame-ostrich-male",
-						"requiresNearbyEntityRange": 12,
-						"growthCapEntityCodes": ["feverstonewilds:tame-ostrich-chick", "tame-ostrich-female", "tame-ostrich-male"],
-						"failBlockCode": "feverstonewilds:egg-ostrich-1",
-						"sound": "feverstonewilds:ostrich/ostrichlay",
-						"priorityForCancel": 1.65
-					},
-					{
-						"code": "seekfoodandeat",
-						"movespeed": 0.004,
-						"priority": 1.5,
-						"animationSpeed": 1,
-						"animation": "Walk",
-						"eatAnimation": "Eat",
-						"eatSound": "game:creature/animal-eat-small",
-						"eatTime": 1.5,
-						"mincooldownHours": 1,
-						"maxcooldownHours": 4,
-						"priorityForCancel": 1.6
-					},
-					{
-						"code": "wander", 
-						"priority": 1.3, 
-						"movespeed": 0.004,
-						"animationSpeed": 0.75,
-						"animation": "Walk",
-						"preferredLightLevel": 20,
-						"priorityForCancel": 1.35
-					},
-					{
-						"code": "idle",
-						"priority": 1.2,
-						"minduration": 3200,
-						"maxduration": 3200,
-						"mincooldown": 6000,
-						"maxcooldown": 20000,
-						"animation": "honk",
-						"animationSpeed": 0.95,
-						"whenNotInEmotionState": "aggressiveondamage"
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 5000,
-						"maxduration": 30000,
-						"mincooldown": 2000,
-						"maxcooldown": 120000,
-						"priorityForCancel": 1.25,
-						"animation": "Sit",
-						"whenNotInEmotionState": "aggressiveondamage"
-					},
-					{
-						"code": "idle",
-						"priority": 0.8,
-						"minduration": 5000000,
-						"maxduration": 5000000,
-						"mincooldown": 10000,
-						"maxcooldown": 30000,
-						"priorityForCancel": 1.45,
-						"animation": "Sleep",
-						"whenNotInEmotionState": "aggressiveondamage",
-						"duringDayTimeFrames": [ { "fromHour": 21, "toHour": 24 }, { "fromHour": 0, "toHour": 6 } ],
-						"stopOnNearbyEntityCodes": ["wolf-*", "bear-*", "direwolf-*"],
-						"stopRange": 8,
-						"stopOnHurt": true
-					},
-					{
-						"code": "lookaround", 
-						"priority": 0.5
-					}
-				]
+				"aiCreatureType": "LandCreature"
 			},
 			{ "code": "ropetieable", "minGeneration": 2 },
 			{ "code": "pettable", "minGeneration": 1 },
