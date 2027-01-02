@@ -1,5 +1,6 @@
 {
 	"editor": {
+		"collapsedPaths": "Root/golem/topchest/rshoulder/rarm/rarmelbow,Root/golem/topchest/midchest,Root/golem/topchest/rshoulder/rarm,Root/golem/topchest/rshoulder/rarm/rarmelbow/rforearm,Root/golem/topchest/head",
 		"allAngles": false,
 		"entityTextureMode": false
 	},
@@ -2545,6 +2546,7 @@
 				}
 			]
 		},
+
 		{
 			"name": "dead",
 			"code": "dead",
@@ -2575,7 +2577,98 @@
 						"Cube54": { "offsetX": 6.5, "offsetY": 4.2, "offsetZ": 14.9, "rotationX": 86.0, "rotationY": 2.0, "rotationZ": -91.0 }
 					}
 				}
-			]		
+			]
+		},
+
+		{
+			"name": "smash",
+			"code": "smash",
+			"quantityframes": 32,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Hold",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"topchest": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rarm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"larm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rarmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"larmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"lforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"midchest": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -2.0 }
+					}
+				},
+				{
+					"frame": 10,
+					"elements": {
+						"topchest": { "offsetX": 0.0, "offsetY": 0.4, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -13.0 },
+						"rarm": { "rotationX": 0.0, "rotationY": -9.0, "rotationZ": -95.0 },
+						"larm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -95.0 },
+						"rarmelbow": { "rotationX": 9.0, "rotationY": 0.0, "rotationZ": -15.0 },
+						"larmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -15.0 },
+						"rforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"lforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -6.0 },
+						"midchest": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 13.0 }
+					}
+				},
+				{
+					"frame": 22,
+					"elements": {
+						"topchest": { "offsetX": 0.0, "offsetY": 0.4, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -13.0 },
+						"rarm": { "rotationX": -10.0, "rotationY": -9.0, "rotationZ": -145.0 },
+						"larm": { "rotationX": 10.0, "rotationY": 0.0, "rotationZ": -145.0 },
+						"rarmelbow": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -25.0 },
+						"larmelbow": { "rotationX": -22.5, "rotationY": 0.0, "rotationZ": 22.5 },
+						"rforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"lforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"midchest": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 13.0 }
+					}
+				},
+				{
+					"frame": 26,
+					"elements": {
+						"topchest": { "offsetX": 0.0, "offsetY": 0.4, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.8 },
+						"rarm": { "rotationX": -22.5, "rotationY": 0.0, "rotationZ": -120.0 },
+						"larm": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -120.0 },
+						"rarmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -15.0 },
+						"larmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"lforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 29,
+					"elements": {
+						"topchest": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"rarm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -62.0 },
+						"larm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -62.0 },
+						"rarmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"larmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"lforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 }
+					}
+				},
+				{
+					"frame": 31,
+					"elements": {
+						"topchest": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -1.0 },
+						"rarm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -55.0 },
+						"larm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -55.0 },
+						"rarmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"larmelbow": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"lforearm": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 12.0 }
+					}
+				}
+			]
 		}
 	]
 }

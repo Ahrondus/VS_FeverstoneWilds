@@ -1,6 +1,6 @@
 {
 	"editor": {
-		"collapsedPaths": "Root/Origin/chest/rump/lleg,Root/Origin/Torso/neck/head/lhorn,Root/Origin/Torso/TempGear3,Root/Origin/Torso/Neck/head/snout,Root/Origin/Torso/TempGear1,Root/Origin/Torso/TempGear2,Root/Origin/Torso/Neck,Root/Origin/Torso/Neck/head/botmouth,Root/Origin/Torso/LFrontShoulder/LeftFrontStorage,Root/Origin/chest/neck/head/botmouth,Root/Origin/chest/neck/head/lhorn,Root/Origin/Torso/RFrontShoulder/RFrontLeg1,Root/Origin/Torso/rump,Root/Origin/Torso/Neck/head/lhorn,Root/Origin/chest/neck/head/snout,Root/Origin/Torso/neck/NeckRidge1,Root/Origin/chest/neck/Cube1,Root/Origin/chest/rump/Cube54,Root/Origin/Torso/rump/LRearLeg,Root/Origin/Torso/Neck/NeckRidge1,Root/Origin/Torso/LFrontShoulder/LFrontLeg1,Root/Origin/chest/neck/head/rhorn,Root/Origin/chest/rump/tail,Root/Origin/Torso/RFrontShoulder/RightFrontStorage,Root/Origin/Torso/neck/head/rhorn,Root/Origin/Torso/humpback,Root/Origin/Torso/rump/Cube54,Root/Origin/chest/Mid Body,Root/Origin/Torso/Neck/head,Root/Origin/chest/humpback,Root/Origin/chest/neck/head,Root/Origin/chest/rarm/RightFrontStorage,Root/Origin/Torso/neck/head/botmouth,Root/Origin/chest/rump/rleg,Root/Origin/Torso/rump/RRearLeg,Root/Origin/Torso/Neck/head/rhorn,Root/Origin/Torso/rump/RearUpperStorage",
+		"collapsedPaths": "Root/Origin/chest/rump/lleg,Root/Origin/Torso/LFrontShoulder,Root/Origin/Torso/neck/head/lhorn,Root/Origin/Torso/TempGear3,Root/Origin/Torso/Neck/head/snout,Root/Origin/Torso/RFrontShoulder,Root/Origin/Torso/TempGear1,Root/Origin/Torso/TempGear2,Root/Origin/Torso/Neck,Root/Origin/Torso/LFrontShoulder/LeftFrontStorage,Root/Origin/Torso/Mid Body,Root/Origin/chest/neck/head/botmouth,Root/Origin/chest/neck/head/lhorn,Root/Origin/Torso/Neck/head/lhorn,Root/Origin/Torso/Ribs,Root/Origin/chest/neck/head/snout,Root/Origin/Torso/neck/NeckRidge1,Root/Origin/chest/neck/Cube1,Root/Origin/chest/rump/Cube54,Root/Origin/Torso/rump/LRearLeg,Root/Origin/Torso/Neck/NeckRidge1,Root/Origin/chest/neck/head/rhorn,Root/Origin/chest/rump/tail,Root/Origin/Torso/RFrontShoulder/RightFrontStorage,Root/Origin/Torso/neck/head/rhorn,Root/Origin/Torso/humpback,Root/Origin/Torso/rump/Cube54,Root/Origin/chest/Mid Body,Root/Origin/chest/humpback,Root/Origin/chest/neck/head,Root/Origin/chest/rarm/RightFrontStorage,Root/Origin/Torso/neck/head/botmouth,Root/Origin/chest/rump/rleg,Root/Origin/Torso/rump/RRearLeg,Root/Origin/Torso/Neck/head/rhorn,Root/Origin/Torso/rump/RearUpperStorage",
 		"allAngles": false,
 		"entityTextureMode": false
 	},
@@ -9,7 +9,6 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"bisonskin4": "entity/land/bison/bisonskin4"
 	},
 	"elements": [
 		{
@@ -74,7 +73,8 @@
 											"rotationX": "0.0","rotationY": "0.0","rotationZ": "0.0"
 										}
 									]
-								}
+								},
+{"name":"MidLowerStorage","from":[6,-6,-1.7],"to":[19,0,17.4],"faces":{"north":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"east":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"south":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"west":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"up":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"down":{"texture":"#null","uv":[0,0,1,1],"enabled":false}},"attachmentpoints":[{"code":"MidLowerAP","posX":0,"posY":0,"posZ":0}]}
 							],
 							"attachmentpoints": [
 								{
@@ -305,8 +305,8 @@
 						},
 						{
 							"name": "LFrontShoulder",
-							"from": [ -2.0, -3.636, 14.544 ],
-							"to": [ 5.272, 6.06, 19.392 ],
+							"from": [ -2.0, -3.15, 14.544 ],
+							"to": [ 5.272, 6.546, 19.392 ],
 							"rotationOrigin": [ 1.636, 2.0, 16.54 ],
 							"rotationZ": 22.5,
 							"faces": {
@@ -336,7 +336,7 @@
 										{
 											"name": "LFrontLeg2",
 											"from": [ 0.61, -8.484, 0.1212 ],
-											"to": [ 6.67, 1.212, 4.1208 ],
+											"to": [ 6.61, 3.212, 4.1208 ],
 											"rotationOrigin": [ 2.25, 0.0, 2.1816 ],
 											"rotationZ": -15.0,
 											"faces": {
@@ -371,8 +371,8 @@
 						},
 						{
 							"name": "RFrontShoulder",
-							"from": [ -2.0, -3.636, -1.212 ],
-							"to": [ 5.272, 6.06, 3.636 ],
+							"from": [ -2.0, -3.15, -1.212 ],
+							"to": [ 5.272, 6.546, 3.636 ],
 							"rotationOrigin": [ 1.636, 2.0, 1.79 ],
 							"rotationZ": 22.5,
 							"faces": {
@@ -402,7 +402,7 @@
 										{
 											"name": "RFrontLeg2",
 											"from": [ 0.61, -8.484, 0.1212 ],
-											"to": [ 6.67, 1.212, 4.1208 ],
+											"to": [ 6.61, 3.212, 4.1208 ],
 											"rotationOrigin": [ 2.25, 0.0, 2.1816 ],
 											"rotationZ": -15.0,
 											"faces": {
@@ -573,12 +573,12 @@
 													"rotationOrigin": [ 0.196, 0.5908, 3.1512 ],
 													"rotationZ": -30.0,
 													"faces": {
-														"north": { "texture": "#bisonskin4", "uv": [ 2.2222, 8.4444, 2.4444, 12.0 ] },
-														"east": { "texture": "#bisonskin4", "uv": [ 0.8889, 9.7778, 4.0, 12.6667 ], "rotation": 90, "autoUv": false },
-														"south": { "texture": "#bisonskin4", "uv": [ 2.2222, 10.2222, 2.4444, 13.7778 ] },
-														"west": { "texture": "#bisonskin4", "uv": [ 1.7778, 10.4444, 4.4444, 13.7778 ], "rotation": 90, "autoUv": false },
-														"up": { "texture": "#bisonskin4", "uv": [ 2.0, 8.6667, 2.2222, 12.2222 ] },
-														"down": { "texture": "#bisonskin4", "uv": [ 2.0, 9.1111, 2.2222, 12.6667 ] }
+														"north": { "texture": "#bisonskin4", "uv": [ 2.0, 8.5, 2.5, 12.0 ], "enabled": false },
+														"east": { "texture": "#bisonskin4", "uv": [ 0.8889, 9.7778, 4.0, 12.6667 ], "rotation": 90, "autoUv": false, "enabled": false },
+														"south": { "texture": "#bisonskin4", "uv": [ 2.0, 10.0, 2.5, 13.5 ], "enabled": false },
+														"west": { "texture": "#bisonskin4", "uv": [ 1.78, 10.44, 4.44, 13.78 ], "rotation": 90, "autoUv": false, "windMode": [-1,-1,-1,-1] },
+														"up": { "texture": "#bisonskin4", "uv": [ 2.0, 8.5, 2.5, 12.0 ], "enabled": false },
+														"down": { "texture": "#bisonskin4", "uv": [ 2.0, 9.0, 2.5, 12.5 ], "enabled": false }
 													}
 												},
 												{
@@ -1820,9 +1820,144 @@
 		},
 
 		{
+			"name": "Trot",
+			"code": "trot",
+			"quantityframes": 24,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Repeat",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Torso": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"LFrontLeg2": { "offsetX": 1.0, "offsetY": 0.9, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 90.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.7, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"LRearLeg3": { "offsetX": -1.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"RRearLeg": { "offsetX": 0.5, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
+						"RRearLeg3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0 },
+						"Tail1": { "rotationX": -5.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Tail2": { "rotationX": -5.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.4, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
+						"RFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -14.0 },
+						"LFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"LFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 18.0 },
+						"RRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -21.0 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.0 },
+						"LRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 21.0 },
+						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LeftFrontStorage": { "offsetX": 0.5, "offsetY": -2.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 23.0 },
+						"RightFrontStorage": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 4,
+					"elements": {
+						"Torso": { "rotationX": 2.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": -2.0, "rotationY": 0.0, "rotationZ": -30.0 },
+						"LFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"LFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 13.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -2.0, "rotationY": 0.0, "rotationZ": 20.0 },
+						"RFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 27.0 },
+						"RFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 3.3, "offsetZ": 0.0, "rotationX": 1.0, "rotationY": 0.0, "rotationZ": -8.0 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -34.0 },
+						"LRearLeg3": { "offsetX": -2.0, "offsetY": 0.8, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 45.0 },
+						"LRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 2.0, "offsetZ": 0.0, "rotationX": 1.0, "rotationY": 0.0, "rotationZ": -25.0 },
+						"RRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
+						"RRearLeg3": { "offsetX": 0.0, "offsetY": 0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 33.0 },
+						"RRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"rump": { "rotationX": -3.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 5.0, "rotationZ": 0.0 },
+						"RFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -13.0 },
+						"LeftFrontStorage": { "offsetX": 0.7, "offsetY": -2.2, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 30.0 },
+						"RightFrontStorage": { "offsetX": -1.7, "offsetY": 2.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -20.0 }
+					}
+				},
+				{
+					"frame": 8,
+					"elements": {
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.1, "offsetZ": 0.0 },
+						"LRearLeg": { "offsetX": 0.25, "offsetY": 2.55, "offsetZ": 0.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 2.35, "offsetZ": 0.0 },
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 20.75 }
+					}
+				},
+				{
+					"frame": 12,
+					"elements": {
+						"Torso": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.4, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
+						"LFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -14.0 },
+						"LeftFrontStorage": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"RFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"RFrontLeg2": { "offsetX": 1.0, "offsetY": 0.9, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 90.0 },
+						"RFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 18.0 },
+						"RightFrontStorage": { "offsetX": 0.5, "offsetY": -2.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 23.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Tail1": { "rotationX": 5.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Tail2": { "rotationX": 5.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "offsetX": 0.5, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0 },
+						"LRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -21.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.7, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"RRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.0 },
+						"RRearLeg3": { "offsetX": -1.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"RRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 21.0 }
+					}
+				},
+				{
+					"frame": 16,
+					"elements": {
+						"Torso": { "rotationX": -2.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 2.0, "rotationY": 0.0, "rotationZ": 20.0 },
+						"LFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -13.0 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 27.0 },
+						"LFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
+						"LeftFrontStorage": { "offsetX": -1.7, "offsetY": 2.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -20.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": 2.0, "rotationY": 0.0, "rotationZ": -30.0 },
+						"RFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"RFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"RFrontHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 13.0 },
+						"RightFrontStorage": { "offsetX": 0.7, "offsetY": -2.2, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 30.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": -5.0, "rotationZ": 0.0 },
+						"rump": { "rotationX": 3.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 2.0, "offsetZ": 0.0, "rotationX": -1.0, "rotationY": 0.0, "rotationZ": -25.0 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
+						"LRearLeg3": { "offsetX": 0.0, "offsetY": 0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 33.0 },
+						"LRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 3.3, "offsetZ": 0.0, "rotationX": -1.0, "rotationY": 0.0, "rotationZ": -8.0 },
+						"RRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -34.0 },
+						"RRearLeg3": { "offsetX": -2.0, "offsetY": 0.8, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 45.0 },
+						"RRearHoof": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 }
+					}
+				},
+				{
+					"frame": 20,
+					"elements": {
+						"RRearLeg": { "offsetX": 0.25, "offsetY": 2.55, "offsetZ": 0.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 20.75 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.1, "offsetZ": 0.0 }
+					}
+				}
+			]
+		},
+
+		{
 			"name": "Run",
 			"code": "run",
-			"quantityframes": 38,
+			"quantityframes": 28,
 			"onActivityStopped": "EaseOut",
 			"onAnimationEnd": "Repeat",
 			"keyframes": [
@@ -1843,7 +1978,7 @@
 					}
 				},
 				{
-					"frame": 8,
+					"frame": 7,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
 						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
@@ -1859,12 +1994,12 @@
 					}
 				},
 				{
-					"frame": 18,
+					"frame": 14,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
-						"LFrontShoulder": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": -0.2, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 11.0 },
 						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RFrontShoulder": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": -0.2, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 11.0 },
 						"RFrontLeg2": { "offsetX": -1.212, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
 						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
@@ -1872,15 +2007,17 @@
 						"LRearLeg": { "offsetX": 0.0, "offsetY": 2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"RRearLeg": { "offsetX": 0.0, "offsetY": 1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 }
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"RFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
-					"frame": 28,
+					"frame": 21,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
-						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
-						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 2.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -16.0 },
 						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
 						"RFrontLeg2": { "offsetX": -1.212, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -8.0 },
@@ -1889,7 +2026,8 @@
 						"LRearLeg": { "offsetX": 0.0, "offsetY": 2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
 						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"RRearLeg": { "offsetX": 0.0, "offsetY": 1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
-						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -16.0 }
 					}
 				}
 			]
@@ -1952,7 +2090,12 @@
 					"elements": {
 						"Torso": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -2.0 },
-						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 1.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 1.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -1960,7 +2103,12 @@
 					"elements": {
 						"Torso": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -1.0 },
 						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -2.0 },
-						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 1.0 },
+						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 1.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.3 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.3 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 }
 					}
 				}
 			]
@@ -1969,7 +2117,7 @@
 		{
 			"name": "Die",
 			"code": "die",
-			"quantityframes": 51,
+			"quantityframes": 31,
 			"onActivityStopped": "Stop",
 			"onAnimationEnd": "Hold",
 			"keyframes": [
@@ -1987,11 +2135,12 @@
 						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
-					"frame": 10,
+					"frame": 5,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
@@ -2002,7 +2151,7 @@
 					}
 				},
 				{
-					"frame": 15,
+					"frame": 10,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 4.848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
 						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
@@ -2017,7 +2166,7 @@
 					}
 				},
 				{
-					"frame": 20,
+					"frame": 15,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 3.636, "offsetZ": 0.0, "rotationX": -22.5, "rotationY": 0.0, "rotationZ": -10.0 },
 						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
@@ -2033,30 +2182,31 @@
 					}
 				},
 				{
-					"frame": 30,
+					"frame": 20,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 6.06, "offsetZ": -13.332, "rotationX": -67.5, "rotationY": 0.0, "rotationZ": -10.0 },
 						"LFrontShoulder": { "rotationX": -22.5, "rotationY": 0.0, "rotationZ": 22.5 },
 						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
 						"RFrontShoulder": { "rotationX": -22.5, "rotationY": 0.0, "rotationZ": 22.5 },
 						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
-						"Neck": { "rotationX": 0.0, "rotationY": 22.5, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 12.0, "rotationY": 22.5, "rotationZ": 0.0 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
 						"rump": { "rotationX": 0.0, "rotationY": -10.0, "rotationZ": 0.0 },
 						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
-						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 }
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"head": { "rotationX": 20.0, "rotationY": -6.4, "rotationZ": 0.0 }
 					}
 				},
 				{
-					"frame": 35,
+					"frame": 25,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 8.484, "offsetZ": -18.18, "rotationX": -90.0, "rotationY": 0.0, "rotationZ": -10.0 },
 						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
 						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
 						"RFrontShoulder": { "rotationX": -22.5, "rotationY": 0.0, "rotationZ": 0.0 },
 						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
-						"Neck": { "rotationX": 0.0, "rotationY": 22.5, "rotationZ": 0.0 },
-						"head": { "rotationX": 0.0, "rotationY": -8.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 33.0, "rotationY": 22.5, "rotationZ": 0.0 },
+						"head": { "rotationX": 30.0, "rotationY": 4.0, "rotationZ": 0.0 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
 						"rump": { "rotationX": 0.0, "rotationY": -10.0, "rotationZ": 0.0 },
 						"Tail1": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 0.0 },
@@ -2067,15 +2217,15 @@
 					}
 				},
 				{
-					"frame": 50,
+					"frame": 30,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 8.484, "offsetZ": -18.18, "rotationX": -90.0, "rotationY": 0.0, "rotationZ": -10.0 },
 						"LFrontShoulder": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 22.5 },
 						"LFrontLeg2": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -22.5 },
 						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
-						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"head": { "rotationX": 0.0, "rotationY": -8.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 31.0, "rotationY": 2.0, "rotationZ": -12.0 },
+						"head": { "rotationX": 40.0, "rotationY": -8.0, "rotationZ": -2.0 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 8.0 },
 						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Tail1": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 0.0 },
@@ -2091,20 +2241,20 @@
 		{
 			"name": "Dead",
 			"code": "dead",
-			"quantityframes": 2,
+			"quantityframes": 1,
 			"onActivityStopped": "EaseOut",
 			"onAnimationEnd": "Hold",
 			"keyframes": [
 				{
-					"frame": 1,
+					"frame": 0,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": 8.484, "offsetZ": -18.18, "rotationX": -90.0, "rotationY": 0.0, "rotationZ": -10.0 },
 						"LFrontShoulder": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 22.5 },
 						"LFrontLeg2": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -22.5 },
 						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
-						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"head": { "rotationX": 0.0, "rotationY": -8.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 31.0, "rotationY": 2.0, "rotationZ": -12.0 },
+						"head": { "rotationX": 40.0, "rotationY": -8.0, "rotationZ": -2.0 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 8.0 },
 						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Tail1": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 0.0 },
@@ -2118,9 +2268,147 @@
 		},
 
 		{
+			"name": "Wounded-Idle",
+			"code": "wounded-idle",
+			"quantityframes": 60,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Repeat",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Torso": { "offsetX": 1.0, "offsetY": 2.484, "offsetZ": -18.18, "rotationX": -69.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"LFrontShoulder": { "rotationX": 10.5, "rotationY": 0.0, "rotationZ": 22.5 },
+						"LFrontLeg2": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -22.5 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -22.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"Neck": { "rotationX": 33.0, "rotationY": 4.0, "rotationZ": -4.0 },
+						"head": { "rotationX": 23.0, "rotationY": 3.0, "rotationZ": 7.0 },
+						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -21.0, "rotationY": -3.0, "rotationZ": 0.0 },
+						"Tail1": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "rotationX": 18.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"RRearLeg": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0 },
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 }
+					}
+				},
+				{
+					"frame": 30,
+					"elements": {
+						"Torso": { "offsetX": 1.0, "offsetY": 2.484, "offsetZ": -17.6, "rotationX": -69.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"LFrontShoulder": { "rotationX": 12.5, "rotationY": 0.0, "rotationZ": 22.5 },
+						"LFrontLeg2": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -22.5 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": -0.45 },
+						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"Neck": { "rotationX": 33.0, "rotationY": 1.0, "rotationZ": -4.0 },
+						"head": { "rotationX": 23.0, "rotationY": 5.0, "rotationZ": 7.0 },
+						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"rump": { "offsetX": -0.1, "offsetY": 0.0, "offsetZ": -0.5, "rotationX": -21.0, "rotationY": -3.0, "rotationZ": 0.0 },
+						"Tail1": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "rotationX": 18.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"RRearLeg": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0 },
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 }
+					}
+				}
+			]
+		},
+
+		{
+			"name": "Wounded-Stand",
+			"code": "wounded-stand",
+			"quantityframes": 22,
+			"onActivityStopped": "Rewind",
+			"onAnimationEnd": "EaseOut",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Torso": { "offsetX": 1.0, "offsetY": 2.484, "offsetZ": -18.18, "rotationX": -69.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 10.5, "rotationY": 0.0, "rotationZ": 22.5 },
+						"LFrontLeg2": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -22.5 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -22.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg2": { "offsetX": -5.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"Neck": { "rotationX": 33.0, "rotationY": 4.0, "rotationZ": -4.0 },
+						"head": { "rotationX": 23.0, "rotationY": 3.0, "rotationZ": 7.0 },
+						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -21.0, "rotationY": -3.0, "rotationZ": 0.0 },
+						"Tail1": { "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "rotationX": 18.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0 },
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"Tail2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 7,
+					"elements": {
+						"Torso": { "offsetX": 1.0, "offsetY": -4.516, "offsetZ": -12.18, "rotationX": -29.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"LFrontShoulder": { "offsetX": 2.0, "offsetY": 2.0, "offsetZ": 0.0, "rotationX": -8.5, "rotationY": 0.0, "rotationZ": 22.5 },
+						"LFrontLeg2": { "offsetX": -1.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 22.5, "rotationY": 0.0, "rotationZ": -16.5 },
+						"RFrontShoulder": { "rotationX": 16.0, "rotationY": 0.0, "rotationZ": 39.5 },
+						"RFrontLeg2": { "offsetX": -5.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -90.0 },
+						"Neck": { "rotationX": 10.0, "rotationY": 4.0, "rotationZ": 8.0 },
+						"head": { "rotationX": 23.0, "rotationY": 3.0, "rotationZ": 7.0 },
+						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -21.0, "rotationY": -3.0, "rotationZ": 10.0 },
+						"Tail1": { "rotationX": 31.5, "rotationY": 0.0, "rotationZ": 7.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 2.0, "offsetZ": 3.0, "rotationX": 3.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"LRearLeg3": { "rotationX": 10.0, "rotationY": 14.0, "rotationZ": 7.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 6.0, "offsetZ": 0.0, "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 45.0 },
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 18.0 }
+					}
+				},
+				{
+					"frame": 14,
+					"elements": {
+						"Torso": { "offsetX": 1.0, "offsetY": -2.516, "offsetZ": -1.18, "rotationX": -1.0, "rotationY": 11.0, "rotationZ": -10.0 },
+						"LFrontShoulder": { "offsetX": 1.0, "offsetY": 2.0, "offsetZ": 0.0, "rotationX": -2.5, "rotationY": -12.0, "rotationZ": -0.5 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 8.5 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 1.0, "offsetZ": 0.0, "rotationX": 16.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"RFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 1.0, "rotationY": 0.0, "rotationZ": 13.0 },
+						"head": { "rotationX": 7.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -5.0, "rotationY": -3.0, "rotationZ": 9.0 },
+						"Tail1": { "rotationX": 3.5, "rotationY": 0.0, "rotationZ": 7.0 },
+						"Tail2": { "rotationX": 31.0, "rotationY": 0.0, "rotationZ": 18.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 3.0, "offsetZ": 3.0, "rotationX": -2.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"LRearLeg3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -13.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 5.0, "offsetZ": 0.0, "rotationX": 22.5, "rotationY": 0.0, "rotationZ": 2.0 },
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.5 }
+					}
+				},
+				{
+					"frame": 21,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Tail2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RRearLeg3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				}
+			]
+		},
+
+		{
 			"name": "Attack",
 			"code": "attack",
-			"quantityframes": 36,
+			"quantityframes": 26,
 			"onActivityStopped": "PlayTillEnd",
 			"onAnimationEnd": "Stop",
 			"keyframes": [
@@ -2136,7 +2424,7 @@
 					}
 				},
 				{
-					"frame": 7,
+					"frame": 5,
 					"elements": {
 						"Torso": { "offsetX": 2.424, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
 						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
@@ -2147,7 +2435,7 @@
 					}
 				},
 				{
-					"frame": 15,
+					"frame": 10,
 					"elements": {
 						"Torso": { "offsetX": -1.212, "offsetY": 6.7872, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 },
@@ -2159,7 +2447,7 @@
 					}
 				},
 				{
-					"frame": 22,
+					"frame": 15,
 					"elements": {
 						"Torso": { "offsetX": -6.06, "offsetY": 4.3632, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
@@ -2173,7 +2461,7 @@
 					}
 				},
 				{
-					"frame": 27,
+					"frame": 20,
 					"elements": {
 						"Torso": { "offsetX": -6.06, "offsetY": 3.1512, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -20.0 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
@@ -2187,7 +2475,7 @@
 					}
 				},
 				{
-					"frame": 31,
+					"frame": 25,
 					"elements": {
 						"Torso": { "offsetX": -6.06, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
@@ -2218,55 +2506,55 @@
 						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Neck": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"LRearLeg": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RRearLeg": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
 					"frame": 8,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
-						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0 },
-						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
+						"RFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
 						"Neck": { "offsetX": 1.212, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 },
-						"LRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
-						"RRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
+						"LRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"RRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
 					}
 				},
 				{
 					"frame": 17,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
-						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
+						"RFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
 						"Neck": { "offsetX": 2.424, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
-						"LRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
-						"RRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
+						"LRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"RRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
 					}
 				},
 				{
 					"frame": 35,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
-						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
+						"RFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
 						"Neck": { "offsetX": 2.424, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"LRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
-						"RRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
+						"LRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"RRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
 					}
 				},
 				{
 					"frame": 45,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
-						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.9696, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
+						"RFrontShoulder": { "offsetX": 0.2, "offsetY": 1.1, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
 						"Neck": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"LRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
-						"RRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
+						"LRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"RRearLeg": { "offsetX": 0.6, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 }
 					}
 				},
 				{
@@ -2277,8 +2565,8 @@
 						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Neck": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"botmouth": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"LRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RRearLeg": { "offsetX": 0.0, "offsetY": -0.4848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				}
 			]
@@ -2321,12 +2609,12 @@
 					"frame": 0,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": -13.332, "offsetZ": 0.0, "rotationX": -5.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"LFrontShoulder": { "offsetX": 2.424, "offsetY": 3.636, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 2.424, "offsetY": 3.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
 						"LFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
-						"LFrontLeg2": { "offsetX": 0.0, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -90.0 },
-						"RFrontShoulder": { "offsetX": 1.212, "offsetY": 4.848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RFrontLeg2": { "offsetX": -1.212, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -73.0 },
-						"Neck": { "rotationX": 0.0, "rotationY": 35.0, "rotationZ": -5.0 },
+						"LFrontLeg2": { "offsetX": -3.0, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -90.0 },
+						"RFrontShoulder": { "offsetX": 2.42, "offsetY": 3.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"RFrontLeg2": { "offsetX": -3.0, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -73.0 },
+						"Neck": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 35.0, "rotationZ": -5.0 },
 						"head": { "rotationX": 8.0, "rotationY": 15.0, "rotationZ": -15.0 },
 						"rump": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": -10.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
@@ -2341,14 +2629,14 @@
 					"frame": 30,
 					"elements": {
 						"Torso": { "offsetX": 0.0, "offsetY": -13.332, "offsetZ": 0.0, "rotationX": -5.0, "rotationY": 0.0, "rotationZ": -1.0 },
-						"Neck": { "rotationX": 0.0, "rotationY": 35.0, "rotationZ": -4.0 },
+						"Neck": { "offsetX": 0.5, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 35.0, "rotationZ": -4.0 },
 						"head": { "rotationX": 8.0, "rotationY": 15.0, "rotationZ": -15.0 },
-						"LFrontShoulder": { "offsetX": 2.424, "offsetY": 3.636, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 2.7, "offsetY": 3.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.5 },
 						"LFrontLeg1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
-						"LFrontLeg2": { "offsetX": 0.0, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -90.0 },
-						"RFrontShoulder": { "offsetX": 1.212, "offsetY": 4.848, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RFrontLeg2": { "offsetX": -1.212, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -73.0 },
-						"rump": { "offsetX": 0.0, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": -10.0, "rotationY": 0.0, "rotationZ": 1.0 },
+						"LFrontLeg2": { "offsetX": -3.0, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -90.0 },
+						"RFrontShoulder": { "offsetX": 2.7, "offsetY": 3.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.5 },
+						"RFrontLeg2": { "offsetX": -3.0, "offsetY": -2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -73.0 },
+						"rump": { "offsetX": 0.3, "offsetY": -0.8, "offsetZ": 0.0, "rotationX": -10.0, "rotationY": 0.0, "rotationZ": 1.0 },
 						"LRearLeg": { "rotationX": -45.0, "rotationY": 0.0, "rotationZ": 22.5 },
 						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": -2.424, "rotationX": -58.0, "rotationY": 0.0, "rotationZ": 0.0 },
@@ -2363,7 +2651,7 @@
 		{
 			"name": "Sleep",
 			"code": "sleep",
-			"quantityframes": 50,
+			"quantityframes": 60,
 			"onActivityStopped": "EaseOut",
 			"onAnimationEnd": "Repeat",
 			"keyframes": [
@@ -2371,28 +2659,265 @@
 					"frame": 0,
 					"elements": {
 						"Torso": { "offsetX": 6.06, "offsetY": -6.06, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
-						"LFrontShoulder": { "offsetX": -2.424, "offsetY": -3.636, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"LFrontShoulder": { "offsetX": -2.424, "offsetY": -4.8, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 },
 						"LFrontLeg1": { "offsetX": 2.424, "offsetY": 2.424, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -90.0 },
 						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
-						"RFrontShoulder": { "offsetX": -1.212, "offsetY": -3.636, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 35.0 },
-						"RFrontLeg1": { "offsetX": 4.1208, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -112.5 },
+						"RFrontShoulder": { "offsetX": -2.42, "offsetY": -4.8, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"RFrontLeg1": { "offsetX": 2.42, "offsetY": 2.42, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -90.0 },
 						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
 						"Neck": { "offsetX": 2.424, "offsetY": -1.212, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
-						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
-						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"LRearLeg": { "offsetX": -2.424, "offsetY": 2.424, "offsetZ": 0.0, "rotationX": -22.5, "rotationY": 0.0, "rotationZ": -22.5 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -14.0 },
+						"rump": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "offsetX": 0.576, "offsetY": 2.424, "offsetZ": 0.0, "rotationX": -22.5, "rotationY": 0.0, "rotationZ": -35.5 },
 						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -22.5 },
 						"RRearLeg": { "offsetX": 0.0, "offsetY": 1.212, "offsetZ": -1.212, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -45.0 },
 						"RRearLeg2": { "rotationX": -22.5, "rotationY": 0.0, "rotationZ": 0.0 },
-						"RRearLeg3": { "rotationX": 0.0, "rotationY": 22.5, "rotationZ": -15.0 }
+						"RRearLeg3": { "rotationX": 0.0, "rotationY": 22.5, "rotationZ": -15.0 },
+						"Tail1": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 8.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 13.0 },
+						"Tail3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 12.0 }
 					}
 				},
 				{
-					"frame": 20,
+					"frame": 30,
 					"elements": {
 						"Torso": { "offsetX": 6.06, "offsetY": -6.06, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -11.0 },
 						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 24.0 },
-						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 }
+						"rump": { "offsetX": 0.0, "offsetY": 0.3, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 1.5 },
+						"LFrontShoulder": { "offsetX": -2.3, "offsetY": -4.8, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 11.0 },
+						"RFrontShoulder": { "offsetX": -2.3, "offsetY": -4.8, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 11.0 },
+						"LRearLeg": { "offsetX": 0.7, "offsetY": 2.5, "offsetZ": 0.0, "rotationX": -22.5, "rotationY": 0.0, "rotationZ": -36.5 }
+					}
+				}
+			]
+		},
+
+		{
+			"name": "Horn-Lock",
+			"code": "horn-lock",
+			"quantityframes": 36,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Repeat",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": -0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"Neck": { "rotationX": -10.0, "rotationY": 0.0, "rotationZ": -12.0 },
+						"head": { "rotationX": -11.0, "rotationY": 0.0, "rotationZ": 20.0 },
+						"rump": { "offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -3.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 3.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 7,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": -0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -11.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -11.0 },
+						"Neck": { "rotationX": -10.0, "rotationY": 0.0, "rotationZ": -12.0 },
+						"head": { "rotationX": -4.0, "rotationY": 0.0, "rotationZ": 19.0 },
+						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": -0.3, "offsetZ": 0.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 3.0, "rotationY": 0.0, "rotationZ": 10.0 }
+					}
+				},
+				{
+					"frame": 14,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": -0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -10.0 },
+						"Neck": { "rotationX": -10.0, "rotationY": 0.0, "rotationZ": -12.0 },
+						"head": { "rotationX": -11.0, "rotationY": 0.0, "rotationZ": 17.0 },
+						"rump": { "offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": -3.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 3.0, "rotationY": 0.0, "rotationZ": 10.0 }
+					}
+				},
+				{
+					"frame": 21,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": -0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 3.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -11.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -11.0 },
+						"Neck": { "rotationX": -10.0, "rotationY": 0.0, "rotationZ": -11.0 },
+						"head": { "rotationX": -4.0, "rotationY": 0.0, "rotationZ": 19.0 },
+						"rump": { "offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -5.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 14.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -3.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": -3.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": -0.3, "offsetZ": 0.0, "rotationX": 3.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 29,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": 0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -1.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -11.0 },
+						"Neck": { "rotationX": -1.0, "rotationY": 19.0, "rotationZ": -5.0 },
+						"head": { "rotationX": -4.0, "rotationY": 17.0, "rotationZ": 25.0 },
+						"rump": { "offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 7.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 2.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 1.0, "offsetZ": 0.0, "rotationX": -3.0, "rotationY": 0.0, "rotationZ": 8.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 1.0, "offsetZ": 0.0, "rotationX": 3.0, "rotationY": 0.0, "rotationZ": 8.0 },
+						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -14.0 },
+						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 35,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": -1.0, "rotationY": 14.0, "rotationZ": 0.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"rump": { "offsetX": 0.5, "offsetY": -0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				}
+			]
+		},
+
+		{
+			"name": "Turn-Right",
+			"code": "turn-right",
+			"quantityframes": 1,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Repeat",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Neck": { "rotationX": 0.0, "rotationY": -13.0, "rotationZ": 0.0 },
+						"head": { "rotationX": 0.0, "rotationY": -13.0, "rotationZ": 0.0 }
+					}
+				}
+			]
+		},
+
+		{
+			"name": "Turn-Left",
+			"code": "turn-left",
+			"quantityframes": 1,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Repeat",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Neck": { "rotationX": 0.0, "rotationY": 13.0, "rotationZ": 0.0 },
+						"head": { "rotationX": 0.0, "rotationY": 13.0, "rotationZ": 0.0 }
+					}
+				}
+			]
+		},
+
+		{
+			"name": "Swim",
+			"code": "swim",
+			"quantityframes": 28,
+			"onActivityStopped": "Stop",
+			"onAnimationEnd": "Repeat",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": -9.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -8.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.0 },
+						"LFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -26.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -27.0 },
+						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 12.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 7.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 16.0 },
+						"Tail3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 26.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 17.0 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 24.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 6.0 },
+						"RFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 7,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": -9.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.0 },
+						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"LFrontLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -6.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -11.0 },
+						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 11.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 8.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 19.0 },
+						"Tail3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 26.0 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 18.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 5.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 3.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -9.0 }
+					}
+				},
+				{
+					"frame": 14,
+					"elements": {
+						"Torso": { "offsetX": 0.0, "offsetY": -9.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -6.0 },
+						"LFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 45.0 },
+						"LFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
+						"RFrontShoulder": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -4.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -13.0 },
+						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 8.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 9.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0 },
+						"Tail3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 26.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -32.5 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 18.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 5.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -12.0 },
+						"RFrontLeg2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				},
+				{
+					"frame": 21,
+					"elements": {
+						"Torso": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -7.0 },
+						"LFrontShoulder": { "offsetX": 1.0, "offsetY": 1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 35.0 },
+						"LFrontLeg2": { "offsetX": -1.0, "offsetY": 1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -45.0 },
+						"RFrontShoulder": { "offsetX": 0.0, "offsetY": 1.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 35.0 },
+						"Neck": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -2.0 },
+						"head": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -8.0 },
+						"rump": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 10.0 },
+						"Tail1": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 8.0 },
+						"Tail2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 13.0 },
+						"Tail3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 26.0 },
+						"LRearLeg": { "offsetX": 0.0, "offsetY": 2.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -20.5 },
+						"LRearLeg2": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 18.0 },
+						"LRearLeg3": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 4.0 },
+						"RRearLeg": { "offsetX": 0.0, "offsetY": 3.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -13.5 },
+						"RFrontLeg2": { "offsetX": -3.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -59.5 }
 					}
 				}
 			]

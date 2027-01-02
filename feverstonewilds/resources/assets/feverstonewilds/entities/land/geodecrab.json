@@ -55,6 +55,84 @@
             }
 		]
 	},
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{
+					"code": "fleeentity",
+					"entityCodes": [ "player" ],
+					"priority": 1.5,
+					"movespeed": 0.030,
+					"seekingRange": 12,
+					"animation": "run",
+					"animationSpeed": 3.5
+				},
+				{
+					"code": "getoutofwater",
+					"priority": 1.4,
+					"movespeed": 0.02,
+					"animation": "run",
+					"animationSpeed": 0.8
+				},
+				{
+					"code": "idle",
+					"priority": 1.35,
+					"priorityForCancel": 1.35,
+					"minduration": 5000000,
+					"maxduration": 5000000,
+					"mincooldown": 10000,
+					"maxcooldown": 30000,
+					"animation": " ",
+					"whenNotInEmotionState": "aggressiveondamage",
+					"duringDayTimeFrames": [
+						{ "fromHour": 22,"toHour": 24 },
+						{ "fromHour": 0,"toHour": 5 }
+					],
+					"stopOnNearbyEntityCodes": [ "player" ],
+					"stopRange": 6,
+					"stopOnHurt": true
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"priorityForCancel": 1.35,
+					"minduration": 8000,
+					"maxduration": 14000,
+					"mincooldown": 9000,
+					"maxcooldown": 160000,
+					"animation": "idle",
+					"stopOnNearbyEntityCodes": [ "player" ],
+					"stopRange": 5,
+					"animationSpeed": 0.75,
+					"whenNotInEmotionState": "aggressiveondamage"
+				},
+				{
+					"code": "wander",
+					"priority": 1.0,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.005,
+					"animationSpeed": 0.4,
+					"animation": "run",
+					"preferredLightLevel": 10
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 7000,
+					"maxduration": 45000,
+					"mincooldown": 6000,
+					"maxcooldown": 120000,
+					"priorityForCancel": 1.33,
+					"stopOnHurt": true,
+					"animation": "idle"
+				},
+				{
+					"code": "lookaround",
+					"priority": 0.5
+				}
+			]
+		}
+	},
 	"server": {
 		"attributes": {
 			"pathfinder": {
@@ -113,81 +191,7 @@
 				]
 			},
 			{"code": "taskai",
-			"aiCreatureType": "LandCreature",
-				"aitasks": [
-					{
-						"code": "fleeentity",
-						"entityCodes": [ "player" ],
-						"priority": 1.5,
-						"movespeed": 0.030,
-						"seekingRange": 12,
-						"animation": "run",
-						"animationSpeed": 3.5
-					},
-					{
-						"code": "getoutofwater",
-						"priority": 1.4,
-						"movespeed": 0.02,
-						"animation": "run",
-						"animationSpeed": 0.8
-					},
-					{
-						"code": "idle",
-						"priority": 1.35,
-						"priorityForCancel": 1.35,
-						"minduration": 5000000,
-						"maxduration": 5000000,
-						"mincooldown": 10000,
-						"maxcooldown": 30000,
-						"animation": " ",
-						"whenNotInEmotionState": "aggressiveondamage",
-						"duringDayTimeFrames": [
-							{ "fromHour": 22,"toHour": 24 },
-							{ "fromHour": 0,"toHour": 5 }
-						],
-						"stopOnNearbyEntityCodes": [ "player" ],
-						"stopRange": 6,
-						"stopOnHurt": true
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"priorityForCancel": 1.35,
-						"minduration": 8000,
-						"maxduration": 14000,
-						"mincooldown": 9000,
-						"maxcooldown": 160000,
-						"animation": "idle",
-						"stopOnNearbyEntityCodes": [ "player" ],
-						"stopRange": 5,
-						"animationSpeed": 0.75,
-						"whenNotInEmotionState": "aggressiveondamage"
-					},
-					{
-						"code": "wander",
-						"priority": 1.0,
-						"priorityForCancel": 1.35,
-						"movespeed": 0.005,
-						"animationSpeed": 0.4,
-						"animation": "run",
-						"preferredLightLevel": 10
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 7000,
-						"maxduration": 45000,
-						"mincooldown": 6000,
-						"maxcooldown": 120000,
-						"priorityForCancel": 1.33,
-						"stopOnHurt": true,
-						"animation": "idle"
-					},
-					{
-						"code": "lookaround",
-						"priority": 0.5
-					}
-				]
+			"aiCreatureType": "LandCreature"
 			},
 			{ "code": "entitystatetags" }
 		],

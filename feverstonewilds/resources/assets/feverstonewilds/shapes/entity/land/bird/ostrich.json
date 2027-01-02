@@ -10174,7 +10174,8 @@
                   "uv":[0.0,0.0]
                 }
               ]
-            }
+            },
+{"name":"MidLowerStorage","from":[3,-1.8,-0.65],"to":[10,3,9.45],"faces":{"north":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"east":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"south":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"west":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"up":{"texture":"#null","uv":[0,0,1,1],"enabled":false},"down":{"texture":"#null","uv":[0,0,1,1],"enabled":false}},"attachmentpoints":[{"code":"MidLowerAP","posX":0,"posY":0,"posZ":0}]}
           ]
         }
       ]
@@ -11024,6 +11025,34 @@
         },
         {
           "frame": 20,
+          "elements": {
+            "body":{"offsetX": -13.0, "offsetY": -15.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5},
+            "neck4":{"offsetX": 0.1, "offsetY": -0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 25.0},
+            "neck5":{"offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5},
+            "neck6":{"rotationX": 0.0, "rotationY": 0.0, "rotationZ": -45.0},
+            "head":{"rotationX": 0.0, "rotationY": -45.0, "rotationZ": 0.0},
+            "LLegUpper":{"offsetX": 0.0, "offsetY": -1.0, "offsetZ": 0.0, "rotationX": -45.0, "rotationY": 22.5, "rotationZ": 45.0},
+            "LLegLower":{"offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -67.5},
+            "LFoot":{"offsetX": 0.0, "offsetY": 0.8, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5},
+            "RLegUpper":{"offsetX": 0.0, "offsetY": -0.8, "offsetZ": 0.0, "rotationX": 45.0, "rotationY": 0.0, "rotationZ": 22.5},
+            "RLegLower":{"rotationX": 0.0, "rotationY": 0.0, "rotationZ": -67.5},
+            "RFoot":{"offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 15.0},
+            "lwing":{"rotationX": -45.0, "rotationY": 15.0, "rotationZ": -45.0},
+            "rwing":{"rotationX": 45.0, "rotationY": 0.0, "rotationZ": -45.0},
+            "Neck3":{"rotationX": 0.0, "rotationY": 0.0, "rotationZ": 45.0}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wounded-Idle",
+      "code": "wounded-idle",
+      "quantityframes": 2,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 1,
           "elements": {
             "body":{"offsetX": -13.0, "offsetY": -15.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 22.5},
             "neck4":{"offsetX": 0.1, "offsetY": -0.5, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 25.0},

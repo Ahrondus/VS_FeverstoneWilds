@@ -16,7 +16,6 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
 
     private bool waitingForFlightSneakRelease;
     private long lastFlightSneakPressMs;
-    private double flightTurnMotion;
     private bool clientFlightSwivelEaseActive;
     private float clientFlightSwivelStart;
     private long clientFlightSwivelEaseStartMs;
@@ -132,7 +131,11 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
         double turnMotion = base.SeatsToMotion(deltaTime);
         if (entity.GetBehavior<BehaviorFlight>()?.IsFlying != true) return turnMotion;
 
-        flightTurnMotion = turnMotion;
+        // Keep the saddle's body constraint while the airborne camera turns freely.
+        if (Controller is EntityPlayer pilot)
+        {
+            pilot.HeadYawLimits = null;
+        }
         return 0;
     }
 
@@ -142,6 +145,25 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
         bool isFlying = flight?.IsFlying == true;
         bool updateMotion = !isFlying || entity.World.Side == EnumAppSide.Server || flight.IsControlledByLocalPlayer;
         if (updateMotion) base.UpdateAngleAndMotion(deltaTime);
+
+        // On the pilot's client this method runs on render frames. The server
+        // computes the same response on simulation ticks; spectators interpolate.
+        if (isFlying && entity.Api is ICoreClientAPI client && flight.IsControlledByLocalPlayer)
+        {
+            var input = client.Input;
+            var look = EntityPos.GetViewVector(input.MousePitch, input.MouseYaw);
+            flight.UpdatePilotHeading(ControllingControls, look, input.MouseYaw, deltaTime);
+        }
+
+        if (Controller is EntityPlayer rider)
+        {
+            var seat = rider.MountedOn;
+            float facing = entity.Pos.Yaw + (seat?.Config.MountRotation?.Y ?? 0f) * GameMath.DEG2RAD;
+            rider.BodyYawLimits ??= new AngleConstraint(facing, 0f);
+            rider.BodyYawLimits.X = facing;
+            rider.BodyYawLimits.Y = 0f;
+            rider.BodyYaw = facing;
+        }
 
         if (!isFlying)
         {
@@ -185,10 +207,7 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
             renderer.nowSwivelRad = clientFlightSwivelStart * (1f - progress);
         }
 
-        if (!updateMotion) return;
 
-        float clampedDeltaTime = Math.Min(0.5f, deltaTime);
-        entity.Pos.Yaw = (entity.Pos.Yaw + (float)(flightTurnMotion * flight.PlayerFlightTurnSpeed * clampedDeltaTime * 30f)) % GameMath.TWOPI;
     }
 
     public override void OnGameTick(float deltaTime)

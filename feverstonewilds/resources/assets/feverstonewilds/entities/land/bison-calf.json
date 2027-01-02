@@ -118,6 +118,114 @@
 			}
 		]
 	},
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{ "code": "fswfollowowner", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 6, "slot": 0, "animation": "walk" },
+				{ "code": "fswcompanionassist", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 5, "slot": 0, "animation": "walk", "damage": 2 },
+				{
+					"code": "fleeentity",
+					"entityCodes": [ "player", "hyena-male", "hyena-female", "bear-*" ],
+					"priority": 1.5,
+					"movespeed": 0.025,
+					"seekingRange": 8,
+					"animationSpeed": 4,
+					"animation": "Run",
+					"sound": "game:creature/sheep/lamb-hurt2"
+				},
+				{
+					"code": "getoutofwater",
+					"priority": 1.4,
+					"movespeed": 0.015,
+					"animation": "Walk",
+					"animationSpeed": 4
+				},
+				{
+					"code": "stayclosetoentity",
+					"priority": 1.4,
+					"entityCode": "bison-{tamed}-*",
+					"movespeed": 0.025,
+					"maxDistance": 7,
+					"searchRange": 25,
+					"animation": "Run",
+					"animationSpeed": 1.25
+				},
+				{
+					"code": "seekfoodandeat",
+					"movespeed": 0.006,
+					"priority": 1.39,
+					"eatSound": "bison/bisoneating",
+					"soundRange": 4,
+					"soundStartMs": 900,
+					"eatTime": 2.0,
+					"animationSpeed": 0.8,
+					"animation": "Walk",
+					"mincooldownHours": 1,
+					"maxcooldownHours": 4
+				},
+				{
+					"code": "idle",
+					"priority": 1.35,
+					"priorityForCancel": 1.35,
+					"minduration": 5000000,
+					"maxduration": 5000000,
+					"mincooldown": 10000,
+					"maxcooldown": 30000,
+					"animation": "Sleep",
+					"whenNotInEmotionState": "aggressiveondamage",
+					"duringDayTimeFrames": [
+						{ "fromHour": 22, "toHour": 24 },
+						{ "fromHour": 0, "toHour": 5 } ],
+					"stopOnNearbyEntityCodes": [ "player" ],
+					"stopRange": 8,
+					"stopOnHurt": true
+				},
+				{
+					"code": "idle",
+					"priority": 1.2,
+					"priorityForCancel": 1.35,
+					"minduration": 1500,
+					"maxduration": 1500,
+					"mincooldown": 6000,
+					"maxcooldown": 20000,
+					"animation": "Eat",
+					"animationSpeed": 2
+				},
+				{
+					"code": "idle",
+					"priority": 1.1,
+					"priorityForCancel": 1.35,
+					"minduration": 1500,
+					"maxduration": 1500,
+					"mincooldown": 6000,
+					"maxcooldown": 90000,
+					"animation": "look",
+					"animationSpeed": 1
+				},
+				{
+					"code": "wander",
+					"priority": 1.0,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.004,
+					"animationSpeed": 1.8,
+					"animation": "Walk",
+					"preferredLightLevel": 24
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 5000,
+					"maxduration": 45000,
+					"mincooldown": 6000,
+					"maxcooldown": 120000,
+					"priorityForCancel": 1.28,
+					"stopOnHurt": true,
+					"animation": "Sit"
+				},
+				{ "code": "lookaround", "priority": 0.5 }
+			]
+		}
+	},
 	"server": {
 		"attributes": {
 			"pathfinder": {
@@ -167,111 +275,7 @@
 				"adultEntityCodes": [ "feverstonewilds:bison-wild-male", "feverstonewilds:bison-wild-female", "feverstonewilds:bison-wild-female" ]
 			},
 			{ "code": "taskai",
-				"aiCreatureType": "LandCreature",
-				"aitasks": [
-            { "code": "fswfollowowner", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 6, "slot": 0, "animation": "walk" },
-            { "code": "fswcompanionassist", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 5, "slot": 0, "animation": "walk", "damage": 2 },
-					{
-						"code": "fleeentity",
-						"entityCodes": [ "player", "hyena-male", "hyena-female", "bear-*" ],
-						"priority": 1.5,
-						"movespeed": 0.025,
-						"seekingRange": 8,
-						"animationSpeed": 4,
-						"animation": "Run",
-						"sound": "game:creature/sheep/lamb-hurt2"
-					},
-					{
-						"code": "getoutofwater",
-						"priority": 1.4,
-						"movespeed": 0.015,
-						"animation": "Walk",
-						"animationSpeed": 4
-					},
-					{
-						"code": "stayclosetoentity",
-						"priority": 1.4,
-						"entityCode": "bison-{tamed}-*",
-						"movespeed": 0.025,
-						"maxDistance": 7,
-						"searchRange": 25,
-						"animation": "Run",
-						"animationSpeed": 1.25
-					},
-					{
-						"code": "seekfoodandeat",
-						"movespeed": 0.006,
-						"priority": 1.39,
-						"eatSound": "bison/bisoneating",
-						"soundRange": 4,
-						"soundStartMs": 900,
-						"eatTime": 2.0,
-						"animationSpeed": 0.8,
-						"animation": "Walk",
-						"mincooldownHours": 1,
-						"maxcooldownHours": 4
-					},
-					{
-						"code": "idle",
-						"priority": 1.35,
-						"priorityForCancel": 1.35,
-						"minduration": 5000000,
-						"maxduration": 5000000,
-						"mincooldown": 10000,
-						"maxcooldown": 30000,
-						"animation": "Sleep",
-						"whenNotInEmotionState": "aggressiveondamage",
-						"duringDayTimeFrames": [
-							{ "fromHour": 22, "toHour": 24 },
-							{ "fromHour": 0, "toHour": 5 } ],
-						"stopOnNearbyEntityCodes": [ "player" ],
-						"stopRange": 8,
-						"stopOnHurt": true
-					},
-					{
-						"code": "idle",
-						"priority": 1.2,
-						"priorityForCancel": 1.35,
-						"minduration": 1500,
-						"maxduration": 1500,
-						"mincooldown": 6000,
-						"maxcooldown": 20000,
-						"animation": "Eat",
-						"animationSpeed": 2
-					},
-					{
-						"code": "idle",
-						"priority": 1.1,
-						"priorityForCancel": 1.35,
-						"minduration": 1500,
-						"maxduration": 1500,
-						"mincooldown": 6000,
-						"maxcooldown": 90000,
-						"animation": "look",
-						"animationSpeed": 1
-					},
-					{
-						"code": "wander",
-						"priority": 1.0,
-						"priorityForCancel": 1.35,
-						"movespeed": 0.004,
-						"animationSpeed": 1.8,
-						"animation": "Walk",
-						"preferredLightLevel": 24
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 5000,
-						"maxduration": 45000,
-						"mincooldown": 6000,
-						"maxcooldown": 120000,
-						"priorityForCancel": 1.28,
-						"stopOnHurt": true,
-						"animation": "Sit"
-					},
-					{ "code": "lookaround", "priority": 0.5 }
-				]
+				"aiCreatureType": "LandCreature"
 			},
 			{ "code": "ropetieable", "minGeneration": 2 },
 			{ "code": "pettable", "minGeneration": 1 },

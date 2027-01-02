@@ -102,6 +102,112 @@
             }
         ]
     },
+    "behaviorConfigs": {
+        "taskai": {
+            "aitasks": [
+                { "code": "fswfollowowner", "priority": 6, "slot": 0, "animation": "walk" },
+                { "code": "fswcompanionassist", "priority": 5, "slot": 0, "animation": "walk", "damage": 2 },
+                {
+                    "code": "stayclosetoentity",
+                    "priority": 1.4,
+                    "entityCode": "player",
+                    "movespeed": 0.02,
+                    "animationSpeed": 4,
+                    "maxDistance": 15,
+                    "searchRange": 25,
+                    "animation": "Run"
+                },
+                {
+                    "code": "stayclosetoentity",
+                    "priority": 1.5,
+                    "entityCodes": ["feverstonewilds:tame-cockatrice-*", "player" ],
+                    "movespeed": 0.02,
+                    "animationSpeed": 4,
+                    "maxDistance": 15,
+                    "searchRange": 25,
+                    "animation": "Run"
+                },
+                {
+                    "code": "getoutofwater",
+                    "priority": 1.45,
+                    "movespeed": 0.015,
+                    "animation": "Walk",
+                    "animationSpeed": 2.2
+                },
+                {
+                    "code": "idle",
+                    "priority": 1.35,
+                    "priorityForCancel": 1.35,
+                    "minduration": 200000,
+                    "maxduration": 800000,
+                    "mincooldown": 10000,
+                    "maxcooldown": 30000,
+                    "animation": "Sleep",
+                    "whenNotInEmotionState": "aggressiveondamage",
+                    "duringDayTimeFrames": [
+                        { "fromHour": 19, "toHour": 24 },
+                        { "fromHour": 0, "toHour": 7 }
+                    ],
+                    "stopOnNearbyEntityCodes": [ "wolf-*", "hyena-*", "bear-*", "fox-*", "direwolf-*", "hellboar-*",
+                        "drifter-*", "shiver-*", "bowtorn-*"],
+                    "stopRange": 8,
+                    "stopOnHurt": true
+                },
+                {
+                    "code": "seekfoodandeat",
+                    "movespeed": 0.004,
+                    "priority": 1.35,
+                    "eatSound": "game:creature/animal-eat-small",
+                    "soundRange": 3,
+                    "soundStartMs": 800,
+                    "eatTime": 1.5,
+                    "animationSpeed": 1.4,
+                    "animation": "walk",
+                    "eatAnimation": "eat",
+                    "mincooldownHours": 1,
+                    "maxcooldownHours": 4
+                },
+                {
+                    "code": "wander",
+                    "priority": 1.0,
+                    "priorityForCancel": 1.35,
+                    "movespeed": 0.004,
+                    "animationSpeed": 2,
+                    "animation": "Walk",
+                    "preferredLightLevel": 18
+                },
+                {
+                    "code": "useinventory",
+                    "animation": "eat",
+                    "animationSpeed": 0.75,
+                    "priority": 1.4,
+                    "priorityForCancel": 1.7,
+                    "eatItemCategories": [ "Grain" ],
+                    "eatItemCodes": [
+                        "bone", "bushmeat-raw", "redmeat-raw",
+                        "poultry-raw", "petai:petcookie-meat-perfect"
+                    ],
+                    "useTime": 1.5,
+                    "mincooldownHours": 1,
+                    "maxcooldownHours": 1.5
+                },
+                {
+                    "code": "idle",
+                    "priority": 0.9,
+                    "minduration": 5000,
+                    "maxduration": 30000,
+                    "mincooldown": 2000,
+                    "maxcooldown": 120000,
+                    "priorityForCancel": 1.35,
+                    "animation": "Sit"
+                },
+                {
+                    "code": "lookaround",
+                    "priority": 0.5
+                }
+            ]
+        }
+    },
     "server": {
         "behaviors": [
             { "code": "fswildsbehavior" },
@@ -139,109 +245,7 @@
             { "code": "fswcommandgrow", "hoursToGrow": 100, 
                 "adultEntityCodes": [ "feverstonewilds:tame-cockatrice-male", "feverstonewilds:tame-cockatrice-female"] },
             { "code": "taskai",
-                "aiCreatureType": "LandCreature",
-                "aitasks": [
-            { "code": "fswfollowowner", "priority": 6, "slot": 0, "animation": "walk" },
-            { "code": "fswcompanionassist", "priority": 5, "slot": 0, "animation": "walk", "damage": 2 },
-                    {
-                        "code": "stayclosetoentity",
-                        "priority": 1.4,
-                        "entityCode": "player",
-                        "movespeed": 0.02,
-                        "animationSpeed": 4,
-                        "maxDistance": 15,
-                        "searchRange": 25,
-                        "animation": "Run"
-                    },
-                    {
-                        "code": "stayclosetoentity",
-                        "priority": 1.5,
-                        "entityCodes": ["feverstonewilds:tame-cockatrice-*", "player" ],
-                        "movespeed": 0.02,
-                        "animationSpeed": 4,
-                        "maxDistance": 15,
-                        "searchRange": 25,
-                        "animation": "Run"
-                    },
-                    {
-                        "code": "getoutofwater",
-                        "priority": 1.45,
-                        "movespeed": 0.015,
-                        "animation": "Walk",
-                        "animationSpeed": 2.2
-                    },
-                    {
-                        "code": "idle",
-                        "priority": 1.35,
-                        "priorityForCancel": 1.35,
-                        "minduration": 200000,
-                        "maxduration": 800000,
-                        "mincooldown": 10000,
-                        "maxcooldown": 30000,
-                        "animation": "Sleep",
-                        "whenNotInEmotionState": "aggressiveondamage",
-                        "duringDayTimeFrames": [
-                            { "fromHour": 19, "toHour": 24 },
-                            { "fromHour": 0, "toHour": 7 }
-                        ],
-                        "stopOnNearbyEntityCodes": [ "wolf-*", "hyena-*", "bear-*", "fox-*", "direwolf-*", "hellboar-*",
-                                                     "drifter-*", "shiver-*", "bowtorn-*"],
-                        "stopRange": 8,
-                        "stopOnHurt": true
-                    },
-                    {
-                        "code": "seekfoodandeat",
-                        "movespeed": 0.004,
-                        "priority": 1.35,
-                        "eatSound": "game:creature/animal-eat-small",
-                        "soundRange": 3,
-                        "soundStartMs": 800,
-                        "eatTime": 1.5,
-                        "animationSpeed": 1.4,
-                        "animation": "walk",
-                        "eatAnimation": "eat",
-                        "mincooldownHours": 1,
-                        "maxcooldownHours": 4
-                    },
-                    {
-                        "code": "wander",
-                        "priority": 1.0,
-                        "priorityForCancel": 1.35,
-                        "movespeed": 0.004,
-                        "animationSpeed": 2,
-                        "animation": "Walk",
-                        "preferredLightLevel": 18
-                    },
-                    {
-                        "code": "useinventory",
-                        "animation": "eat",
-                        "animationSpeed": 0.75,
-                        "priority": 1.4,
-                        "priorityForCancel": 1.7,
-                        "eatItemCategories": [ "Grain" ],
-                        "eatItemCodes": [
-                            "bone", "bushmeat-raw", "redmeat-raw",
-                            "poultry-raw", "petai:petcookie-meat-perfect"
-                        ],
-                        "useTime": 1.5,
-                        "mincooldownHours": 1,
-                        "maxcooldownHours": 1.5
-                    },
-                    {
-                        "code": "idle",
-                        "priority": 0.9,
-                        "minduration": 5000,
-                        "maxduration": 30000,
-                        "mincooldown": 2000,
-                        "maxcooldown": 120000,
-                        "priorityForCancel": 1.35,
-                        "animation": "Sit"
-                    },
-                    {
-                        "code": "lookaround",
-                        "priority": 0.5
-                    }
-                ]
+                "aiCreatureType": "LandCreature"
             },
             { "code": "ropetieable", "minGeneration": 0 },
             { "code": "pettable", "minGeneration": 1 },

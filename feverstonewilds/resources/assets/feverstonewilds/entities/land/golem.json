@@ -80,6 +80,81 @@
         ]
     },
     
+    "behaviorConfigs": {
+        "taskai": {
+            "aitasks": [
+                {
+                    "code": "meleeattack",
+                    "entityCodes": [ "player" ],
+                    "priority": 3,
+                    "slot": 1,
+                    "damage": 20,
+                    "damageTier": 4,
+                    "mincooldown": 2000,
+                    "maxcooldown": 3000,
+                    "attackDurationMs": 900,
+                    "damagePlayerAtMs": 800,
+                    "animation": "smash",
+                    "animationSpeed": 1.2,
+                    "whenInEmotionState": "aggressiveondamage"
+                },
+                {
+                    "code": "throwatentity",
+                    "entityCodes": ["player"],
+                    "projectileCodeByType": {
+                        "golem-*": "game:thrownboulder-{rock}"
+                    },
+                    "projectileDamage": 6,
+                    "damageTier": 2,
+                    "priority": 1.55,
+                    "priorityForCancel": 9,
+                    "mincooldown": 10000,
+                    "maxcooldown": 12000,
+                    "durationMs": 1800,
+                    "releaseAtMs": 1250,
+                    "seekingRange": 15,
+                    "sound": "game:creature/eidolon/throw",
+                    "soundStartMs": 200,
+                    "soundRange": 20,
+                    "animationSpeed": 1.05,
+                    "animation": "throwBoulder",
+                    "immobile": true,
+                    "maxTurnAngleDeg": 35,
+                    "maxOffAngleThrowDeg": 45,
+                    "chance": 0.005,
+                    "whenInEmotionState": "aggressiveondamage"
+                },
+                {
+                    "code": "seekentity",
+                    "entityCodes": [ "player" ],
+                    "priority": 1.5,
+                    "mincooldown": 1000,
+                    "maxcooldown": 1500,
+                    "seekingRange": 20,
+                    "movespeed": 0.030,
+                    "animation": "move",
+                    "animationSpeed": 1.8,
+                    "whenInEmotionState": "aggressiveondamage"
+                },
+                {
+                    "code": "getoutofwater",
+                    "priority": 1.4,
+                    "movespeed": 0.02,
+                    "animation": "move",
+                    "animationSpeed": 0.8
+                },
+                {
+                    "code": "wander",
+                    "priority": 1.0,
+                    "movespeed": 0.005,
+                    "animationSpeed": 0.6,
+                    "animation": "move",
+                    "preferredLightLevel": 10,
+                    "priorityForCancel": 1.35
+                }
+            ]
+        }
+    },
     "server": {
 		"behaviors": [
 			{ "code": "repulseagents" },
@@ -124,78 +199,7 @@
 			},
             {
             "code": "taskai",
-            "aiCreatureType": "LandCreature",
-            "aitasks": [
-                {
-                    "code": "meleeattack",
-                    "entityCodes": [ "player" ],
-                    "priority": 3,
-                    "slot": 1,
-                    "damage": 20,
-                    "damageTier": 4,
-                    "mincooldown": 2000,
-                    "maxcooldown": 3000,
-                    "attackDurationMs": 900,
-                    "damagePlayerAtMs": 800,
-                    "animation": "smash",
-                    "animationSpeed": 1.2,
-                    "whenInEmotionState": "aggressiveondamage"
-                },
-                {
-                    "code": "throwatentity",
-                    "entityCodes": ["player"],
-                    "projectileCodeByType": {
-                        "golem-*": "game:thrownboulder-{rock}"
-                    },
-                    "projectileDamage": 6,
-                    "damageTier": 2,
-                    "priority": 1.55,
-                    "priorityForCancel": 9,
-                    "mincooldown": 10000, 
-                    "maxcooldown": 12000, 
-                    "durationMs": 1800,
-                    "releaseAtMs": 1250,
-                    "seekingRange": 15,
-                    "sound": "game:creature/eidolon/throw",
-                    "soundStartMs": 200,
-                    "soundRange": 20,
-                    "animationSpeed": 1.05,
-                    "animation": "throwBoulder",
-                    "immobile": true,
-                    "maxTurnAngleDeg": 35,
-                    "maxOffAngleThrowDeg": 45,
-                    "chance": 0.005,
-                    "whenInEmotionState": "aggressiveondamage"
-                },
-                {
-                    "code": "seekentity",
-                    "entityCodes": [ "player" ],
-                    "priority": 1.5,
-                    "mincooldown": 1000,
-                    "maxcooldown": 1500,
-                    "seekingRange": 20,
-                    "movespeed": 0.030,
-                    "animation": "move",
-                    "animationSpeed": 1.8,
-                    "whenInEmotionState": "aggressiveondamage"
-                },
-                {
-                    "code": "getoutofwater",
-                    "priority": 1.4,
-                    "movespeed": 0.02,
-                    "animation": "move",
-                    "animationSpeed": 0.8
-                },
-                {
-                    "code": "wander",
-                    "priority": 1.0,
-                    "movespeed": 0.005,
-                    "animationSpeed": 0.6,
-                    "animation": "move",
-                    "preferredLightLevel": 10,
-                    "priorityForCancel": 1.35
-                }
-            ]
+            "aiCreatureType": "LandCreature"
         },
 		{ "code": "entitystatetags" }
     ],

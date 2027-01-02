@@ -63,6 +63,89 @@
 			}
 		]
 	},
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{
+					"code": "meleeattack",
+					"entityCodes": ["discus, player"],
+					"priority": 2,
+					"damage": 8,
+					"damageTier": 2,
+					"damageType": "SlashingAttack",
+					"slot": 1,
+					"mincooldown": 1500,
+					"maxcooldown": 1500,
+					"attackDurationMs": 800,
+					"damagePlayerAtMs": 500,
+					"animation": "attack",
+					"animationSpeed": 2.5,
+					"sound": ""
+				},
+
+				{
+					"code": "fleeentity",
+					"entityCodes": ["player"],
+					"priority": 1.6,
+					"movespeed": 0.052,
+					"seekingRange": 20,
+					"animation": "swim",
+					"animationSpeed": 3,
+					"whenInEmotionState": "fleeondamage"
+				},
+				{
+					"code": "seekentity",
+					"entityCodes": ["discus"],
+					"priority": 1.51,
+					"movespeed": 0.025,
+					"seekingRange": 9,
+
+					"belowTempSeekingRange": 25,
+					"belowTempThreshold": -5,
+
+					"animation": "swim",
+					"leapAtTarget": false,
+					"leapAnimation": null,
+					"animationSpeed": 2.2,
+					"leapChance": 0.01,
+					"sound": "creature/growl",
+					"whenNotInEmotionState": "saturated"
+				},
+				{
+					"code": "fishoutofwater",
+					"priority": 2.5,
+					"priorityForCancel": 2.6,
+					"movespeed": 0.005,
+					"animation": "idle-land",
+					"animationSpeed": 2
+				},
+				{
+					"code": "wander",
+					"priority": 1.2,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.01,
+					"animation": "swim"
+				},
+				{
+					"code": "fishmovefast",
+					"priority": 1.0,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.045,
+					"animation": "swim",
+					"animationSpeed": 2.3
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 500,
+					"maxduration": 2000,
+					"mincooldown": 2000,
+					"maxcooldown": 30000,
+					"animation": "idle"
+				}
+			]
+		}
+	},
 	"server": {
 		"behaviors": [
 			{ "code": "repulseagents" }, 
@@ -82,86 +165,7 @@
 				]
 			},
 			{ 
-				"code": "taskai",
-				"aitasks": [
-				{
-						"code": "meleeattack",
-						"entityCodes": ["discus, player"],
-						"priority": 2,
-						"damage": 8,
-						"damageTier": 2,
-						"damageType": "SlashingAttack",
-						"slot": 1,
-						"mincooldown": 1500, 
-						"maxcooldown": 1500, 
-						"attackDurationMs": 800,
-						"damagePlayerAtMs": 500,
-						"animation": "attack",
-						"animationSpeed": 2.5,
-						"sound": ""
-					},
-					
-					{
-						"code": "fleeentity",
-						"entityCodes": ["player"],
-						"priority": 1.6,
-						"movespeed": 0.052,
-						"seekingRange": 20,
-						"animation": "swim",
-						"animationSpeed": 3,
-						"whenInEmotionState": "fleeondamage"
-					},
-					{
-						"code": "seekentity",
-						"entityCodes": ["discus"],
-						"priority": 1.51,
-						"movespeed": 0.025,
-						"seekingRange": 9,
-						
-						"belowTempSeekingRange": 25,
-						"belowTempThreshold": -5,
-						
-						"animation": "swim",
-						"leapAtTarget": false,
-						"leapAnimation": null,
-						"animationSpeed": 2.2,
-						"leapChance": 0.01,
-						"sound": "creature/growl",
-						"whenNotInEmotionState": "saturated"
-					},
-					{
-						"code": "fishoutofwater", 
-						"priority": 2.5, 
-						"priorityForCancel": 2.6,
-						"movespeed": 0.005,
-						"animation": "idle-land",
-						"animationSpeed": 2
-					},
-					{
-						"code": "wander", 
-						"priority": 1.2, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.01,
-						"animation": "swim"
-					},
-					{
-						"code": "fishmovefast", 
-						"priority": 1.0, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.045,
-						"animation": "swim",
-						"animationSpeed": 2.3
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 500,
-						"maxduration": 2000,
-						"mincooldown": 2000,
-						"maxcooldown": 30000,
-						"animation": "idle"
-					}
-				]
+				"code": "taskai"
 			},
 			{ "code": "entitystatetags" }
 		],
