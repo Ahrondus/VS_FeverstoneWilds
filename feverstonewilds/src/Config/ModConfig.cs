@@ -22,6 +22,16 @@ namespace FeverstoneWilds.Config
         else
         {
 			    api.World.Logger.Event("Reading 'Feverstone Wilds' Config");
+          if (config.GriffonFlightTuningVersion == 0)
+          {
+            // Only migrate the original default pair; keep hand-tuned flight profiles intact.
+            if (config.FSWGriffonPlayerFlightSpeed == 0.04f && config.FSWGriffonPlayerFlightSprintSpeed == 0.12f)
+            {
+              config.FSWGriffonPlayerFlightSpeed = FeverstoneWildsConfig.DefaultMountedCruise;
+              config.FSWGriffonPlayerFlightSprintSpeed = FeverstoneWildsConfig.DefaultMountedSprint;
+            }
+            config.GriffonFlightTuningVersion = 1;
+          }
           GenerateConfig(api, config);
         }
       }
@@ -41,6 +51,7 @@ namespace FeverstoneWilds.Config
       api.World.Config.SetBool("FSWWildDirewolfPupEnabled", config.FSWWildDirewolfPupEnabled);
       api.World.Config.SetBool("FSWTameDirewolfPupEnabled", config.FSWTameDirewolfPupEnabled);
       api.World.Config.SetBool("FSWFaunlingEnabled", config.FSWFaunlingEnabled);
+      api.World.Config.SetBool("FSWUseLegacyFemaleFaunlingModel", config.FSWUseLegacyFemaleFaunlingModel);
       api.World.Config.SetBool("FSWFoalEnabled", config.FSWFoalEnabled);
       api.World.Config.SetBool("FSWGeodeCrabEnabled", config.FSWGeodeCrabEnabled);
       api.World.Config.SetBool("FSWGiraffeEnabled", config.FSWGiraffeEnabled);
@@ -154,7 +165,7 @@ namespace FeverstoneWilds.Config
 
     // Generate a new config file
     private static void GenerateConfig(ICoreAPI api) =>
-      api.StoreModConfig(new FeverstoneWildsConfig(), jsonConfig);
+      api.StoreModConfig(new FeverstoneWildsConfig { GriffonFlightTuningVersion = 1 }, jsonConfig);
 
     // Generate a new config from an existing config
     private static void GenerateConfig(ICoreAPI api, FeverstoneWildsConfig previousConfig) =>

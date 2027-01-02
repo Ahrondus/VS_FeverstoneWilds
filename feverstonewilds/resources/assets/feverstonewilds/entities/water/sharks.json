@@ -80,6 +80,91 @@
 			}
 		]
 	},
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{
+					"code": "meleeattack",
+					"entityCodes": ["*"],
+					"priority": 2,
+					"minDist": 4.5,
+					"damage": 8,
+					"damageTier": 2,
+					"damageType": "SlashingAttack",
+					"slot": 1,
+					"whenSwimming": true,
+					"mincooldown": 1500,
+					"maxcooldown": 1500,
+					"attackDurationMs": 800,
+					"damagePlayerAtMs": 500,
+					"animation": "attack",
+					"animationSpeed": 2.5
+				},
+				{
+					"code": "fleeentity",
+					"entityCodes": ["player"],
+					"priority": 1.6,
+					"movespeed": 0.052,
+					"seekingRange": 20,
+					"animation": "swim",
+					"animationSpeed": 3,
+					"whenInEmotionState": "fleeondamage"
+				},
+				{
+					"code": "seekentity",
+					"entityCodes": ["player"],
+					"priority": 1.51,
+					"movespeed": 0.028,
+					"seekingRange": 15,
+					"animation": "swim",
+					"animationSpeed": 2.2
+				},
+				{
+					"code": "seekentity",
+					"entityCodes": ["*"],
+					"priority": 1.49,
+					"movespeed": 0.02,
+					"seekingRange": 25,
+					"animation": "swim",
+					"animationSpeed": 2.2,
+					"whenNotInEmotionState": "saturated"
+				},
+				{
+					"code": "fishoutofwater",
+					"priority": 2.5,
+					"priorityForCancel": 2.6,
+					"movespeed": 0.005,
+					"animation": "flop",
+					"animationSpeed": 2
+				},
+				{
+					"code": "wander",
+					"priority": 1.2,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.01,
+					"animation": "swim",
+					"preferredLightLevel": "17"
+				},
+				{
+					"code": "fishmovefast",
+					"priority": 1.0,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.047,
+					"animation": "swimfast",
+					"animationSpeed": 2.3
+				},
+				{
+					"code": "idle",
+					"priority": 0.9,
+					"minduration": 500,
+					"maxduration": 1000,
+					"mincooldown": 2000,
+					"maxcooldown": 30000,
+					"animation": "idle"
+				}
+			]
+		}
+	},
 	"server": {
 		"behaviors": [
 			{ "code": "repulseagents" }, 
@@ -113,88 +198,7 @@
 				]
 			},
 			{ 
-				"code": "taskai",
-				"aitasks": [
-				{
-						"code": "meleeattack",
-						"entityCodes": ["*"],
-						"priority": 2,
-                        "minDist": 4.5,
-						"damage": 8,
-						"damageTier": 2,
-						"damageType": "SlashingAttack",
-						"slot": 1,
-						"whenSwimming": true,
-						"mincooldown": 1500, 
-						"maxcooldown": 1500, 
-						"attackDurationMs": 800,
-						"damagePlayerAtMs": 500,
-						"animation": "attack",
-						"animationSpeed": 2.5
-					},
-					{
-						"code": "fleeentity",
-						"entityCodes": ["player"],
-						"priority": 1.6,
-						"movespeed": 0.052,
-						"seekingRange": 20,
-						"animation": "swim",
-						"animationSpeed": 3,
-						"whenInEmotionState": "fleeondamage"
-					},
-					{
-						"code": "seekentity",
-						"entityCodes": ["player"],
-						"priority": 1.51,
-						"movespeed": 0.028,
-						"seekingRange": 15,
-						"animation": "swim",
-						"animationSpeed": 2.2
-					},
-					{
-						"code": "seekentity",
-						"entityCodes": ["*"],
-						"priority": 1.49,
-						"movespeed": 0.02,
-						"seekingRange": 25,
-						"animation": "swim",
-						"animationSpeed": 2.2,
-						"whenNotInEmotionState": "saturated"
-					},
-					{
-						"code": "fishoutofwater", 
-						"priority": 2.5, 
-						"priorityForCancel": 2.6,
-						"movespeed": 0.005,
-						"animation": "flop",
-						"animationSpeed": 2
-					},
-					{
-						"code": "wander", 
-						"priority": 1.2, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.01,
-						"animation": "swim",
-						"preferredLightLevel": "17"
-					},
-					{
-						"code": "fishmovefast", 
-						"priority": 1.0, 
-						"priorityForCancel": 1.35,
-						"movespeed": 0.047,
-						"animation": "swimfast",
-						"animationSpeed": 2.3
-					},
-					{
-						"code": "idle",
-						"priority": 0.9,
-						"minduration": 500,
-						"maxduration": 1000,
-						"mincooldown": 2000,
-						"maxcooldown": 30000,
-						"animation": "idle"
-					}
-				]
+				"code": "taskai"
 			},
 			{ "code": "entitystatetags" }
 		],

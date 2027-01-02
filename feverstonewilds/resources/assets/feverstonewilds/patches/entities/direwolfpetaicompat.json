@@ -116,7 +116,7 @@
     },
     {
         "op": "remove",
-        "path": "/server/behaviors/11",
+        "path": "/server/behaviors/13",
         "file": "feverstonewilds:entities/land/tame-direwolf-pup.json",
         "dependsOn": [ {"modid": "petai"} ],
         "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
@@ -125,43 +125,6 @@
         "op": "add",
         "path": "/server/behaviors/-",
         "value": { "code": "pettableextended" },
-        "file": "feverstonewilds:entities/land/tame-direwolf-pup.json",
-        "dependsOn": [ {"modid": "petai"} ],
-        "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
-    },
-    {
-        "op": "addeach",
-        "path": "/server/behaviors/9/aitasks/0",
-        "value": [
-                    {
-                        "code": "simplecommand",
-                        "priority": 3,
-                        "minduration": 2000,
-                        "maxduration": 10000,
-                        "priorityForCancel": 2.9,
-                        "animation": "Sit",
-                        "command": "sit"
-                    },
-                    {
-                        "code": "simplecommand",
-                        "priority": 3,
-                        "minduration": 5000,
-                        "maxduration": 15000,
-                        "priorityForCancel": 2.9,
-                        "animation": "Lie",
-                        "command": "lay"
-                    },
-                    {
-                        "code": "simplecommand",
-                        "priority": 3,
-                        "minduration": 2000,
-                        "maxduration": 3000,
-                        "priorityForCancel": 3.1,
-                        "animation": "Howl",
-                        "command": "speak",
-                        "sound": "game:creature/wolf/pup-bark"
-                    }
-            ],
         "file": "feverstonewilds:entities/land/tame-direwolf-pup.json",
         "dependsOn": [ {"modid": "petai"} ],
         "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
@@ -233,8 +196,8 @@
     },
     {
         "op": "remove",
-        "path": "/server/behaviors/11",
-        "file": "feverstonewilds:entities/land/tame-direwolf-pup.json",
+        "path": "/server/behaviors/20",
+        "file": "feverstonewilds:entities/land/tame-direwolf.json",
         "dependsOn": [ {"modid": "petai"} ],
         "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
     },
@@ -242,13 +205,13 @@
         "op": "add",
         "path": "/server/behaviors/-",
         "value": { "code": "pettableextended" },
-        "file": "feverstonewilds:entities/land/tame-direwolf-pup.json",
+        "file": "feverstonewilds:entities/land/tame-direwolf.json",
         "dependsOn": [ {"modid": "petai"} ],
         "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
     },
     {
         "op": "addeach",
-        "path": "/server/behaviors/16/aitasks/0",
+        "path": "/behaviorConfigs/taskai/aitasks/0",
         "value": [
                     {
                         "code": "petmeleeattack",
@@ -395,6 +358,62 @@
                     }
             ],
         "file": "feverstonewilds:entities/land/tame-direwolf.json",
+        "dependsOn": [ {"modid": "petai"} ],
+        "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
+    },
+
+    {
+        "op": "add",
+        "path": "/behaviorConfigs/taskai/aitasks/6",
+        "value": {
+            "code": "seeknest",
+            "priority": 1.4,
+            "duringDayTimeFrames": [
+                { "fromHour": 10, "toHour": 18 },
+                { "fromHour": 1, "toHour": 3 }
+            ],
+            "movespeed": 0.004,
+            "animationSpeed": 2,
+            "animation": "Walk"
+        },
+        "file": "feverstonewilds:entities/land/tame-direwolf-pup.json",
+        "dependsOn": [ { "modid": "petai" } ],
+        "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
+    },
+    {
+        "op": "addeach",
+        "path": "/behaviorConfigs/taskai/aitasks/0",
+        "value": [
+                    {
+                        "code": "simplecommand",
+                        "priority": 3,
+                        "minduration": 2000,
+                        "maxduration": 10000,
+                        "priorityForCancel": 2.9,
+                        "animation": "Sit",
+                        "command": "sit"
+                    },
+                    {
+                        "code": "simplecommand",
+                        "priority": 3,
+                        "minduration": 5000,
+                        "maxduration": 15000,
+                        "priorityForCancel": 2.9,
+                        "animation": "Lie",
+                        "command": "lay"
+                    },
+                    {
+                        "code": "simplecommand",
+                        "priority": 3,
+                        "minduration": 2000,
+                        "maxduration": 3000,
+                        "priorityForCancel": 3.1,
+                        "animation": "Howl",
+                        "command": "speak",
+                        "sound": "game:creature/wolf/pup-bark"
+                    }
+            ],
+        "file": "feverstonewilds:entities/land/tame-direwolf-pup.json",
         "dependsOn": [ {"modid": "petai"} ],
         "condition": { "when": "FSWTameDirewolfEnabled", "isValue": "true" }
     }

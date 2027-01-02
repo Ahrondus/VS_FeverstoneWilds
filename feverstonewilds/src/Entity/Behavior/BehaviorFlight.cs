@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Datastructures;
@@ -20,6 +22,15 @@ public class BehaviorFlight : EntityBehavior
         NoValidGround,
         Water
     }
+
+    private const string MountedFlightTurnAttribute = "feverstonewilds:mountedFlightTurnDegrees";
+    private const string MountedFlightPitchAttribute = "feverstonewilds:mountedFlightPitchDegrees";
+    private const float MaximumFlightPitchDegrees = 90f;
+    private float visualTurnDegrees;
+    private float visualPitchDegrees;
+    private float pilotPitchDegrees;
+    private const string MountedPitchPose = "mounted-pitch";
+    private const float LevelPitchFrame = 91f;
 
     public const string FlyingAttribute = "feverstonewilds:isFlying";
     public const string FlightAnimationSourceAttribute = "feverstonewilds:flightAnimationSource";
@@ -72,6 +83,7 @@ public class BehaviorFlight : EntityBehavior
     private string playerFlightAscendAnimation;
     private string playerFlightDescendAnimation;
     private long nextStateChangeMs;
+    private long nestingGroundUntilMs;
     private Vec3d targetPosition;
     private bool hasTarget;
     private bool isLanding;
@@ -97,12 +109,18 @@ public class BehaviorFlight : EntityBehavior
     private bool clientAnimationSuppressDefault;
     private string clientFlightTurnAnimation;
     private string clientFlightBankAnimation;
-    private float playerFlightWalkX;
-    private float playerFlightWalkZ;
 
     public BehaviorFlight(Entity entity) : base(entity) { }
 
     public bool IsFlying => entity.WatchedAttributes.GetBool(FlyingAttribute);
+
+    // Nest AI requests an ordinary landing, then keeps automatic takeoff paused.
+    public void HoldGroundForNesting()
+    {
+        if (entity.World.Side != EnumAppSide.Server || isPlayerControlledFlight) return;
+        nestingGroundUntilMs = entity.World.ElapsedMilliseconds + 5000;
+        if (IsFlying && !isLanding) BeginLanding();
+    }
 
     public bool IsLanding => isLanding;
 
@@ -111,6 +129,11 @@ public class BehaviorFlight : EntityBehavior
     public bool IsPlayerControlledFlight => isPlayerControlledFlight;
 
     public bool PlayerFlightEnabled => playerFlightEnabled;
+
+    internal bool IsControlledByLocalPlayer =>
+        entity.Api is ICoreClientAPI capi &&
+        capi.World.Player?.Entity?.MountedOn is { CanControl: true } seat &&
+        seat.Entity == entity;
 
     public float PlayerFlightTurnSpeed => GetSyncedPlayerFlightSetting(PlayerFlightTurnSpeedAttribute, playerFlightTurnSpeed);
 
@@ -161,6 +184,11 @@ public class BehaviorFlight : EntityBehavior
             entity.WatchedAttributes.SetFloat(PlayerFlightTakeoffSpeedAttribute, playerFlightTakeoffSpeed);
             entity.WatchedAttributes.SetFloat(PlayerFlightSteeringAttribute, playerFlightSteering);
             entity.WatchedAttributes.SetFloat(PlayerFlightTurnSpeedAttribute, playerFlightTurnSpeed);
+            var pathfinder = properties.Server?.Attributes?.GetTreeAttribute("pathfinder");
+            float minTurn = Math.Max(0f, (float)(pathfinder?.GetDecimal("minTurnAnglePerSec", 125) ?? 125));
+            float maxTurn = Math.Max(minTurn, (float)(pathfinder?.GetDecimal("maxTurnAnglePerSec", 210) ?? 210));
+            entity.WatchedAttributes.SetFloat(HoverMinTurnAttribute, minTurn);
+            entity.WatchedAttributes.SetFloat(HoverMaxTurnAttribute, maxTurn);
         }
 
         entity.AfterPhysicsTick += OnAfterPhysicsTick;
@@ -181,6 +209,7 @@ public class BehaviorFlight : EntityBehavior
 
     private void OnAfterPhysicsTick()
     {
+        if (entity.World.Side == EnumAppSide.Client && !IsControlledByLocalPlayer) return;
         if (!IsFlying && !clientPlayerFlightActive) return;
 
         // Catch physics overshoot on both sides without ending flight or blocking descent.
@@ -242,6 +271,7 @@ public class BehaviorFlight : EntityBehavior
             playerFlightDescending = false;
             playerFlightSprinting = false;
             playerFlightLandingRequested = false;
+            SyncFlightAim(0f, 0f);
             ResetPlayerFlightAnimationPhase();
             ResetPlayerFlightMotion();
             ClearFlightAnimation();
@@ -348,18 +378,41 @@ public class BehaviorFlight : EntityBehavior
 
     public override void OnGameTick(float deltaTime)
     {
+        if (GriffonHealthState.IsIncapacitated(entity))
+        {
+            if (entity.World.Side == EnumAppSide.Server)
+            {
+                if (IsFlying || isPlayerControlledFlight) SetFlying(false);
+                hasTarget = false;
+            }
+            else
+            {
+                if (clientAnimation != null) entity.AnimManager?.StopAnimation(clientAnimation);
+                if (clientFlightTurnAnimation != null) entity.AnimManager?.StopAnimation(clientFlightTurnAnimation);
+                if (clientFlightBankAnimation != null) entity.AnimManager?.StopAnimation(clientFlightBankAnimation);
+                clientAnimation = null;
+                clientFlightTurnAnimation = clientFlightBankAnimation = null;
+                entity.AnimManager?.StopAnimation(MountedPitchPose);
+                visualPitchDegrees = pilotPitchDegrees = visualTurnDegrees = 0f;
+            }
+            return;
+        }
         if (entity.World.Side == EnumAppSide.Client)
         {
             UpdatePlayerFlightInputTimeout();
-            UpdateClientPlayerControlledFlight();
-            SuppressClientGaitAnimation();
+            UpdateClientPlayerControlledFlight(deltaTime);
+            bool mountedFlightVisuals = clientPlayerFlightActive ||
+                (IsFlying && entity.WatchedAttributes.GetString(FlightAnimationSourceAttribute) == "mountedflight");
+            if (mountedFlightVisuals) SuppressClientGaitAnimation();
+
             UpdateClientFlightAnimation();
+            UpdateClientFlightAimAnimation(mountedFlightVisuals, deltaTime);
             return;
         }
 
         UpdatePlayerFlightInputTimeout();
 
-        if (TryUpdatePlayerControlledFlight()) return;
+        if (TryUpdatePlayerControlledFlight(deltaTime)) return;
 
         UpdateAutomaticFlightState();
 
@@ -395,7 +448,7 @@ public class BehaviorFlight : EntityBehavior
         entity.Pos.Motion.Y = LimitUpwardMotion(entity.Pos.Motion.Y + (delta.Y * currentVerticalSpeed - entity.Pos.Motion.Y) * steering);
     }
 
-    private bool TryUpdatePlayerControlledFlight()
+    private bool TryUpdatePlayerControlledFlight(float deltaTime)
     {
         if (!playerFlightEnabled || entity.GetInterface<IMountable>() is not IMountable mountable || !mountable.IsBeingControlled())
         {
@@ -404,6 +457,7 @@ public class BehaviorFlight : EntityBehavior
                 isPlayerControlledFlight = false;
                 mountedFlightAnimation = null;
                 ClearFlightAnimation("mountedflight");
+                SyncFlightAim(0f, 0f);
                 playerFlightAscending = false;
                 playerFlightDescending = false;
                 playerFlightSprinting = false;
@@ -421,11 +475,11 @@ public class BehaviorFlight : EntityBehavior
 
         isPlayerControlledFlight = true;
 
-        UpdatePlayerControlledFlight(mountable.ControllingControls);
+        UpdatePlayerControlledFlight(mountable.ControllingControls, deltaTime);
         return true;
     }
 
-    private void UpdatePlayerControlledFlight(EntityControls controls)
+    private void UpdatePlayerControlledFlight(EntityControls controls, float deltaTime)
     {
         if (controls == null) return;
 
@@ -435,6 +489,7 @@ public class BehaviorFlight : EntityBehavior
 
         if (!IsFlying)
         {
+            SyncFlightAim(0f, 0f);
             mountedFlightAnimation = null;
             ClearFlightAnimation("mountedflight");
             ResetPlayerFlightAnimationPhase();
@@ -453,25 +508,30 @@ public class BehaviorFlight : EntityBehavior
 
         if (sneaking && TryLandPlayerFlight()) return;
 
-        float forwardMovement = controls.Forward ? 1 : controls.Backward ? -1 : 0;
-        float horizontalSpeed = sprinting ? GetPlayerFlightSprintSpeed() : GetPlayerFlightSpeed();
-        float desiredX = (float)Math.Sin(entity.Pos.Yaw) * horizontalSpeed * forwardMovement;
-        float desiredZ = (float)Math.Cos(entity.Pos.Yaw) * horizontalSpeed * forwardMovement;
-        float desiredY = jumping ? GetPlayerFlightVerticalSpeed() : sneaking ? -GetPlayerFlightVerticalSpeed() : 0;
+        bool diving = ApplyMountedMovement(controls, deltaTime);
+        bool recovering = !diving && (diveCharge > 0 || diveForwardSpeed > GetPlayerFlightSpeed());
+        bool moving = controls.Forward && !controls.Backward;
+        bool descendingForward = moving && (sneaking || flightAimY < -0.08f);
 
-        ApplyPlayerFlightWalkVector(desiredX, desiredZ);
-        entity.Pos.Motion.Y = LimitUpwardMotion(desiredY);
-
-        if (jumping || sneaking || forwardMovement == 0)
+        if (jumping || descendingForward || flightAimY > 0.15f || recovering || !moving)
         {
             ResetPlayerFlightAnimationPhase();
         }
 
-        string animation = jumping ? playerFlightAscendAnimation : sneaking ? playerFlightDescendAnimation : forwardMovement == 0 ? playerFlightIdleAnimation : GetPlayerFlightCruiseAnimation(sprinting);
+        SyncFlightAim(flightTurnError, pilotPitchDegrees);
+
+        string animation = diving ? "flightdive"
+            : pullingOut ? "glide"
+            : jumping || (!sneaking && flightAimY > 0.15f) ? playerFlightAscendAnimation
+            : recovering || descendingForward ? "glide"
+            : sneaking ? playerFlightDescendAnimation
+            : moving ? GetPlayerFlightCruiseAnimation(sprinting)
+            : playerFlightIdleAnimation;
         if (animation == mountedFlightAnimation) return;
 
         mountedFlightAnimation = animation;
-        SetFlightAnimation("mountedflight", animation, 1f, 10f, true);
+        SetFlightAnimation("mountedflight", animation, animation == playerFlightAscendAnimation ? 1.15f : 1f, 10f, true,
+            easeInSpeed: pullingOut ? 10f : 6f, easeOutSpeed: diving ? 10f : 6f);
     }
 
     private string GetPlayerFlightCruiseAnimation(bool sprinting)
@@ -501,8 +561,10 @@ public class BehaviorFlight : EntityBehavior
 
     private void ResetPlayerFlightMotion()
     {
-        playerFlightWalkX = 0;
-        playerFlightWalkZ = 0;
+        tuckedDive = pullingOut = false;
+        mountedFlightThrust.Set(0, 0, 0);
+        diveCharge = 0f;
+        diveForwardSpeed = 0f;
 
         if (entity is EntityAgent agent)
         {
@@ -525,14 +587,166 @@ public class BehaviorFlight : EntityBehavior
         return entity.World.Side == EnumAppSide.Client ? entity.WatchedAttributes.GetFloat(attribute, fallback) : fallback;
     }
 
-    private void ApplyPlayerFlightWalkVector(float desiredX, float desiredZ)
-    {
-        if (entity is not EntityAgent agent) return;
+    // The pose tracks aim in hover too; only forward input supplies directional thrust.
+    private float flightAimY;
+    private float flightTurnError;
+    private float pilotYawRate;
 
-        float steering = GetPlayerFlightSteering();
-        playerFlightWalkX += (desiredX - playerFlightWalkX) * steering;
-        playerFlightWalkZ += (desiredZ - playerFlightWalkZ) * steering;
-        agent.Controls.WalkVector.Set(playerFlightWalkX, 0, playerFlightWalkZ);
+    private const string HoverMinTurnAttribute = "feverstonewilds:hoverMinTurnDegrees";
+    private const string HoverMaxTurnAttribute = "feverstonewilds:hoverMaxTurnDegrees";
+
+    internal void UpdatePilotHeading(EntityControls controls, Vec3f look, float aimYaw, float dt)
+    {
+        pilotPitchDegrees = controls != null && look != null
+            ? Math.Clamp(MathF.Asin(Math.Clamp(look.Y, -1f, 1f)) * GameMath.RAD2DEG, -MaximumFlightPitchDegrees, MaximumFlightPitchDegrees)
+            : 0f;
+        flightTurnError = 0f;
+        if (controls == null || look == null)
+        {
+            pilotYawRate = 0f;
+            return;
+        }
+
+        // Camera yaw remains defined even when the pilot looks straight up or down.
+        float error = GameMath.AngleRadDistance(entity.Pos.Yaw, aimYaw);
+        if (Math.Abs(error) < 0.005f)
+        {
+            pilotYawRate = 0f;
+            return;
+        }
+
+        float response = PlayerFlightTurnSpeed;
+        dt = Math.Clamp(dt, 0f, 0.25f);
+        if (!controls.Forward || controls.Backward)
+        {
+            float minRate = entity.WatchedAttributes.GetFloat(HoverMinTurnAttribute, 125f);
+            float maxRate = entity.WatchedAttributes.GetFloat(HoverMaxTurnAttribute, 210f);
+            float stepDegrees = HoverTurnStep(error * GameMath.RAD2DEG, minRate, maxRate, response, dt);
+            entity.Pos.Yaw = GameMath.Mod(entity.Pos.Yaw + stepDegrees * GameMath.DEG2RAD, GameMath.TWOPI);
+            pilotYawRate = 0f;
+            flightTurnError = error;
+            return;
+        }
+        float limit = 0.9f * response;
+        float targetRate = Math.Clamp(error * 1.8f * response, -limit, limit);
+        if (pilotYawRate * error < 0f) pilotYawRate = 0f;
+        pilotYawRate += (targetRate - pilotYawRate) * (1f - MathF.Exp(-5f * dt));
+        float step = MathF.CopySign(Math.Min(Math.Abs(error), Math.Abs(pilotYawRate) * dt), error);
+        entity.Pos.Yaw = GameMath.Mod(entity.Pos.Yaw + step, GameMath.TWOPI);
+        flightTurnError = error;
+    }
+
+    private static float HoverTurnStep(float errorDegrees, float minRate, float maxRate, float speed, float dt)
+    {
+        float rate = minRate + (maxRate - minRate) * Math.Clamp(Math.Abs(errorDegrees) / 180f, 0f, 1f);
+        return MathF.CopySign(Math.Min(Math.Abs(errorDegrees), rate * speed * dt), errorDegrees);
+    }
+    private float diveCharge;
+    private bool tuckedDive;
+    private bool pullingOut;
+    private float divePitchExtreme;
+    private float diveForwardSpeed;
+    private readonly Vec3d mountedFlightThrust = new Vec3d();
+
+    private bool ApplyMountedMovement(EntityControls controls, float deltaTime)
+    {
+        bool sprint = playerFlightSprinting || controls.Sprint;
+        float dt = Math.Clamp(deltaTime, 0f, 0.25f);
+        var pilot = entity.GetInterface<IMountable>()?.Seats?.FirstOrDefault(seat => seat.CanControl && seat.Passenger is EntityPlayer)?.Passenger;
+        bool forward = controls.Forward && !controls.Backward;
+        var look = entity.Api is ICoreClientAPI client && IsControlledByLocalPlayer
+            ? EntityPos.GetViewVector(client.Input.MousePitch, client.Input.MouseYaw)
+            : pilot?.Pos.GetViewVector();
+        flightAimY = forward && look != null ? Math.Clamp(look.Y, -1f, 1f) : 0f;
+        if (entity.World.Side == EnumAppSide.Server && pilot != null) UpdatePilotHeading(controls, look, pilot.Pos.Yaw, dt);
+
+        float aimPitch = MathF.Asin(flightAimY);
+        UpdateDivePhase(aimPitch, forward && !playerFlightAscending && !playerFlightDescending &&
+            !entity.OnGround && !entity.CollidedVertically);
+        bool diving = tuckedDive;
+        float cruise = GetPlayerFlightSpeed();
+        float fast = Math.Max(cruise, GetPlayerFlightSprintSpeed());
+        float vertical = GetPlayerFlightVerticalSpeed();
+        diveCharge = Math.Clamp(diveCharge + dt * (diving ? 0.4f : playerFlightAscending || !forward ? -0.8f : -0.35f), 0f, 1f);
+
+        float speed = forward ? (sprint ? fast : cruise) : 0f;
+        if (diving)
+        {
+            diveForwardSpeed = speed + (1.6f * fast - speed) * diveCharge;
+        }
+        else
+        {
+            float brakingRate = playerFlightAscending || !forward ? 1.2f : 0.55f;
+            diveForwardSpeed = Math.Max(0f, diveForwardSpeed - fast * brakingRate * dt);
+        }
+        if (diveForwardSpeed > 0f) speed = Math.Max(speed, diveForwardSpeed);
+        // Cruise and sprint are tuned as inputs to the engine's air acceleration.
+        // Project that same thrust along the aim vector, including at the poles.
+        float horizontal = speed * MathF.Sqrt(Math.Max(0f, 1f - flightAimY * flightAimY));
+        float steering = Math.Clamp(GetPlayerFlightSteering(), 0f, 1f);
+        mountedFlightThrust.X += (Math.Sin(entity.Pos.Yaw) * horizontal - mountedFlightThrust.X) * steering;
+        mountedFlightThrust.Z += (Math.Cos(entity.Pos.Yaw) * horizontal - mountedFlightThrust.Z) * steering;
+        if (forward && !playerFlightAscending && !playerFlightDescending)
+        {
+            if (pullingOut)
+            {
+                bool aligned = BendDiveVelocity(entity.Pos.Motion, aimPitch, entity.Pos.Yaw, dt);
+                mountedFlightThrust.Y = speed * flightAimY;
+                if (aligned && aimPitch >= -30f * GameMath.DEG2RAD) pullingOut = false;
+            }
+            else mountedFlightThrust.Y += (speed * flightAimY - mountedFlightThrust.Y) * steering;
+            mountedFlightThrust.Y = LimitUpwardMotion(mountedFlightThrust.Y);
+        }
+        else
+        {
+            mountedFlightThrust.Y = 0;
+            entity.Pos.Motion.Y = LimitUpwardMotion(playerFlightAscending ? vertical : playerFlightDescending ? -vertical : 0f);
+        }
+        if (entity is EntityAgent agent) agent.Controls.WalkVector.Set(mountedFlightThrust);
+        return diving;
+    }
+
+    private void UpdateDivePhase(float pitch, bool canDive)
+    {
+        if (!canDive)
+        {
+            tuckedDive = pullingOut = false;
+            return;
+        }
+        if (tuckedDive)
+        {
+            divePitchExtreme = Math.Min(divePitchExtreme, pitch);
+            if (pitch - divePitchExtreme < 3f * GameMath.DEG2RAD) return;
+            tuckedDive = false;
+            pullingOut = true;
+            divePitchExtreme = pitch;
+        }
+        if (pullingOut)
+        {
+            divePitchExtreme = Math.Max(divePitchExtreme, pitch);
+            if (divePitchExtreme - pitch < 5f * GameMath.DEG2RAD) return;
+            pullingOut = false;
+        }
+        if (pitch < -35f * GameMath.DEG2RAD)
+        {
+            tuckedDive = true;
+            divePitchExtreme = pitch;
+        }
+    }
+
+    // Wing lift rotates the current velocity in its vertical plane. Keeping its
+    // length and horizontal heading gives a fast glide without a yaw impulse.
+    private static bool BendDiveVelocity(Vec3d motion, float aimPitch, float yaw, float dt)
+    {
+        double horizontal = Math.Sqrt(motion.X * motion.X + motion.Z * motion.Z);
+        double pitch = Math.Atan2(motion.Y, horizontal);
+        double speed = motion.Length();
+        if (pitch >= aimPitch || speed < 1e-8) return true;
+        double heading = horizontal > speed * 0.001 ? Math.Atan2(motion.X, motion.Z) : yaw;
+        double next = Math.Min(aimPitch, pitch + 150 * GameMath.DEG2RAD * dt);
+        double planarSpeed = speed * Math.Cos(next);
+        motion.Set(planarSpeed * Math.Sin(heading), speed * Math.Sin(next), planarSpeed * Math.Cos(heading));
+        return next >= aimPitch;
     }
 
     private bool TryLandPlayerFlight()
@@ -553,9 +767,10 @@ public class BehaviorFlight : EntityBehavior
         return true;
     }
 
-    private void UpdateClientPlayerControlledFlight()
+    private void UpdateClientPlayerControlledFlight(float deltaTime)
     {
-        if (!playerFlightEnabled || entity.GetInterface<IMountable>() is not IMountable mountable || !mountable.IsBeingControlled())
+        if (!playerFlightEnabled || !IsControlledByLocalPlayer ||
+            entity.GetInterface<IMountable>()?.ControllingControls is not EntityControls controls)
         {
             EndClientPlayerControlledFlight();
             return;
@@ -567,42 +782,8 @@ public class BehaviorFlight : EntityBehavior
             return;
         }
 
-        if (!clientPlayerFlightActive)
-        {
-            clientPlayerFlightActive = true;
-            ResetClientFlightAnimationState();
-            StopClientFlightTurnAnimation();
-        }
-
-        UpdateClientFlightTurnAnimation(mountable.ControllingControls);
-
-        EntityControls controls = mountable.ControllingControls;
-        float forwardMovement = controls.Forward ? 1 : controls.Backward ? -1 : 0;
-        float horizontalSpeed = (playerFlightSprinting || controls.Sprint) ? GetPlayerFlightSprintSpeed() : GetPlayerFlightSpeed();
-        float desiredX = (float)Math.Sin(entity.Pos.Yaw) * horizontalSpeed * forwardMovement;
-        float desiredZ = (float)Math.Cos(entity.Pos.Yaw) * horizontalSpeed * forwardMovement;
-        ApplyPlayerFlightWalkVector(desiredX, desiredZ);
-
-        float desiredY = playerFlightAscending ? GetPlayerFlightVerticalSpeed() : playerFlightDescending ? -GetPlayerFlightVerticalSpeed() : 0;
-        entity.Pos.Motion.Y = LimitUpwardMotion(desiredY);
-    }
-
-    private void ResetClientFlightAnimationState()
-    {
-        if (entity is not EntityAgent agent) return;
-
-        if (agent.AnimManager != null)
-        {
-            agent.AnimManager.StopAllAnimations();
-            agent.AnimManager.AnimationsDirty = true;
-        }
-        clientAnimationSource = null;
-        clientAnimation = null;
-        clientAnimationSpeed = 0;
-        clientAnimationWeight = 0;
-        clientAnimationEaseInSpeed = 0;
-        clientAnimationEaseOutSpeed = 0;
-        clientAnimationSuppressDefault = false;
+        clientPlayerFlightActive = true;
+        ApplyMountedMovement(controls, deltaTime);
     }
 
     private void EndClientPlayerControlledFlight()
@@ -610,78 +791,121 @@ public class BehaviorFlight : EntityBehavior
         if (!clientPlayerFlightActive) return;
 
         clientPlayerFlightActive = false;
-        ResetPlayerFlightMotion();
-        StopClientFlightTurnAnimation();
+        tuckedDive = pullingOut = false;
+        diveCharge = 0f;
+        diveForwardSpeed = 0f;
+        if (IsControlledByLocalPlayer) ResetPlayerFlightMotion();
     }
 
-    private void UpdateClientFlightTurnAnimation(EntityControls controls)
+    private void SyncFlightAim(float radians, float pitchDegrees)
     {
-        if (controls == null || entity is not EntityAgent agent)
+        int degrees = (int)MathF.Round(radians * GameMath.RAD2DEG);
+        if (entity.WatchedAttributes.GetInt(MountedFlightTurnAttribute) != degrees)
+            entity.WatchedAttributes.SetInt(MountedFlightTurnAttribute, degrees);
+        int pitch = (int)MathF.Round(pitchDegrees);
+        if (entity.WatchedAttributes.GetInt(MountedFlightPitchAttribute) != pitch)
+            entity.WatchedAttributes.SetInt(MountedFlightPitchAttribute, pitch);
+    }
+
+    private void UpdateClientFlightAimAnimation(bool mounted, float dt)
+    {
+        if (entity.AnimManager == null) return;
+        float target = clientPlayerFlightActive
+            ? flightTurnError * GameMath.RAD2DEG
+            : entity.WatchedAttributes.GetInt(MountedFlightTurnAttribute);
+        visualTurnDegrees = mounted
+            ? visualTurnDegrees + (target - visualTurnDegrees) * (1f - MathF.Exp(-16f * dt))
+            : 0f;
+
+        float targetPitch = clientPlayerFlightActive ? pilotPitchDegrees : entity.WatchedAttributes.GetInt(MountedFlightPitchAttribute);
+        targetPitch = Math.Clamp(targetPitch, -MaximumFlightPitchDegrees, MaximumFlightPitchDegrees);
+        bool openingWings = targetPitch > visualPitchDegrees && visualPitchDegrees < -5f &&
+            (pullingOut || clientAnimation == "glide");
+        float pitchRate = openingWings ? 150f : 45f;
+        float step = (targetPitch - visualPitchDegrees) * (1f - MathF.Exp(-(openingWings ? 8f : 4f) * dt));
+        visualPitchDegrees = mounted ? visualPitchDegrees + Math.Clamp(step, -pitchRate * dt, pitchRate * dt) : 0f;
+        UpdateClientPitchPose(mounted);
+
+        float angle = Math.Abs(visualTurnDegrees);
+        bool left = visualTurnDegrees > 0;
+        // The existing neck and skull keys together describe about 29 degrees.
+        float headAmount = Math.Min(angle / 29f, 0.75f);
+        float bankAmount = MountedBankAmount(angle);
+        UpdateClientFlightPose(ref clientFlightTurnAnimation, left ? "mounted-look-left" : "mounted-look-right", headAmount);
+        UpdateClientFlightPose(ref clientFlightBankAnimation, left ? "mounted-bank-left" : "mounted-bank-right", bankAmount);
+    }
+
+    private static float MountedBankAmount(float headingErrorDegrees)
+    {
+        // Give the beak the first ten degrees, then ease into the 30-degree bank.
+        float t = Math.Clamp((headingErrorDegrees - 10f) / 50f, 0f, 1f);
+        return t * t * (3f - 2f * t);
+    }
+
+    private void UpdateClientPitchPose(bool mounted)
+    {
+        var manager = entity.AnimManager;
+        if (!mounted)
         {
-            StopClientFlightTurnAnimation();
+            if (manager.ActiveAnimationsByAnimCode.ContainsKey(MountedPitchPose)) manager.StopAnimation(MountedPitchPose);
             return;
         }
-
-        bool turningLeft = controls.Left && !controls.Right;
-        bool turningRight = controls.Right && !controls.Left;
-        string turnAnimation = null;
-        string bankAnimation = null;
-        if (turningLeft || turningRight)
+        float frame = LevelPitchFrame + visualPitchDegrees;
+        if (!manager.ActiveAnimationsByAnimCode.ContainsKey(MountedPitchPose))
         {
-            bool moving = controls.Forward || controls.Backward;
-            turnAnimation = moving ? (turningLeft ? "turn-left" : "turn-right") : (turningLeft ? "idle-turn-left" : "idle-turn-right");
-            bankAnimation = turningLeft ? "flightbankleft" : "flightbankright";
+            if (!entity.Properties.Client.AnimationsByMetaCode.TryGetValue(MountedPitchPose, out var configured)) return;
+            var pose = configured.Clone();
+            pose.ClientSide = true;
+            pose.StartFrameOnce = frame;
+            // Zero speed disables blend calculation in pre.5. Keep playback below
+            // a hundredth of a degree per tick while selecting the frame by aim.
+            pose.AnimationSpeed = 0.005f;
+            pose.EaseInSpeed = pose.EaseOutSpeed = 3200f;
+            manager.StartAnimation(pose);
         }
-
-        bool turnChanged = turnAnimation != clientFlightTurnAnimation;
-        bool bankChanged = bankAnimation != clientFlightBankAnimation;
-        UpdateClientFlightPose(agent, ref clientFlightTurnAnimation, turnAnimation);
-        UpdateClientFlightPose(agent, ref clientFlightBankAnimation, bankAnimation);
-
-        if (turnChanged || bankChanged)
-        {
-            agent.AnimManager.AnimationsDirty = true;
-        }
+        var state = manager.Animator?.GetAnimationState(MountedPitchPose);
+        if (state != null) state.CurrentFrame = frame;
     }
 
-    private static void UpdateClientFlightPose(EntityAgent agent, ref string activeAnimation, string nextAnimation)
+    private void UpdateClientFlightPose(ref string activeCode, string code, float amount)
     {
-        if (nextAnimation == activeAnimation) return;
-
-        if (!string.IsNullOrEmpty(activeAnimation))
+        var manager = entity.AnimManager;
+        if (activeCode != null && (activeCode != code || amount < 0.002f))
         {
-            agent.StopAnimation(activeAnimation);
+            manager.StopAnimation(activeCode);
+            activeCode = null;
         }
+        if (amount < 0.002f || !entity.Properties.Client.AnimationsByMetaCode.TryGetValue(code, out var configured)) return;
 
-        if (!string.IsNullOrEmpty(nextAnimation)) agent.StartAnimation(nextAnimation);
-        activeAnimation = nextAnimation;
-    }
-
-    private void StopClientFlightTurnAnimation()
-    {
-        if (entity is not EntityAgent agent) return;
-
-        agent.StopAnimation("turn-left");
-        agent.StopAnimation("turn-right");
-        agent.StopAnimation("idle-turn-left");
-        agent.StopAnimation("idle-turn-right");
-        agent.StopAnimation("flightbankleft");
-        agent.StopAnimation("flightbankright");
-        agent.AnimManager.AnimationsDirty = true;
-        clientFlightTurnAnimation = null;
-        clientFlightBankAnimation = null;
+        if (!manager.ActiveAnimationsByAnimCode.TryGetValue(configured.Animation, out var active) ||
+            active.Code != code || !active.ClientSide)
+        {
+            var animation = configured.Clone();
+            animation.ClientSide = true;
+            // The steering fraction drives this pose while it is active.
+            animation.EaseInSpeed = 0f;
+            animation.WeightCapFactor = 1f;
+            manager.StartAnimation(animation);
+        }
+        activeCode = code;
+        var state = manager.Animator?.GetAnimationState(configured.Animation);
+        if (state != null) state.EasingFactor = amount;
     }
 
     private void SuppressClientGaitAnimation()
     {
-        if (!clientPlayerFlightActive || entity is not EntityAgent agent) return;
+        var manager = entity.AnimManager;
+        if (manager == null) return;
 
-        agent.AnimManager?.StopAnimation("gait");
-        agent.AnimManager?.StopAnimation("idle");
-        agent.AnimManager?.StopAnimation("walk");
-        agent.AnimManager?.StopAnimation("walkback");
-        agent.AnimManager?.StopAnimation("sprint");
-        agent.AnimManager?.StopAnimation("run");
+        manager.StopAnimation("gait");
+        manager.StopAnimation("idle");
+        manager.StopAnimation("walk");
+        manager.StopAnimation("walkback");
+        manager.StopAnimation("trot");
+        manager.StopAnimation("sprint");
+        manager.StopAnimation("run");
+        manager.StopAnimation("swim");
+        manager.StopAnimation("jump");
     }
 
     private void UpdateFlightFacing(Vec3d direction)
@@ -696,6 +920,11 @@ public class BehaviorFlight : EntityBehavior
 
     private void UpdateAutomaticFlightState()
     {
+        if (entity.World.ElapsedMilliseconds < nestingGroundUntilMs)
+        {
+            nextStateChangeMs = 0;
+            return;
+        }
         if (!autoFlight) return;
 
         if (!entity.Alive)
@@ -844,37 +1073,41 @@ public class BehaviorFlight : EntityBehavior
         float animationEaseOutSpeed = entity.WatchedAttributes.GetFloat(FlightAnimationEaseOutSpeedAttribute, 6f);
         bool suppressDefaultAnimation = entity.WatchedAttributes.GetBool(FlightAnimationSuppressDefaultAttribute);
 
-        if (source == clientAnimationSource && animation == clientAnimation && animationSpeed == clientAnimationSpeed && animationWeight == clientAnimationWeight && animationEaseInSpeed == clientAnimationEaseInSpeed && animationEaseOutSpeed == clientAnimationEaseOutSpeed && suppressDefaultAnimation == clientAnimationSuppressDefault) return;
+        var manager = entity.AnimManager;
+        if (manager == null) return;
 
-        if (entity is EntityAgent agent)
+        bool hasFlightAnimation = !string.IsNullOrEmpty(source) && !string.IsNullOrEmpty(animation);
+        if (source == clientAnimationSource && animation == clientAnimation && animationSpeed == clientAnimationSpeed &&
+            animationWeight == clientAnimationWeight && animationEaseInSpeed == clientAnimationEaseInSpeed &&
+            animationEaseOutSpeed == clientAnimationEaseOutSpeed && suppressDefaultAnimation == clientAnimationSuppressDefault &&
+            (!hasFlightAnimation || (manager.ActiveAnimationsByAnimCode.TryGetValue(animation, out var active) &&
+                active.ClientSide && active.Code == source)))
         {
-            if (!string.IsNullOrEmpty(clientAnimationSource))
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(clientAnimation) &&
+            manager.ActiveAnimationsByAnimCode.TryGetValue(clientAnimation, out var previous) &&
+            previous.ClientSide && previous.Code == clientAnimationSource)
+        {
+            manager.StopAnimation(clientAnimation);
+            manager.AnimationsDirty = true;
+        }
+
+        if (hasFlightAnimation)
+        {
+            manager.StartAnimation(new AnimationMetaData
             {
-                agent.AnimManager?.StopAnimation(clientAnimationSource);
-            }
-
-            if (!string.IsNullOrEmpty(clientAnimation))
-            {
-                agent.AnimManager?.StopAnimation(clientAnimation);
-            }
-
-            if (!string.IsNullOrEmpty(source) && !string.IsNullOrEmpty(animation))
-            {
-                agent.AnimManager?.StartAnimation(new AnimationMetaData
-                {
-                    Animation = animation,
-                    Code = source,
-                    AnimationSpeed = animationSpeed,
-                    Weight = animationWeight,
-                    BlendMode = EnumAnimationBlendMode.Average,
-                    EaseInSpeed = animationEaseInSpeed,
-                    EaseOutSpeed = animationEaseOutSpeed,
-                    SupressDefaultAnimation = suppressDefaultAnimation
-                });
-
-            }
-
-            agent.AnimManager.AnimationsDirty = true;
+                Animation = animation,
+                Code = source,
+                AnimationSpeed = animationSpeed,
+                Weight = animationWeight,
+                BlendMode = EnumAnimationBlendMode.Average,
+                EaseInSpeed = animationEaseInSpeed,
+                EaseOutSpeed = animationEaseOutSpeed,
+                SuppressDefaultAnimation = suppressDefaultAnimation,
+                ClientSide = true
+            });
         }
 
         clientAnimationSource = source;

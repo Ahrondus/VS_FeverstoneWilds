@@ -1,0 +1,767 @@
+{
+	"editor": {
+		"allAngles": true,
+		"entityTextureMode": false,
+		"editorVersion": "VSMC2v0.6.0",
+		"additionalShapes": [
+			{
+				"shapeFilepath": "entity\\land\\mammal\\horse-arabian",
+				"rootShapeElementCode": "Origin",
+				"opacity": 1,
+				"enabled": true,
+				"origin": {},
+				"animationPlaybackMapping": []
+			}
+		],
+		"rootElementOrigins": [
+			{
+				"rootElement": {
+					"shapePath": "entity\\land\\mammal\\horse-arabian",
+					"element": "Rear"
+				}
+			}
+		]
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {
+		"leather": [16, 16]
+	},
+	"textures": {
+		"leather": "game:block/leather/plain",
+		"metal": "game:block/metal/sheet-plain/tinbronze1"
+	},
+	"elements": [
+		{
+			"name": "ORIGINsaddlebags",
+			"stepParentName": "Rear",
+			"from": [1.974, 9.5, 2.7],
+			"to": [2.914, 10.5, 3.7],
+			"rotationOrigin": [1.974, 9.5, 2.7],
+			"faces": {},
+			"children": [
+				{
+					"name": "SaddleBagR",
+					"from": [0.282, -5.4, -6.4],
+					"to": [4.982, 0.6, -4.4],
+					"rotationOrigin": [0.282, -0.5, -4.4],
+					"rotationX": 6,
+					"faces": {
+						"north": {
+							"texture": "#leather",
+							"uv": [4, 7.5, 9, 13.5]
+						},
+						"east": {
+							"texture": "#leather",
+							"uv": [8.5, 9.5, 10.5, 15.5]
+						},
+						"south": {
+							"texture": "#leather",
+							"uv": [10, 5.5, 15, 11.5]
+						},
+						"west": {
+							"texture": "#leather",
+							"uv": [2, 9, 4, 15]
+						},
+						"up": {
+							"texture": "#leather",
+							"uv": [1.5, 7, 6.5, 9]
+						},
+						"down": {
+							"texture": "#leather",
+							"uv": [9, 10, 14, 12]
+						}
+					},
+					"children": [
+						{
+							"name": "FlapTop",
+							"from": [-0.235, 6, 0],
+							"to": [4.935, 6.3, 2],
+							"rotationOrigin": [-0.235, 6, 0],
+							"faces": {
+								"east": {
+									"texture": "#leather",
+									"uv": [0, 0, 2, 0.5]
+								},
+								"south": {
+									"texture": "#leather",
+									"uv": [0, 0, 5.5, 0.5]
+								},
+								"west": {
+									"texture": "#leather",
+									"uv": [0, 0, 2, 0.5]
+								},
+								"up": {
+									"texture": "#leather",
+									"uv": [0, 0, 5.5, 2]
+								},
+								"down": {
+									"texture": "#leather",
+									"uv": [0, 0, 5.5, 2]
+								}
+							},
+							"children": [
+								{
+									"name": "FlapSide",
+									"from": [0, -2.2, -0.3],
+									"to": [5.17, 0.3, 0],
+									"rotationOrigin": [0, -2.2, -0.3],
+									"faces": {
+										"north": {
+											"texture": "#leather",
+											"uv": [0, 10.5, 5.5, 13]
+										},
+										"east": {
+											"texture": "#leather",
+											"uv": [6, 9, 6.5, 11.5]
+										},
+										"south": {
+											"texture": "#leather",
+											"uv": [5, 8.5, 10.5, 11]
+										},
+										"west": {
+											"texture": "#leather",
+											"uv": [3, 9, 3.5, 11.5]
+										},
+										"up": {
+											"texture": "#leather",
+											"uv": [3, 6, 8.5, 6.5]
+										},
+										"down": {
+											"texture": "#leather",
+											"uv": [2, 0, 7.5, 0.5]
+										}
+									},
+									"children": [
+										{
+											"name": "FlagStrap1",
+											"from": [0.94, 0, -0.2],
+											"to": [1.41, 2, 0],
+											"rotationOrigin": [0.94, 0, -0.2],
+											"faces": {
+												"north": {
+													"texture": "#leather",
+													"uv": [8, 10, 8.5, 12]
+												},
+												"east": {
+													"texture": "#leather",
+													"uv": [13.5, 8, 14, 10]
+												},
+												"west": {
+													"texture": "#leather",
+													"uv": [7.5, 1, 8, 3]
+												},
+												"up": {
+													"texture": "#leather",
+													"uv": [0, 14.5, 0.5, 15]
+												}
+											},
+											"children": [
+												{
+													"name": "FlagStrap2",
+													"from": [0.0094, -1, 0],
+													"to": [0.4794, 0, 0.2],
+													"rotationOrigin": [0, 0, 0],
+													"rotationX": -18,
+													"faces": {
+														"north": {
+															"texture": "#leather",
+															"uv": [7.5, 4, 8, 5]
+														},
+														"east": {
+															"texture": "#leather",
+															"uv": [10.5, 7.5, 11, 8.5]
+														},
+														"south": {
+															"texture": "#leather",
+															"uv": [5.5, 2, 6, 3]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [3.5, 14, 4, 15]
+														}
+													}
+												},
+												{
+													"name": "FlagStrap3",
+													"from": [0, -2.88, 0.3],
+													"to": [0.47, -0.88, 0.5],
+													"rotationOrigin": [0, -2.9, 0.3],
+													"faces": {
+														"north": {
+															"texture": "#leather",
+															"uv": [5.5, 11.5, 6, 13.5]
+														},
+														"east": {
+															"texture": "#leather",
+															"uv": [3, 12, 3.5, 14]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [7.5, 0.5, 8, 2.5]
+														},
+														"down": {
+															"texture": "#leather",
+															"uv": [6, 5.5, 6.5, 6]
+														}
+													},
+													"children": [
+														{
+															"name": "Buckle",
+															"from": [-0.235, 1.5, -0.2],
+															"to": [0.705, 2, 0.3],
+															"rotationOrigin": [-0.235, 1.5, -0.2],
+															"faces": {
+																"north": {
+																	"texture": "#metal",
+																	"uv": [12, 5, 13, 5.5]
+																},
+																"east": {
+																	"texture": "#metal",
+																	"uv": [10, 12.5, 10.5, 13]
+																},
+																"west": {
+																	"texture": "#metal",
+																	"uv": [3, 3, 3.5, 3.5]
+																},
+																"up": {
+																	"texture": "#metal",
+																	"uv": [10.5, 2, 11.5, 2.5]
+																},
+																"down": {
+																	"texture": "#metal",
+																	"uv": [1.5, 3.5, 2.5, 4]
+																}
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"name": "FlagStrap4",
+											"from": [3.76, 0, -0.2],
+											"to": [4.23, 2, 0],
+											"rotationOrigin": [3.76, 0, -0.2],
+											"faces": {
+												"north": {
+													"texture": "#leather",
+													"uv": [1, 2.5, 1.5, 4.5]
+												},
+												"east": {
+													"texture": "#leather",
+													"uv": [13.5, 10, 14, 12]
+												},
+												"west": {
+													"texture": "#leather",
+													"uv": [13, 0.5, 13.5, 2.5]
+												},
+												"up": {
+													"texture": "#leather",
+													"uv": [0.5, 11, 1, 11.5]
+												}
+											},
+											"children": [
+												{
+													"name": "FlagStrap5",
+													"from": [0.0094, -1, 0],
+													"to": [0.4794, 0, 0.2],
+													"rotationOrigin": [0, 0, 0],
+													"rotationX": -18,
+													"faces": {
+														"north": {
+															"texture": "#leather",
+															"uv": [6.5, 5.5, 7, 6.5]
+														},
+														"east": {
+															"texture": "#leather",
+															"uv": [0.5, 9.5, 1, 10.5]
+														},
+														"south": {
+															"texture": "#leather",
+															"uv": [0.5, 2, 1, 3]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [13, 13.5, 13.5, 14.5]
+														}
+													}
+												},
+												{
+													"name": "FlagStrap6",
+													"from": [0, -2.88, 0.3],
+													"to": [0.47, -0.88, 0.5],
+													"rotationOrigin": [0, -2.9, 0.3],
+													"faces": {
+														"north": {
+															"texture": "#leather",
+															"uv": [1.5, 5, 2, 7]
+														},
+														"east": {
+															"texture": "#leather",
+															"uv": [0, 9.5, 0.5, 11.5]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [9.5, 9, 10, 11]
+														},
+														"down": {
+															"texture": "#leather",
+															"uv": [9, 13, 9.5, 13.5]
+														}
+													},
+													"children": [
+														{
+															"name": "Buckle2",
+															"from": [-0.235, 1.5, -0.2],
+															"to": [0.705, 2, 0.3],
+															"rotationOrigin": [-0.235, 1.5, -0.2],
+															"faces": {
+																"north": {
+																	"texture": "#metal",
+																	"uv": [10.5, 10, 11.5, 10.5]
+																},
+																"east": {
+																	"texture": "#metal",
+																	"uv": [5.5, 5, 6, 5.5]
+																},
+																"west": {
+																	"texture": "#metal",
+																	"uv": [2, 0, 2.5, 0.5]
+																},
+																"up": {
+																	"texture": "#metal",
+																	"uv": [4.5, 14.5, 5.5, 15]
+																},
+																"down": {
+																	"texture": "#metal",
+																	"uv": [9, 2.5, 10, 3]
+																}
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "HaunchStrapNS",
+					"from": [0.94, 0.2, -4.7],
+					"to": [1.88, 0.5, 0.55],
+					"rotationOrigin": [0.94, 0.2, -4.7],
+					"rotationX": -4,
+					"faces": {
+						"east": {
+							"texture": "#leather",
+							"uv": [0, 2.5, 5, 3]
+						},
+						"west": {
+							"texture": "#leather",
+							"uv": [0, 8.5, 5, 9]
+						},
+						"up": {
+							"texture": "#leather",
+							"uv": [4.5, 0.5, 9.5, 1.5],
+							"rotation": 90,
+							"windMode": [-1, -1, -1, -1],
+							"windData": [1, 1, 1, 1]
+						}
+					},
+					"children": [
+						{
+							"name": "HaunchStrapNS2",
+							"from": [2.35, 0, 0],
+							"to": [3.29, 0.3, 5.25],
+							"rotationOrigin": [2.35, 0, 0],
+							"faces": {
+								"east": {
+									"texture": "#leather",
+									"uv": [0, 2.5, 5, 3]
+								},
+								"west": {
+									"texture": "#leather",
+									"uv": [0, 8.5, 5, 9]
+								},
+								"up": {
+									"texture": "#leather",
+									"uv": [4.5, 0.5, 9.5, 1.5],
+									"rotation": 90,
+									"windMode": [-1, -1, -1, -1],
+									"windData": [1, 1, 1, 1]
+								}
+							},
+							"children": [
+								{
+									"name": "HaunchStrapNS4",
+									"from": [0, 0, 5.2],
+									"to": [0.94, 0.3, 10.45],
+									"rotationOrigin": [0, 0, 5.2],
+									"rotationX": 8,
+									"faces": {
+										"east": {
+											"texture": "#leather",
+											"uv": [0, 2.5, 5, 3]
+										},
+										"west": {
+											"texture": "#leather",
+											"uv": [0, 8.5, 5, 9]
+										},
+										"up": {
+											"texture": "#leather",
+											"uv": [4.5, 0.5, 9.5, 1.5],
+											"rotation": 90,
+											"windMode": [-1, -1, -1, -1],
+											"windData": [1, 1, 1, 1]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "HaunchStrapNS3",
+							"from": [0, 0, 5.2],
+							"to": [0.94, 0.3, 10.45],
+							"rotationOrigin": [0, 0, 5.2],
+							"rotationX": 8,
+							"faces": {
+								"east": {
+									"texture": "#leather",
+									"uv": [0, 2.5, 5, 3]
+								},
+								"west": {
+									"texture": "#leather",
+									"uv": [0, 8.5, 5, 9]
+								},
+								"up": {
+									"texture": "#leather",
+									"uv": [4.5, 0.5, 9.5, 1.5],
+									"rotation": 90,
+									"windMode": [-1, -1, -1, -1],
+									"windData": [1, 1, 1, 1]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "SaddleBagL",
+					"from": [0.282, -5.4, 4.9],
+					"to": [4.982, 0.6, 6.9],
+					"rotationOrigin": [0.282, -0.5, 4.9],
+					"rotationX": -6,
+					"faces": {
+						"north": {
+							"texture": "#leather",
+							"uv": [4, 7.5, 9, 13.5]
+						},
+						"east": {
+							"texture": "#leather",
+							"uv": [8.5, 9.5, 10.5, 15.5]
+						},
+						"south": {
+							"texture": "#leather",
+							"uv": [10, 5.5, 15, 11.5]
+						},
+						"west": {
+							"texture": "#leather",
+							"uv": [2, 9, 4, 15]
+						},
+						"up": {
+							"texture": "#leather",
+							"uv": [1.5, 7, 6.5, 9]
+						},
+						"down": {
+							"texture": "#leather",
+							"uv": [9, 10, 14, 12]
+						}
+					},
+					"children": [
+						{
+							"name": "FlapTop2",
+							"from": [-0.235, 6, 0],
+							"to": [4.935, 6.3, 2],
+							"rotationOrigin": [-0.235, 6, 0],
+							"faces": {
+								"north": {
+									"texture": "#leather",
+									"uv": [0, 0, 5.5, 0.5]
+								},
+								"east": {
+									"texture": "#leather",
+									"uv": [0, 0, 2, 0.5]
+								},
+								"south": {
+									"texture": "#leather",
+									"uv": [0, 0, 5.5, 0.5]
+								},
+								"west": {
+									"texture": "#leather",
+									"uv": [0, 0, 2, 0.5]
+								},
+								"up": {
+									"texture": "#leather",
+									"uv": [0, 0, 5.5, 2]
+								},
+								"down": {
+									"texture": "#leather",
+									"uv": [0, 0, 5.5, 2]
+								}
+							},
+							"children": [
+								{
+									"name": "FlapSide2",
+									"from": [0, -2.2, 2],
+									"to": [5.17, 0.3, 2.3],
+									"rotationOrigin": [0, -2.2, 2],
+									"faces": {
+										"north": {
+											"texture": "#leather",
+											"uv": [0, 10.5, 5.5, 13]
+										},
+										"east": {
+											"texture": "#leather",
+											"uv": [6, 9, 6.5, 11.5]
+										},
+										"south": {
+											"texture": "#leather",
+											"uv": [7, 0.5, 12.5, 3]
+										},
+										"west": {
+											"texture": "#leather",
+											"uv": [3, 9, 3.5, 11.5]
+										},
+										"up": {
+											"texture": "#leather",
+											"uv": [3, 6, 8.5, 6.5]
+										},
+										"down": {
+											"texture": "#leather",
+											"uv": [2, 0, 7.5, 0.5]
+										}
+									},
+									"children": [
+										{
+											"name": "FlagStrap7",
+											"from": [0.94, 0, 0.3],
+											"to": [1.41, 2, 0.5],
+											"rotationOrigin": [0.94, 0, 0.3],
+											"faces": {
+												"east": {
+													"texture": "#leather",
+													"uv": [7.5, 9, 8, 11]
+												},
+												"south": {
+													"texture": "#leather",
+													"uv": [2, 10, 2.5, 12]
+												},
+												"west": {
+													"texture": "#leather",
+													"uv": [12, 7, 12.5, 9]
+												},
+												"up": {
+													"texture": "#leather",
+													"uv": [11, 11.5, 11.5, 12]
+												}
+											},
+											"children": [
+												{
+													"name": "FlagStrap8",
+													"from": [0.0094, -1, 0],
+													"to": [0.4794, 0, 0.2],
+													"rotationOrigin": [0, 0, 0.2],
+													"rotationX": 18,
+													"faces": {
+														"north": {
+															"texture": "#leather",
+															"uv": [12, 3.5, 12.5, 4.5]
+														},
+														"east": {
+															"texture": "#leather",
+															"uv": [14.5, 8.5, 15, 9.5]
+														},
+														"south": {
+															"texture": "#leather",
+															"uv": [0, 6, 0.5, 7]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [2.5, 6, 3, 7]
+														}
+													}
+												},
+												{
+													"name": "FlagStrap9",
+													"from": [0, -2.88, -0.3],
+													"to": [0.47, -0.88, -0.1],
+													"rotationOrigin": [0, -2.9, -0.3],
+													"faces": {
+														"east": {
+															"texture": "#leather",
+															"uv": [12, 7, 12.5, 9]
+														},
+														"south": {
+															"texture": "#leather",
+															"uv": [13.5, 7.5, 14, 9.5]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [4, 10, 4.5, 12]
+														},
+														"down": {
+															"texture": "#leather",
+															"uv": [13, 4, 13.5, 4.5]
+														}
+													},
+													"children": [
+														{
+															"name": "Buckle3",
+															"from": [-0.094, 1.5, -0.2],
+															"to": [0.564, 2, 0.3],
+															"rotationOrigin": [-0.094, 1.5, -0.2],
+															"faces": {
+																"east": {
+																	"texture": "#metal",
+																	"uv": [8, 11.5, 8.5, 12]
+																},
+																"south": {
+																	"texture": "#metal",
+																	"uv": [14.5, 10, 15, 10.5]
+																},
+																"west": {
+																	"texture": "#metal",
+																	"uv": [4, 15, 4.5, 15.5]
+																},
+																"up": {
+																	"texture": "#metal",
+																	"uv": [10.5, 11, 11, 11.5]
+																},
+																"down": {
+																	"texture": "#metal",
+																	"uv": [4, 13.5, 4.5, 14]
+																}
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"name": "FlagStrap10",
+											"from": [3.76, 0, 0.3],
+											"to": [4.23, 2, 0.5],
+											"rotationOrigin": [3.76, 0, 0.3],
+											"faces": {
+												"east": {
+													"texture": "#leather",
+													"uv": [0, 8, 0.5, 10]
+												},
+												"south": {
+													"texture": "#leather",
+													"uv": [2, 4, 2.5, 6]
+												},
+												"west": {
+													"texture": "#leather",
+													"uv": [13, 2.5, 13.5, 4.5]
+												},
+												"up": {
+													"texture": "#leather",
+													"uv": [8, 15, 8.5, 15.5]
+												}
+											},
+											"children": [
+												{
+													"name": "FlagStrap11",
+													"from": [0.0094, -1, 0],
+													"to": [0.4794, 0, 0.2],
+													"rotationOrigin": [0, 0, 0.2],
+													"rotationX": 18,
+													"faces": {
+														"north": {
+															"texture": "#leather",
+															"uv": [7.5, 13.5, 8, 14.5]
+														},
+														"east": {
+															"texture": "#leather",
+															"uv": [9, 10.5, 9.5, 11.5]
+														},
+														"south": {
+															"texture": "#leather",
+															"uv": [12, 0, 12.5, 1]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [3.5, 14, 4, 15]
+														}
+													}
+												},
+												{
+													"name": "FlagStrap12",
+													"from": [0, -2.88, -0.3],
+													"to": [0.47, -0.88, -0.1],
+													"rotationOrigin": [0, -2.9, -0.3],
+													"faces": {
+														"east": {
+															"texture": "#leather",
+															"uv": [6.5, 13.5, 7, 15.5]
+														},
+														"south": {
+															"texture": "#leather",
+															"uv": [4, 9, 4.5, 11]
+														},
+														"west": {
+															"texture": "#leather",
+															"uv": [8, 3.5, 8.5, 5.5]
+														},
+														"down": {
+															"texture": "#leather",
+															"uv": [2, 6, 2.5, 6.5]
+														}
+													},
+													"children": [
+														{
+															"name": "Buckle4",
+															"from": [-0.094, 1.5, 0],
+															"to": [0.564, 2, 0.3],
+															"rotationOrigin": [-0.094, 1.5, 0],
+															"faces": {
+																"east": {
+																	"texture": "#metal",
+																	"uv": [2, 4.5, 2.5, 5]
+																},
+																"south": {
+																	"texture": "#metal",
+																	"uv": [13.5, 3.5, 14, 4]
+																},
+																"west": {
+																	"texture": "#metal",
+																	"uv": [4.5, 7.5, 5, 8]
+																},
+																"up": {
+																	"texture": "#metal",
+																	"uv": [10.5, 6.5, 11, 7]
+																},
+																"down": {
+																	"texture": "#metal",
+																	"uv": [14.5, 9.5, 15, 10]
+																}
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

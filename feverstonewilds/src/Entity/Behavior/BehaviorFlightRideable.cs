@@ -16,13 +16,48 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
 
     private bool waitingForFlightSneakRelease;
     private long lastFlightSneakPressMs;
-    private double flightTurnMotion;
     private bool clientFlightSwivelEaseActive;
     private float clientFlightSwivelStart;
     private long clientFlightSwivelEaseStartMs;
     private long clientFlightSwivelClearUntilMs;
+    private bool wasAttackPressed;
+    private bool wasGrabPressed;
 
     public BehaviorFlightRideable(Entity entity) : base(entity) { }
+
+    bool IsGriffon => entity.Code?.Domain == "feverstonewilds" && entity.Code.Path.StartsWith("griffon-");
+
+    bool IsRiderSelection(int index)
+    {
+        var boxes = entity.GetBehavior<EntityBehaviorSelectionBoxes>()?.selectionBoxes;
+        if (index <= 0 || boxes == null || index > boxes.Length) return false;
+        string point = boxes[index - 1].AttachPoint.Code;
+        return Array.Exists(Seats ?? Array.Empty<IMountableSeat>(), seat => seat.Config != null &&
+            seat.Config.Controllable && (seat.Config.SelectionBox == point || seat.Config.APName == point));
+    }
+
+    public override void OnInteract(EntityAgent byEntity, ItemSlot itemslot, Vec3d hitPosition,
+        EnumInteractMode mode, ref EnumHandling handled)
+    {
+        // FaceAP is reserved for ability-driven pickup, including when the rider seat is occupied.
+        if (IsGriffon && !Commands.FSWildsBehavior.CanRideCompanion(entity, byEntity))
+        {
+            handled = EnumHandling.PreventSubsequent;
+            if (entity.Api is ICoreClientAPI client)
+                client.TriggerIngameError(this, "griffon-private", "This mount is private. Only its owner may use it.");
+            return;
+        }
+        if (IsGriffon && !IsRiderSelection((byEntity as EntityPlayer)?.EntitySelection?.SelectionBoxIndex ?? -1)) return;
+        base.OnInteract(byEntity, itemslot, hitPosition, mode, ref handled);
+    }
+
+    public override WorldInteraction[] GetInteractionHelp(IClientWorldAccessor world, EntitySelection selection,
+        IClientPlayer player, ref EnumHandling handled)
+    {
+        if (IsGriffon && !Commands.FSWildsBehavior.CanRideCompanion(entity, player.Entity)) return Array.Empty<WorldInteraction>();
+        if (IsGriffon && !IsRiderSelection(selection.SelectionBoxIndex)) return Array.Empty<WorldInteraction>();
+        return base.GetInteractionHelp(world, selection, player, ref handled);
+    }
 
     protected override IMountableSeat CreateSeat(string seatId, SeatConfig config)
     {
@@ -96,17 +131,41 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
         double turnMotion = base.SeatsToMotion(deltaTime);
         if (entity.GetBehavior<BehaviorFlight>()?.IsFlying != true) return turnMotion;
 
-        flightTurnMotion = turnMotion;
+        // Keep the saddle's body constraint while the airborne camera turns freely.
+        if (Controller is EntityPlayer pilot)
+        {
+            pilot.HeadYawLimits = null;
+        }
         return 0;
     }
 
     protected override void UpdateAngleAndMotion(float deltaTime)
     {
-        EntityBehaviorGait gait = entity.GetBehavior<EntityBehaviorGait>();
-        base.UpdateAngleAndMotion(deltaTime);
-
         BehaviorFlight flight = entity.GetBehavior<BehaviorFlight>();
-        if (flight?.IsFlying != true)
+        bool isFlying = flight?.IsFlying == true;
+        bool updateMotion = !isFlying || entity.World.Side == EnumAppSide.Server || flight.IsControlledByLocalPlayer;
+        if (updateMotion) base.UpdateAngleAndMotion(deltaTime);
+
+        // On the pilot's client this method runs on render frames. The server
+        // computes the same response on simulation ticks; spectators interpolate.
+        if (isFlying && entity.Api is ICoreClientAPI client && flight.IsControlledByLocalPlayer)
+        {
+            var input = client.Input;
+            var look = EntityPos.GetViewVector(input.MousePitch, input.MouseYaw);
+            flight.UpdatePilotHeading(ControllingControls, look, input.MouseYaw, deltaTime);
+        }
+
+        if (Controller is EntityPlayer rider)
+        {
+            var seat = rider.MountedOn;
+            float facing = entity.Pos.Yaw + (seat?.Config.MountRotation?.Y ?? 0f) * GameMath.DEG2RAD;
+            rider.BodyYawLimits ??= new AngleConstraint(facing, 0f);
+            rider.BodyYawLimits.X = facing;
+            rider.BodyYawLimits.Y = 0f;
+            rider.BodyYaw = facing;
+        }
+
+        if (!isFlying)
         {
             if (entity.World.Side == EnumAppSide.Client)
             {
@@ -124,6 +183,7 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
             return;
         }
 
+        EntityBehaviorGait gait = entity.GetBehavior<EntityBehaviorGait>();
         if (gait != null)
         {
             gait.AngularVelocity = 0;
@@ -147,13 +207,29 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
             renderer.nowSwivelRad = clientFlightSwivelStart * (1f - progress);
         }
 
-        float clampedDeltaTime = Math.Min(0.5f, deltaTime);
-        entity.Pos.Yaw = (entity.Pos.Yaw + (float)(flightTurnMotion * flight.PlayerFlightTurnSpeed * clampedDeltaTime * 30f)) % GameMath.TWOPI;
+
     }
 
     public override void OnGameTick(float deltaTime)
     {
         base.OnGameTick(deltaTime);
+
+        if (entity.Api is ICoreClientAPI capi)
+        {
+            int attackKey = capi.Input.GetHotKeyByCode("fsw-griffon-attack")?.CurrentMapping?.KeyCode ?? (int)GlKeys.F;
+            int grabKey = capi.Input.GetHotKeyByCode("fsw-griffon-grab")?.CurrentMapping?.KeyCode ?? (int)GlKeys.R;
+            bool attackPressed = attackKey >= 0 && attackKey < capi.Input.KeyboardKeyStateRaw.Length && capi.Input.KeyboardKeyStateRaw[attackKey];
+            bool grabPressed = grabKey >= 0 && grabKey < capi.Input.KeyboardKeyStateRaw.Length && capi.Input.KeyboardKeyStateRaw[grabKey];
+            var rider = capi.World.Player?.Entity;
+            if (rider?.MountedOn?.Entity?.EntityId == entity.EntityId)
+            {
+                var abilities = capi.ModLoader.GetModSystem<Commands.GriffonMountedAbilities>();
+                if (attackPressed && !wasAttackPressed) abilities?.RequestAbility(false);
+                if (grabPressed && !wasGrabPressed) abilities?.RequestAbility(true);
+            }
+            wasAttackPressed = attackPressed;
+            wasGrabPressed = grabPressed;
+        }
 
         if (entity.World.Side != EnumAppSide.Client || !waitingForFlightSneakRelease) return;
 

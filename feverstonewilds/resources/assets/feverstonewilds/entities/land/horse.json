@@ -94,6 +94,170 @@
 		}
     },
     "behaviorConfigs": {
+        "taskai": {
+            "aitasks": [
+                { "code": "fswfollowowner", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 6, "slot": 0, "animation": "walk" },
+                { "code": "fswcompanionassist", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false }, "priority": 5, "slot": 0, "animation": "walk", "damage": 5 },
+                {
+                    "code": "cometoowner",
+                    "priority": 4,
+                    "animation": "trot",
+                    "animationSpeed": 1.35,
+                    "movespeed": 0.019,
+                    "__allowTeleport": true,
+                    "teleportMaxRange": 1000,
+                    "teleportAfterRange": 200,
+                    "teleportToRange": 20
+                },
+                {
+                    "code": "meleeattack",
+                    "entityCodesbyType": {
+                        "*-tamed-*": [ "wolf-*", "hyena-*" ],
+                        "*": [ "player", "wolf-*", "hyena-*" ]
+                    },
+                    "priority": 2,
+                    "slot": 1,
+                    "damageByType":{
+                        "*-percheron": 4,
+                        "*-shire": 3.6,
+                        "*-quarter": 2.8,
+                        "*-arabian": 2.5,
+                        "*-donkey": 2.0
+                    },
+                    "damageTier": 2,
+                    "mincooldown": 1500,
+                    "maxcooldown": 2500,
+                    "attackDurationMs": 750,
+                    "damagePlayerAtMs": 500,
+                    "animation": "attackFront",
+                    "animationSpeed": 1.4,
+                    "whenInEmotionState": "aggressiveondamage",
+                    "sound": "horse/horseattack"
+                },
+                {
+                    "code": "fleeentity",
+                    "entityCodesbyType": {
+                        "*-tamed-*": [ "wolf-*", "hyena-*", "bear-*", "direwolf-adult" ],
+                        "*": [ "player", "wolf-*", "hyena-*", "bear-*", "direwolf-adult" ]
+                    },
+                    "priority": 1.8,
+                    "movespeed": 0.058,
+                    "seekingRange": 24,
+                    "animation": "gallop",
+                    "animationSpeed": 2.2,
+                    "instafleeOnDamageChance": 1
+                },
+                {
+                    "code": "getoutofwater",
+                    "priority": 1.4,
+                    "movespeed": 0.02,
+                    "animation": "Swim",
+                    "animationSpeed": 1.2
+                },
+                {
+                    "code": "followleadholder",
+                    "priority": 1.45,
+                    "animation": "trot",
+                    "animationSpeed": 1.25,
+                    "movespeedByType": {
+                        "*-percheron": 0.040,
+                        "*-arabian": 0.045,
+                        "*-donkey": 0.035,
+                        "*-shire": 0.038,
+                        "*-quarter": 0.0425
+                    }
+                },
+                {
+                    "code": "useinventory",
+                    "animation": "eat",
+                    "animationSpeed": 1,
+                    "priority": 1.5,
+                    "priorityForCancel": 1.7,
+                    "eatItemCategories": [ "Vegetable", "Grain", "Fruit" ],
+                    "eatItemCodes": [ "drygrass", "feverstonewilds:carrotbundle", "feverstonewilds:drygrassbundle" ],
+                    "eatSound": "horse/horseeating",
+                    "soundRange": 3,
+                    "soundStartMs": 950,
+                    "useTime": 3.2,
+                    "mincooldownHours": 1,
+                    "maxcooldownHours": 1.5
+                },
+                {
+                    "code": "idle",
+                    "priority": 1.38,
+                    "priorityForCancel": 1.38,
+                    "minduration": 5000000,
+                    "maxduration": 5000000,
+                    "mincooldown": 10000,
+                    "maxcooldown": 30000,
+                    "animation": "sleeplie",
+                    "easeInSpeed": 0.5,
+                    "easeOutSpeed": 0.5,
+                    "whenNotInEmotionState": "aggressiveondamage",
+                    "duringDayTimeFrames": [
+                        {
+                            "fromHour": 23,
+                            "toHour": 24
+                        },
+                        {
+                            "fromHour": 0,
+                            "toHour": 7
+                        }
+                    ],
+                    "stopOnNearbyEntityCodes": [ "player", "wolf-*" ],
+                    "stopRange": 8,
+                    "stopOnHurt": true
+                },
+                {
+                    "code": "seekfoodandeat",
+                    "movespeed": 0.004,
+                    "priority": 1.35,
+                    "eatSound": "game:creature/animal-eat-small",
+                    "soundRange": 3,
+                    "soundStartMs": 800,
+                    "eatTime": 4.5,
+                    "animationSpeed": 1.4,
+                    "animation": "walk",
+                    "eatAnimation": "eat",
+                    "mincooldownHours": 1,
+                    "maxcooldownHours": 4
+                },
+                {
+                    "code": "idle",
+                    "priority": 1.2,
+                    "priorityForCancel": 1.35,
+                    "minduration": 2667,
+                    "maxduration": 2667,
+                    "mincooldown": 6000,
+                    "maxcooldown": 20000,
+                    "animation": "Eat",
+                    "sound": "horse/horseeating",
+                    "soundRange": 3,
+                    "soundStartMs": 800,
+                    "animationSpeed": 0.9
+                },
+                {
+                    "code": "wander",
+                    "priority": 1.0,
+                    "priorityForCancel": 1.35,
+                    "movespeed": 0.006,
+                    "animationSpeed": 1.1,
+                    "animation": "walk",
+                    "preferredLightLevel": 16
+                },
+                {
+                    "code": "wander",
+                    "priority": 0.55,
+                    "priorityForCancel": 1.35,
+                    "movespeed": 0.026,
+                    "animationSpeed": 1.6,
+                    "animation": "Trot",
+                    "minduration": 20000,
+                    "chance": 0.02
+                },
+                { "code": "lookaround", "priority": 0.5 }
+            ]
+        },
         "controlledphysics": { 
             "stepHeight": 1.1251,
             "stepUpSpeed": 0.1
@@ -119,21 +283,21 @@
                         "forCategoryCodes": ["utilities", "pot", "weaponfalx", "weapon1m", "bowshort", "bowlong" ],
                         "attachmentPointCode": "LFrontAP"
                     },
-                    { "code": "gearleft", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear1AP", "stepParentTo": { "": { "elementName": "GearParent1" } } }, 
-                    { "code": "gearback", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear2AP", "stepParentTo": { "": { "elementName": "GearParent2" } } }, 
-                    { "code": "gearright", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear3AP", "stepParentTo": { "": { "elementName": "GearParent3" } } }
+                    { "code": "gearleft", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear1AP", "stepParentTo": { "": { "elementName": "GearParent1" }, "GearStrapPARENT": { "elementName": "GearParent1" } } }, 
+                    { "code": "gearback", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear2AP", "stepParentTo": { "": { "elementName": "GearParent2" }, "GearStrapPARENT": { "elementName": "GearParent2" } } }, 
+                    { "code": "gearright", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear3AP", "stepParentTo": { "": { "elementName": "GearParent3" }, "GearStrapPARENT": { "elementName": "GearParent3" } } },
+                    { "code": "fsw-blanket-{type}", "forCategoryCodes": ["blanket"], "attachmentPointCode": "MidLowerAP" }
                 ]
         },
         "selectionboxes": {
             "selectionBoxes": [ "HeadAP", "FaceAP", "NeckAP", "MidAP", "LLanternAP", "RLanternAP", "RearAP",
-                                "RearSideAP", "RFrontAP", "LFrontAP", "TempGear1AP", "TempGear2AP", "TempGear3AP" ]
+                                "RearSideAP", "RFrontAP", "LFrontAP", "TempGear1AP", "TempGear2AP", "TempGear3AP", "MidLowerAP" ]
         },
         "gait": {
             "enabledByType": { "*-tamed-*": true, "taminghorse-*": true, "*": false },
 			"idleGaits": { "Land": "idle", "Sea": "swimidle" },
-			"gaits": [
-				{
-					"code": "walkback",
+			"gaits": {
+				"walkback": {
 					"movespeed": 0.011,
 					"backwards": true,
 					"sound": "game:creature/hooved/trot",
@@ -145,14 +309,12 @@
                     "easeOutSpeed": 3,
                     "blendMode": "Average"
 				},
-				{
-					"code": "idle",
+				"idle": {
 
                     "animation": "Idle",
                     "weight": 1
 				},
-				{
-					"code": "walk",
+				"walk": {
 					"movespeed": 0.019,
 					"yawMultiplier": 1.2,
 					"sound": "game:creature/hooved/trot",
@@ -163,8 +325,7 @@
                         "*-quarter": 1.6
                     }
 				},
-				{
-					"code": "trot",
+				"trot": {
 					"movespeed": 0.036,
 					"yawMultiplier": 0.90,
 					"fallbackGaitCode": "walk",
@@ -174,8 +335,7 @@
                     "blendMode": "Average",
                     "animationSpeed": 1.25
 				},
-				{
-					"code": "canter",
+				"canter": {
 					"movespeed": 0.075,
 					"yawMultiplier": 1,
 					"fallbackGaitCode": "trot",
@@ -188,8 +348,7 @@
                     },
                     "animationSpeed": 1.1
 				},
-				{
-					"code": "sprint",
+				"sprint": {
 					"movespeed": 0.1067,
 					"yawMultiplier": 0.8,
 					"fallbackGaitCode": "trot",
@@ -201,8 +360,7 @@
                     "blendMode": "Average",
                     "easeOutSpeed": 20
 				},
-				{
-					"code": "swimforth",
+				"swimforth": {
 					"movespeed": 0.02,
                     "fallbackGaitCode": "swimidle",
                     "environment": "Sea",
@@ -212,8 +370,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimidle",
+				"swimidle": {
 					"movespeed": 0.0,
                     "environment": "Sea",
 
@@ -222,8 +379,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimback",
+				"swimback": {
 					"movespeed": 0.01,
 					"backwards": true,
                     "fallbackGaitCode": "swimidle",
@@ -234,8 +390,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "jump",
+				"jump": {
 					"movespeed": 0.1067,
 					"yawMultiplier": 1,
 					"fallbackGaitCode": "walk",
@@ -247,7 +402,7 @@
                     "blendMode": "Average",
                     "animationSpeed": 1.75
 				}
-			]
+			}
 		},
         "rideable": {
             "enabledByType": { "*-tamed-*": true, "taminghorse-*": true, "*": false },
@@ -519,6 +674,7 @@
             "*-quarter": { "base": "entity/land/mammal/horse-quarter" }
         },
         "texturesByType": {
+            "*-arabian": { "skin": { "base": "entity/land/horse/horseskin14" }, "mane": { "base": "entity/land/horse/horsemane2" } },
             "*-shire": { "skin": { "base": "entity/land/horse/horseskin1", 
                             "alternates": [ { "base": "entity/land/horse/horseskin2" }, { "base": "entity/land/horse/horseskin4"},
                                             { "base": "entity/land/horse/horseskin6" }, { "base": "entity/land/horse/horseskin10"},
@@ -581,7 +737,9 @@
             "*-male-quarter": 0.975,
             "*-female-quarter": 0.925
         },
-        "behaviors": [ 
+        "behaviors": [
+            { "code": "fswildsbehavior", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } },
+            { "code": "nametag", "showtagonlywhentargeted": true, "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } }, 
                 { "code": "repulseagents" },
                 { "code": "controlledphysics" },
                 { "code": "mortallywoundable" },
@@ -814,6 +972,8 @@
             }
         },
         "behaviors": [
+            { "code": "fswildsbehavior", "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } },
+            { "code": "nametag", "showtagonlywhentargeted": true, "enabledByType": { "*-tamed-*": true, "*-tamed": true, "*": false } },
                 { "code": "repulseagents" },
                 { "code": "controlledphysics" },
                 { "code": "mortallywoundable",
@@ -891,167 +1051,7 @@
                      "minPlayerDistance": 28, "belowLightLevel": 8, "minSeconds": 600 },
                 {
                     "code": "taskai",
-                    "aiCreatureType": "LandCreature",
-                    "aitasks": [
-                        {
-                            "code": "cometoowner",
-                            "priority": 4,
-                            "animation": "trot",
-                            "animationSpeed": 1.35,
-                            "movespeed": 0.019,
-                            "__allowTeleport": true,
-                            "teleportMaxRange": 1000,
-                            "teleportAfterRange": 200,
-                            "teleportToRange": 20
-                        },
-                        {
-                            "code": "meleeattack",
-                            "entityCodesbyType": {
-                                "*-tamed-*": [ "wolf-*", "hyena-*" ],
-                                "*": [ "player", "wolf-*", "hyena-*" ]
-                            },
-                            "priority": 2,
-                            "slot": 1,
-                            "damageByType":{
-                                "*-percheron": 4,
-                                "*-shire": 3.6,
-                                "*-quarter": 2.8,
-                                "*-arabian": 2.5,
-                                "*-donkey": 2.0
-                            },
-                            "damageTier": 2,
-                            "mincooldown": 1500,
-                            "maxcooldown": 2500,
-                            "attackDurationMs": 750,
-                            "damagePlayerAtMs": 500,
-                            "animation": "attackFront",
-                            "animationSpeed": 1.4,
-                            "whenInEmotionState": "aggressiveondamage",
-                            "sound": "horse/horseattack"
-                        },
-                        {
-                            "code": "fleeentity",
-                            "entityCodesbyType": {
-                                "*-tamed-*": [ "wolf-*", "hyena-*", "bear-*", "direwolf-adult" ],
-                                "*": [ "player", "wolf-*", "hyena-*", "bear-*", "direwolf-adult" ]
-                            },
-                            "priority": 1.8,
-                            "movespeed": 0.058,
-                            "seekingRange": 24,
-                            "animation": "gallop",
-                            "animationSpeed": 2.2,
-						    "instafleeOnDamageChance": 1
-                        },
-                        {
-                            "code": "getoutofwater",
-                            "priority": 1.4,
-                            "movespeed": 0.02,
-                            "animation": "Swim",
-                            "animationSpeed": 1.2
-                        },
-                        {
-                            "code": "followleadholder",
-                            "priority": 1.45,
-                            "animation": "trot",
-                            "animationSpeed": 1.25,
-                            "movespeedByType": {
-                                "*-percheron": 0.040,
-                                "*-arabian": 0.045,
-                                "*-donkey": 0.035,
-                                "*-shire": 0.038, 
-                                "*-quarter": 0.0425
-                            }
-                        },
-                        {
-                            "code": "useinventory",
-                            "animation": "eat",
-                            "animationSpeed": 1,
-                            "priority": 1.5,
-                            "priorityForCancel": 1.7,
-                            "eatItemCategories": [ "Vegetable", "Grain", "Fruit" ],
-                            "eatItemCodes": [ "drygrass", "feverstonewilds:carrotbundle", "feverstonewilds:drygrassbundle" ],
-                            "eatSound": "horse/horseeating",
-                            "soundRange": 3,
-                            "soundStartMs": 950,
-                            "useTime": 3.2,
-                            "mincooldownHours": 1,
-                            "maxcooldownHours": 1.5
-                        },
-                        {
-                            "code": "idle",
-                            "priority": 1.38,
-                            "priorityForCancel": 1.38,
-                            "minduration": 5000000,
-                            "maxduration": 5000000,
-                            "mincooldown": 10000,
-                            "maxcooldown": 30000,
-                            "animation": "sleeplie",
-                            "easeInSpeed": 0.5,
-                            "easeOutSpeed": 0.5,
-                            "whenNotInEmotionState": "aggressiveondamage",
-                            "duringDayTimeFrames": [
-                                {
-                                    "fromHour": 23,
-                                    "toHour": 24
-                                },
-                                {
-                                    "fromHour": 0,
-                                    "toHour": 7
-                                }
-                            ],
-                            "stopOnNearbyEntityCodes": [ "player", "wolf-*" ],
-                            "stopRange": 8,
-                            "stopOnHurt": true
-                        },
-                        {
-                            "code": "seekfoodandeat",
-                            "movespeed": 0.004,
-                            "priority": 1.35,
-                            "eatSound": "game:creature/animal-eat-small",
-                            "soundRange": 3,
-                            "soundStartMs": 800,
-                            "eatTime": 4.5,
-                            "animationSpeed": 1.4,
-                            "animation": "walk",
-                            "eatAnimation": "eat",
-                            "mincooldownHours": 1,
-                            "maxcooldownHours": 4
-                        },
-                        {
-                            "code": "idle",
-                            "priority": 1.2,
-                            "priorityForCancel": 1.35,
-                            "minduration": 2667,
-                            "maxduration": 2667,
-                            "mincooldown": 6000,
-                            "maxcooldown": 20000,
-                            "animation": "Eat",
-                            "sound": "horse/horseeating",
-                            "soundRange": 3,
-                            "soundStartMs": 800,
-                            "animationSpeed": 0.9
-                        },
-                        {
-                            "code": "wander",
-                            "priority": 1.0,
-                            "priorityForCancel": 1.35,
-                            "movespeed": 0.006,
-                            "animationSpeed": 1.1,
-                            "animation": "walk",
-                            "preferredLightLevel": 16
-                        },
-                        {
-                            "code": "wander",
-                            "priority": 0.55,
-                            "priorityForCancel": 1.35,
-                            "movespeed": 0.026,
-                            "animationSpeed": 1.6,
-                            "animation": "Trot",
-                            "minduration": 20000,
-                            "chance": 0.02
-                        },
-                        { "code": "lookaround", "priority": 0.5 }
-                    ]
+                    "aiCreatureType": "LandCreature"
                 },
                 { "code": "pettable", "minGeneration": 1 },
                 { "code": "selectionboxes",

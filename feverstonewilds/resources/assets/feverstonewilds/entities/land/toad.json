@@ -63,6 +63,91 @@
 		]
 	},
 
+	"behaviorConfigs": {
+		"taskai": {
+			"aitasks": [
+				{
+					"code": "seekentity",
+					"entityCodes": [ "game:butterfly" ],
+					"priority": 1.25,
+					"mincooldown": 3000,
+					"maxcooldown": 5500,
+					"seekingRange": 20,
+					"movespeed": 0.01,
+					"animation": "walk",
+					"animationSpeed": 1,
+					"stopOnHurt": true
+				},
+				{
+					"code": "fleeentity",
+					"entityCodes": [ "player" ],
+					"priority": 1.5,
+					"movespeed": 0.025,
+					"seekingRange": 12,
+					"animation": "run",
+					"animationSpeed": 2.2,
+					"whenInEmotionState": "fleeondamage"
+				},
+				{
+					"code": "getoutofwater",
+					"priority": 1.4,
+					"movespeed": 0.02,
+					"animation": "walk",
+					"animationSpeed": 0.8
+				},
+				{
+					"code": "idle",
+					"priority": 1.35,
+					"priorityForCancel": 1.35,
+					"minduration": 5000000,
+					"maxduration": 5000000,
+					"mincooldown": 10000,
+					"maxcooldown": 30000,
+					"animation": "Sleep",
+					"whenNotInEmotionState": "aggressiveondamage",
+					"duringDayTimeFrames": [
+						{
+							"fromHour": 22,
+							"toHour": 24
+						},
+						{
+							"fromHour": 0,
+							"toHour": 5
+						}
+					],
+					"stopOnNearbyEntityCodes": [ "player" ],
+					"stopRange": 6,
+					"stopOnHurt": true
+				},
+				{
+					"code": "idle",
+					"priority": 1.1,
+					"priorityForCancel": 1.35,
+					"minduration": 16000,
+					"maxduration": 24000,
+					"mincooldown": 9000,
+					"maxcooldown": 160000,
+					"animation": "Sleep",
+					"stopOnNearbyEntityCodes": [ "player" ],
+					"stopRange": 5,
+					"animationSpeed": 0.75
+				},
+				{
+					"code": "wander",
+					"priority": 1.0,
+					"priorityForCancel": 1.35,
+					"movespeed": 0.005,
+					"animationSpeed": 1.4,
+					"animation": "walk",
+					"preferredLightLevel": 10
+				},
+				{
+					"code": "lookaround",
+					"priority": 0.5
+				}
+			]
+		}
+	},
 	"server": {
 		"attributes": {
 			"pathfinder": {
@@ -132,88 +217,7 @@
 			},
 			{
 				"code": "taskai",
-				"aiCreatureType": "LandCreature",
-				"aitasks": [
-					{
-						"code": "seekentity",
-						"entityCodes": [ "game:butterfly" ],
-						"priority": 1.25,
-						"mincooldown": 3000,
-						"maxcooldown": 5500,
-						"seekingRange": 20,
-						"movespeed": 0.01,
-						"animation": "walk",
-						"animationSpeed": 1,
-						"stopOnHurt": true
-					},
-					{
-						"code": "fleeentity",
-						"entityCodes": [ "player" ],
-						"priority": 1.5,
-						"movespeed": 0.025,
-						"seekingRange": 12,
-						"animation": "run",
-						"animationSpeed": 2.2,
-						"whenInEmotionState": "fleeondamage"
-					},
-					{
-						"code": "getoutofwater",
-						"priority": 1.4,
-						"movespeed": 0.02,
-						"animation": "walk",
-						"animationSpeed": 0.8
-					},
-					{
-						"code": "idle",
-						"priority": 1.35,
-						"priorityForCancel": 1.35,
-						"minduration": 5000000,
-						"maxduration": 5000000,
-						"mincooldown": 10000,
-						"maxcooldown": 30000,
-						"animation": "Sleep",
-						"whenNotInEmotionState": "aggressiveondamage",
-						"duringDayTimeFrames": [
-							{
-								"fromHour": 22,
-								"toHour": 24
-							},
-							{
-								"fromHour": 0,
-								"toHour": 5
-							}
-						],
-						"stopOnNearbyEntityCodes": [ "player" ],
-						"stopRange": 6,
-						"stopOnHurt": true
-					},
-					{
-						"code": "idle",
-						"priority": 1.1,
-						"priorityForCancel": 1.35,
-						"minduration": 16000,
-						"maxduration": 24000,
-						"mincooldown": 9000,
-						"maxcooldown": 160000,
-						"animation": "Sleep",
-						"stopOnNearbyEntityCodes": [ "player" ],
-						"stopRange": 5,
-						"animationSpeed": 0.75
-					},
-					{
-						"code": "wander",
-						"priority": 1.0,
-						"priorityForCancel": 1.35,
-						"movespeed": 0.005,
-						"animationSpeed": 1.4,
-						"animation": "walk",
-						"preferredLightLevel": 10
-					},
-					{
-						"code": "lookaround",
-						"priority": 0.5
-					}
-				]
+				"aiCreatureType": "LandCreature"
 			},
 			{ "code": "entitystatetags" }
 		],
