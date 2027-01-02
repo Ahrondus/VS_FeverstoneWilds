@@ -41308,6 +41308,26 @@
   ],
   "animations": [
     {
+      "name": "Mounted bank left",
+      "code": "mounted-bank-left",
+      "quantityframes": 1,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        { "frame": 0, "elements": { "body": { "rotationX": 30, "rotationY": 0, "rotationZ": 0 } } }
+      ]
+    },
+    {
+      "name": "Mounted bank right",
+      "code": "mounted-bank-right",
+      "quantityframes": 1,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        { "frame": 0, "elements": { "body": { "rotationX": -30, "rotationY": 0, "rotationZ": 0 } } }
+      ]
+    },
+    {
       "name": "idle",
       "code": "idle",
       "quantityframes": 80,

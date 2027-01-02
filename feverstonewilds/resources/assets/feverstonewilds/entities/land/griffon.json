@@ -281,21 +281,21 @@
                     "code": "frontleftside",
                     "forCategoryCodes": ["utilities", "pot", "weaponfalx", "weapon1m", "bowshort", "bowlong" ],
                     "attachmentPointCode": "LFrontAP"
-                }
+                },
+                { "code": "fsw-blanket-griffon", "forCategoryCodes": ["blanket"], "attachmentPointCode": "MidLowerAP" }
             ]
         },
         "selectionboxes": {
             "enabledByType": { "*-tamed-*": true, "*-wild-*": false },
             "selectionBoxes": [ "HeadAP", "FaceAP", "NeckAP", "MidAP", "RearAP",
-                                "RearSideAP", "RFrontAP", "LFrontAP" ]
+                                "RearSideAP", "RFrontAP", "LFrontAP", "MidLowerAP" ]
         
         },
         "gait": {
             "enabledByType": { "*-tamed-*": true, "*": false },
 			"idleGaits": { "Land": "idle", "Sea": "swimidle" },
-			"gaits": [
-				{
-					"code": "walkback",
+			"gaits": {
+				"walkback": {
 					"movespeed": 0.011,
 					"backwards": true,
 					"sound": " ",
@@ -307,22 +307,24 @@
                     "easeOutSpeed": 3,
                     "blendMode": "Average"
 				},
-				{
-					"code": "idle",
+				"idle": {
 
                     "animation": "Idle",
-                    "weight": 1
+                    "weight": 1,
+                    "blendMode": "Average",
+                    "easeOutSpeed": 4
 				},
-				{
-					"code": "walk",
+				"walk": {
 					"movespeed": 0.019,
 					"yawMultiplier": 1.2,
 					"sound": " ",
 
-                    "animation": "Walk"
+                    "animation": "Walk",
+                    "blendMode": "Average",
+                    "easeInSpeed": 4,
+                    "suppressDefaultAnimation": true
 				},
-				{
-					"code": "trot",
+				"trot": {
 					"movespeed": 0.036,
 					"yawMultiplier": 0.90,
 					"fallbackGaitCode": "walk",
@@ -332,8 +334,7 @@
                     "blendMode": "Average",
                     "animationSpeed": 1.25
 				},
-				{
-					"code": "sprint",
+				"sprint": {
 					"movespeed": 0.1067,
 					"yawMultiplier": 0.8,
 					"fallbackGaitCode": "trot",
@@ -345,8 +346,7 @@
                     "blendMode": "Average",
                     "easeOutSpeed": 20
 				},
-				{
-					"code": "swimforth",
+				"swimforth": {
 					"movespeed": 0.02,
                     "fallbackGaitCode": "swimidle",
                     "environment": "Sea",
@@ -356,8 +356,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimidle",
+				"swimidle": {
 					"movespeed": 0.0,
                     "environment": "Sea",
 
@@ -366,8 +365,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimback",
+				"swimback": {
 					"movespeed": 0.01,
 					"backwards": true,
                     "fallbackGaitCode": "swimidle",
@@ -378,8 +376,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "jump",
+				"jump": {
 					"movespeed": 0.1067,
 					"yawMultiplier": 1,
 					"fallbackGaitCode": "walk",
@@ -391,7 +388,7 @@
                     "blendMode": "Average",
                     "animationSpeed": 1.75
 				}
-			]
+			}
 		},
         "flightrideable": {
             "enabledByType": { "*-tamed-*": true, "*-wild-*": false },
@@ -1621,6 +1618,22 @@
                 "supressDefaultAnimation": true
 			},
 			{
+                "code": "mounted-bank-left",
+                "animation": "mounted-bank-left",
+                "weight": 0,
+                "elementWeight": { "body": 1 },
+                "elementBlendMode": { "body": "add" },
+                "easeOutSpeed": 16
+            },
+            {
+                "code": "mounted-bank-right",
+                "animation": "mounted-bank-right",
+                "weight": 0,
+                "elementWeight": { "body": 1 },
+                "elementBlendMode": { "body": "add" },
+                "easeOutSpeed": 16
+            },
+            {
                 "code": "mounted-pitch",
                 "animation": "mounted-pitch",
                 "weight": 0,

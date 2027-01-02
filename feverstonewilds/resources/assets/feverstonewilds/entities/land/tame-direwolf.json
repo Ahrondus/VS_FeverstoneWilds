@@ -281,17 +281,17 @@
                     "code": "frontleftside",
                     "forCategoryCodes": ["utilities", "pot", "weaponfalx", "weapon1m", "bowshort", "bowlong" ],
                     "attachmentPointCode": "LFrontAP"
-                }
+                },
+                { "code": "fsw-blanket-direwolf", "forCategoryCodes": ["blanket"], "attachmentPointCode": "MidLowerAP" }
             ]
         },
         "selectionboxes": {
-            "selectionBoxes": ["HeadAP", "FaceAP", "NeckAP", "MidAP", "RearAP", "RearSideAP", "RFrontAP", "LFrontAP"]
+            "selectionBoxes": ["HeadAP", "FaceAP", "NeckAP", "MidAP", "RearAP", "RearSideAP", "RFrontAP", "LFrontAP", "MidLowerAP"]
         },
         "gait": {
 			"idleGaits": { "Land": "idle", "Sea": "swimidle" },
-			"gaits": [
-				{
-					"code": "walkback",
+			"gaits": {
+				"walkback": {
 					"movespeed": 0.013,
 					"backwards": true,
 
@@ -302,14 +302,12 @@
                     "easeOutSpeed": 3,
                     "blendMode": "Average"
 				},
-				{
-					"code": "idle",
+				"idle": {
 
                     "animation": "Idle",
                     "weight": 1
 				},
-				{
-					"code": "walk",
+				"walk": {
 					"movespeed": 0.018,
 					"yawMultiplier": 1.2,
 
@@ -318,8 +316,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "trot",
+				"trot": {
 					"movespeed": 0.036,
 					"yawMultiplier": 0.90,
 					"fallbackGaitCode": "walk",
@@ -328,8 +325,7 @@
                     "blendMode": "Average",
                     "animationSpeed": 1.25
 				},
-				{
-					"code": "canter",
+				"canter": {
 					"movespeed": 0.075,
 					"yawMultiplier": 0.82,
 					"fallbackGaitCode": "trot",
@@ -337,8 +333,7 @@
                     "animation": "Canter",
                     "animationSpeed": 1.1
 				},
-				{
-					"code": "sprint",
+				"sprint": {
 					"movespeed": 0.11,
 					"yawMultiplier": 1,
 					"isSprint": true,
@@ -349,8 +344,7 @@
                     "animationSpeed": 2,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimforth",
+				"swimforth": {
 					"movespeed": 0.03,
                     "fallbackGaitCode": "swimidle",
                     "environment": "Sea",
@@ -360,8 +354,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimidle",
+				"swimidle": {
 					"movespeed": 0.0,
                     "environment": "Sea",
 
@@ -370,8 +363,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimback",
+				"swimback": {
 					"movespeed": 0.015,
 					"backwards": true,
                     "fallbackGaitCode": "swimidle",
@@ -382,8 +374,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "jump",
+				"jump": {
 					"movespeed": 0.1067,
 					"fallbackGaitCode": "walk",
 
@@ -393,7 +384,7 @@
                     "blendMode": "Average",
                     "animationSpeed": 1.75
 				}
-			]
+			}
 		},
         "direwolfrideable": {
             "interactMountAnySeat": false,

@@ -271,19 +271,19 @@
                     },
                     { "code": "gearleft", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear1AP", "stepParentTo": { "": { "elementName": "Gear1Parent" } } }, 
                     { "code": "gearback", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear2AP", "stepParentTo": { "": { "elementName": "Gear2Parent" } } }, 
-                    { "code": "gearright", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear3AP", "stepParentTo": { "": { "elementName": "Gear3Parent" } } }
+                    { "code": "gearright", "forCategoryCodes": ["gear"], "attachmentPointCode": "TempGear3AP", "stepParentTo": { "": { "elementName": "Gear3Parent" } } },
+                	{ "code": "fsw-blanket-bison-{gender}", "forCategoryCodes": ["blanket"], "attachmentPointCode": "MidLowerAP" }
                 ]
         },
         "selectionboxes": {
                 "selectionBoxes": ["HeadAP", "FaceAP", "NeckAP", "MidAP", "RearAP",
-                                    "RearSideAP", "RFrontAP", "LFrontAP", "TempGear1AP", "TempGear2AP", "TempGear3AP"]
+                                    "RearSideAP", "RFrontAP", "LFrontAP", "TempGear1AP", "TempGear2AP", "TempGear3AP", "MidLowerAP"]
         },
         "gait": {
             "enabledByType": { "*-tamed-*": true, "*": false },
 			"idleGaits": { "Land": "idle", "Sea": "swimidle" },
-			"gaits": [
-				{
-					"code": "walkback",
+			"gaits": {
+				"walkback": {
 					"backwards": true,
 					"sound": "game:creature/hooved/trot",
 
@@ -295,14 +295,12 @@
                     "easeOutSpeed": 3,
                     "blendMode": "Average"
 				},
-				{
-					"code": "idle",
+				"idle": {
 
                     "animation": "Idle",
                     "weight": 1
 				},
-				{
-					"code": "walk",
+				"walk": {
 					"yawMultiplier": 1.2,
 					"sound": "game:creature/hooved/trot",
 
@@ -312,8 +310,7 @@
                     "movespeed": 0.013,
                     "blendMode": "Average"
 				},
-				{
-					"code": "trot",
+				"trot": {
 					"movespeed": 0.036,
 					"yawMultiplier": 0.90,
 					"fallbackGaitCode": "walk",
@@ -323,8 +320,7 @@
                     "blendMode": "Average",
                     "animationSpeed": 1.25
 				},
-				{
-					"code": "canter",
+				"canter": {
 					"movespeed": 0.075,
 					"yawMultiplier": 0.82,
 					"fallbackGaitCode": "trot",
@@ -333,8 +329,7 @@
                     "animation": "Canter",
                     "animationSpeed": 1.1
 				},
-				{
-					"code": "sprint",
+				"sprint": {
 					"fallbackGaitCode": "walk",
 					"sound": "game:creature/hooved/gallop",
                     
@@ -344,8 +339,7 @@
                     "movespeed": 0.10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimforth",
+				"swimforth": {
 					"movespeed": 0.02,
                     "fallbackGaitCode": "swimidle",
                     "environment": "Sea",
@@ -355,8 +349,7 @@
 					"weight": 10,
 					"blendMode": "Average"
 				},
-				{
-					"code": "swimidle",
+				"swimidle": {
 					"movespeed": 0.0,
                     "environment": "Sea",
 
@@ -365,8 +358,7 @@
                     "weight": 10,
                     "blendMode": "Average"
 				},
-				{
-					"code": "swimback",
+				"swimback": {
 					"movespeed": 0.02,
 					"backwards": true,
                     "fallbackGaitCode": "swimidle",
@@ -377,8 +369,7 @@
 					"weight": 10,
 					"blendMode": "Average"
 				},
-				{
-					"code": "jump",
+				"jump": {
 					"weight": 50,
                     "easeOutSpeed": 5,
 					"fallbackGaitCode": "walk",
@@ -388,7 +379,7 @@
                     "animationSpeed": 1.75,
                     "movespeed": 0.08
 				}
-			]
+			}
 		},
         "rideable": {
             "interactMountAnySeat": false,

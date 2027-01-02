@@ -184,6 +184,11 @@ public class BehaviorFlight : EntityBehavior
             entity.WatchedAttributes.SetFloat(PlayerFlightTakeoffSpeedAttribute, playerFlightTakeoffSpeed);
             entity.WatchedAttributes.SetFloat(PlayerFlightSteeringAttribute, playerFlightSteering);
             entity.WatchedAttributes.SetFloat(PlayerFlightTurnSpeedAttribute, playerFlightTurnSpeed);
+            var pathfinder = properties.Server?.Attributes?.GetTreeAttribute("pathfinder");
+            float minTurn = Math.Max(0f, (float)(pathfinder?.GetDecimal("minTurnAnglePerSec", 125) ?? 125));
+            float maxTurn = Math.Max(minTurn, (float)(pathfinder?.GetDecimal("maxTurnAnglePerSec", 210) ?? 210));
+            entity.WatchedAttributes.SetFloat(HoverMinTurnAttribute, minTurn);
+            entity.WatchedAttributes.SetFloat(HoverMaxTurnAttribute, maxTurn);
         }
 
         entity.AfterPhysicsTick += OnAfterPhysicsTick;
@@ -582,26 +587,28 @@ public class BehaviorFlight : EntityBehavior
         return entity.World.Side == EnumAppSide.Client ? entity.WatchedAttributes.GetFloat(attribute, fallback) : fallback;
     }
 
-    // Hover follows yaw; vertical aim drives motion and pitch only in forward flight.
+    // The pose tracks aim in hover too; only forward input supplies directional thrust.
     private float flightAimY;
     private float flightTurnError;
     private float pilotYawRate;
 
-    internal void UpdatePilotHeading(EntityControls controls, Vec3f look, float dt)
+    private const string HoverMinTurnAttribute = "feverstonewilds:hoverMinTurnDegrees";
+    private const string HoverMaxTurnAttribute = "feverstonewilds:hoverMaxTurnDegrees";
+
+    internal void UpdatePilotHeading(EntityControls controls, Vec3f look, float aimYaw, float dt)
     {
-        pilotPitchDegrees = controls?.Forward == true && !controls.Backward && look != null
+        pilotPitchDegrees = controls != null && look != null
             ? Math.Clamp(MathF.Asin(Math.Clamp(look.Y, -1f, 1f)) * GameMath.RAD2DEG, -MaximumFlightPitchDegrees, MaximumFlightPitchDegrees)
             : 0f;
         flightTurnError = 0f;
-        if (controls == null || look == null ||
-            look.X * look.X + look.Z * look.Z < 0.0001f)
+        if (controls == null || look == null)
         {
             pilotYawRate = 0f;
             return;
         }
 
-        float heading = (float)Math.Atan2(look.X, look.Z);
-        float error = GameMath.AngleRadDistance(entity.Pos.Yaw, heading);
+        // Camera yaw remains defined even when the pilot looks straight up or down.
+        float error = GameMath.AngleRadDistance(entity.Pos.Yaw, aimYaw);
         if (Math.Abs(error) < 0.005f)
         {
             pilotYawRate = 0f;
@@ -610,6 +617,16 @@ public class BehaviorFlight : EntityBehavior
 
         float response = PlayerFlightTurnSpeed;
         dt = Math.Clamp(dt, 0f, 0.25f);
+        if (!controls.Forward || controls.Backward)
+        {
+            float minRate = entity.WatchedAttributes.GetFloat(HoverMinTurnAttribute, 125f);
+            float maxRate = entity.WatchedAttributes.GetFloat(HoverMaxTurnAttribute, 210f);
+            float stepDegrees = HoverTurnStep(error * GameMath.RAD2DEG, minRate, maxRate, response, dt);
+            entity.Pos.Yaw = GameMath.Mod(entity.Pos.Yaw + stepDegrees * GameMath.DEG2RAD, GameMath.TWOPI);
+            pilotYawRate = 0f;
+            flightTurnError = error;
+            return;
+        }
         float limit = 0.9f * response;
         float targetRate = Math.Clamp(error * 1.8f * response, -limit, limit);
         if (pilotYawRate * error < 0f) pilotYawRate = 0f;
@@ -617,6 +634,12 @@ public class BehaviorFlight : EntityBehavior
         float step = MathF.CopySign(Math.Min(Math.Abs(error), Math.Abs(pilotYawRate) * dt), error);
         entity.Pos.Yaw = GameMath.Mod(entity.Pos.Yaw + step, GameMath.TWOPI);
         flightTurnError = error;
+    }
+
+    private static float HoverTurnStep(float errorDegrees, float minRate, float maxRate, float speed, float dt)
+    {
+        float rate = minRate + (maxRate - minRate) * Math.Clamp(Math.Abs(errorDegrees) / 180f, 0f, 1f);
+        return MathF.CopySign(Math.Min(Math.Abs(errorDegrees), rate * speed * dt), errorDegrees);
     }
     private float diveCharge;
     private bool tuckedDive;
@@ -635,7 +658,7 @@ public class BehaviorFlight : EntityBehavior
             ? EntityPos.GetViewVector(client.Input.MousePitch, client.Input.MouseYaw)
             : pilot?.Pos.GetViewVector();
         flightAimY = forward && look != null ? Math.Clamp(look.Y, -1f, 1f) : 0f;
-        if (entity.World.Side == EnumAppSide.Server) UpdatePilotHeading(controls, look, dt);
+        if (entity.World.Side == EnumAppSide.Server && pilot != null) UpdatePilotHeading(controls, look, pilot.Pos.Yaw, dt);
 
         float aimPitch = MathF.Asin(flightAimY);
         UpdateDivePhase(aimPitch, forward && !playerFlightAscending && !playerFlightDescending &&
@@ -807,9 +830,16 @@ public class BehaviorFlight : EntityBehavior
         bool left = visualTurnDegrees > 0;
         // The existing neck and skull keys together describe about 29 degrees.
         float headAmount = Math.Min(angle / 29f, 0.75f);
-        float bankAmount = 0.18f * Math.Clamp((angle - 25f) / 50f, 0f, 1f);
+        float bankAmount = MountedBankAmount(angle);
         UpdateClientFlightPose(ref clientFlightTurnAnimation, left ? "mounted-look-left" : "mounted-look-right", headAmount);
-        UpdateClientFlightPose(ref clientFlightBankAnimation, left ? "flightbankleft" : "flightbankright", bankAmount);
+        UpdateClientFlightPose(ref clientFlightBankAnimation, left ? "mounted-bank-left" : "mounted-bank-right", bankAmount);
+    }
+
+    private static float MountedBankAmount(float headingErrorDegrees)
+    {
+        // Give the beak the first ten degrees, then ease into the 30-degree bank.
+        float t = Math.Clamp((headingErrorDegrees - 10f) / 50f, 0f, 1f);
+        return t * t * (3f - 2f * t);
     }
 
     private void UpdateClientPitchPose(bool mounted)

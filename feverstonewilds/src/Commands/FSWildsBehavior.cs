@@ -205,10 +205,11 @@ public partial class FSWildsBehavior : EntityBehavior
             dialog.TryOpen();
         }
 
-        public override void OnReceivedClientPacket(IServerPlayer player, int packetid, byte[] data, ref EnumHandling handled)
+        public override void OnReceivedClientPacket(IServerPlayer player, int packetid, SerializedData packetData, ref EnumHandling handled, ref Entity.CachedAccessPerms perms)
         {
-            base.OnReceivedClientPacket(player, packetid, data, ref handled);
-            if (packetid != CommandPacketId || player == null || data == null || data.Length == 0) return;
+            base.OnReceivedClientPacket(player, packetid, packetData, ref handled, ref perms);
+            var data = packetData.RawData;
+            if (packetid != CommandPacketId || player == null || data.IsEmpty) return;
             handled = EnumHandling.PreventSubsequent;
 
             SyncVanillaOwner();
@@ -229,7 +230,7 @@ public partial class FSWildsBehavior : EntityBehavior
             }
             if (command == 40)
             {
-                string name = data.Length > 1 ? Encoding.UTF8.GetString(data, 1, data.Length - 1).Trim() : "";
+                string name = Encoding.UTF8.GetString(data[1..]).Trim();
                 if (name.Length == 0) name = entity.GetName();
                 if (name.Length > 32) name = name.Substring(0, 32);
                 entity.WatchedAttributes.SetString("fswCompanionName", name);

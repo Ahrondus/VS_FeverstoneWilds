@@ -152,7 +152,7 @@ public class BehaviorFlightRideable : EntityBehaviorRideable
         {
             var input = client.Input;
             var look = EntityPos.GetViewVector(input.MousePitch, input.MouseYaw);
-            flight.UpdatePilotHeading(ControllingControls, look, deltaTime);
+            flight.UpdatePilotHeading(ControllingControls, look, input.MouseYaw, deltaTime);
         }
 
         if (Controller is EntityPlayer rider)

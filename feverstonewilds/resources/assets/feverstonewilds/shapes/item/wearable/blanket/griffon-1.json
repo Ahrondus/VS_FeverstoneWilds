@@ -1,0 +1,338 @@
+{
+  "editor": {
+    "editorVersion": "VSMC2v0.6.0",
+    "allAngles": true,
+    "additionalShapes": [
+      {
+        "shapeFilepath": "entity\\land\\mammal\\griffon-adult",
+        "rootShapeElementCode": "ORIGINGriffon",
+        "opacity": 1,
+        "enabled": true,
+        "origin": {},
+        "animationPlaybackMapping": []
+      }
+    ],
+    "rootElementOrigins": [
+      {
+        "rootElement": {
+          "shapePath": "entity\\land\\mammal\\griffon-adult",
+          "element": "stomach"
+        }
+      }
+    ]
+  },
+  "textureWidth": 16,
+  "textureHeight": 24,
+  "textureSizes": {
+    "blanket": [16, 24]
+  },
+  "textures": {
+    "blanket": "game:item/wearable/hooved/blanket/squire"
+  },
+  "elements": [
+    {
+      "name": "FSWBlanketFrontBack",
+      "stepParentName": "stomach",
+      "from": [-1.65, 8.9287, -0.762],
+      "to": [1.838, 9.1487, 11.7792],
+      "faces": {
+        "north": {
+          "texture": "#blanket",
+          "uv": [1, 7.5, 4.22, 8]
+        },
+        "east": {
+          "texture": "#blanket",
+          "uv": [1, 7.5, 4.22, 8]
+        },
+        "south": {
+          "texture": "#blanket",
+          "uv": [1, 7.5, 4.22, 8]
+        },
+        "west": {
+          "texture": "#blanket",
+          "uv": [1, 7.5, 4.22, 8]
+        },
+        "up": {
+          "texture": "#blanket",
+          "uv": [1, 7.5, 4.22, 16]
+        },
+        "down": {
+          "texture": "#blanket",
+          "uv": [1, 7.5, 4.22, 16]
+        }
+      },
+      "rotationOrigin": [-1.65, 8.9287, -0.762],
+      "rotationZ": -0.2988,
+      "children": [
+        {
+          "name": "FSWBlanketFrontRight",
+          "from": [0, -3.783, -0.22],
+          "to": [3.853, 0.02, 0],
+          "faces": {
+            "north": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 1, 0.5]
+            },
+            "east": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            },
+            "south": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 1, 0.5]
+            },
+            "west": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            },
+            "up": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            },
+            "down": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            }
+          },
+          "rotationX": 0,
+          "rotationOrigin": [0, 0, 0]
+        },
+        {
+          "name": "FSWBlanketFrontLeft",
+          "from": [0, -3.783, 12.5412],
+          "to": [3.853, 0.02, 12.7612],
+          "faces": {
+            "north": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 23.5]
+            },
+            "east": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            },
+            "south": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 23.5]
+            },
+            "west": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            },
+            "up": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            },
+            "down": {
+              "texture": "#blanket",
+              "uv": [1, 16, 4.22, 16.5]
+            }
+          },
+          "rotationX": 0,
+          "rotationOrigin": [0, 0, 12.5412]
+        },
+        {
+          "name": "FSWBlanketCenterBack",
+          "from": [3.473, 0, 0],
+          "to": [11.8022, 0.22, 12.5412],
+          "faces": {
+            "north": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 11.92, 8]
+            },
+            "east": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 11.92, 8]
+            },
+            "south": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 11.92, 8]
+            },
+            "west": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 11.92, 8]
+            },
+            "up": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 11.92, 16]
+            },
+            "down": {
+              "texture": "#blanket",
+              "uv": [4.22, 7.5, 11.92, 16]
+            }
+          },
+          "rotationOrigin": [3.473, 0, 0],
+          "rotationZ": 2.9815,
+          "children": [
+            {
+              "name": "FSWBlanketCenterRight",
+              "from": [-0.38, -4.48, -0.22],
+              "to": [8.6941, 0.02, 0],
+              "faces": {
+                "north": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 7.5, 4.22, 0.5]
+                },
+                "east": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                },
+                "south": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 7.5, 4.22, 0.5]
+                },
+                "west": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                },
+                "up": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                },
+                "down": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                }
+              },
+              "rotationX": 0,
+              "rotationOrigin": [0, 0, 0]
+            },
+            {
+              "name": "FSWBlanketCenterLeft",
+              "from": [-0.38, -4.48, 12.5412],
+              "to": [8.6941, 0.02, 12.7612],
+              "faces": {
+                "north": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 23.5]
+                },
+                "east": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                },
+                "south": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 23.5]
+                },
+                "west": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                },
+                "up": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                },
+                "down": {
+                  "texture": "#blanket",
+                  "uv": [4.22, 16, 11.92, 16.5]
+                }
+              },
+              "rotationX": 0,
+              "rotationOrigin": [0, 0, 12.5412]
+            }
+          ]
+        },
+        {
+          "name": "FSWBlanketRearBack",
+          "from": [11.7759, 0.4324, 0.612],
+          "to": [15.1526, 0.6524, 11.9291],
+          "faces": {
+            "north": {
+              "texture": "#blanket",
+              "uv": [11.92, 7.5, 15, 8]
+            },
+            "east": {
+              "texture": "#blanket",
+              "uv": [11.92, 7.5, 15, 8]
+            },
+            "south": {
+              "texture": "#blanket",
+              "uv": [11.92, 7.5, 15, 8]
+            },
+            "west": {
+              "texture": "#blanket",
+              "uv": [11.92, 7.5, 15, 8]
+            },
+            "up": {
+              "texture": "#blanket",
+              "uv": [11.92, 7.5, 15, 16]
+            },
+            "down": {
+              "texture": "#blanket",
+              "uv": [11.92, 7.5, 15, 16]
+            }
+          },
+          "rotationOrigin": [11.7759, 0.4324, 0.612],
+          "rotationZ": 9.1158,
+          "children": [
+            {
+              "name": "FSWBlanketRearRight",
+              "from": [-0.38, -3.783, -0.22],
+              "to": [3.3767, 0.02, 0],
+              "faces": {
+                "north": {
+                  "texture": "#blanket",
+                  "uv": [15, 7.5, 11.92, 0.5]
+                },
+                "east": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                },
+                "south": {
+                  "texture": "#blanket",
+                  "uv": [15, 7.5, 11.92, 0.5]
+                },
+                "west": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                },
+                "up": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                },
+                "down": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                }
+              },
+              "rotationX": 0,
+              "rotationOrigin": [0, 0, 0]
+            },
+            {
+              "name": "FSWBlanketRearLeft",
+              "from": [-0.38, -3.783, 11.3171],
+              "to": [3.3767, 0.02, 11.5371],
+              "faces": {
+                "north": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 23.5]
+                },
+                "east": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                },
+                "south": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 23.5]
+                },
+                "west": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                },
+                "up": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                },
+                "down": {
+                  "texture": "#blanket",
+                  "uv": [11.92, 16, 15, 16.5]
+                }
+              },
+              "rotationX": 0,
+              "rotationOrigin": [0, 0, 11.3171]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
